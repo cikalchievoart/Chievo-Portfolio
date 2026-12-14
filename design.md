@@ -16,10 +16,9 @@ Reading this as: **Personal engineering portfolio for technical recruiters, game
    - *Dark Base*: `#111315` (matte graphite) with `#181B1F` cards and `#F3F2EE` off-white text.
    - *Single Deliberate Accent*: Signal Vermilion (`#B83B14` fill / `#A3320F` text in light; `#E85D2F` fill / `#F4784E` text in dark).
    - *Reason*: Replaces generic AI cyan/purple/indigo void gradients with a grounded hardware-workbench & studio-dossier palette that achieves >= 4.5:1 text contrast and >= 3:1 border contrast in both themes.
-2. **Typography (`Bricolage Grotesque` + `IBM Plex Sans` + `IBM Plex Mono`)**:
-   - *Display Headings*: `Bricolage Grotesque` gives distinctive architectural character to titles without looking like a SaaS template.
-   - *Body Copy*: `IBM Plex Sans` delivers crisp technical legibility across long project case studies and resumes.
-   - *Metadata / Indices*: `IBM Plex Mono` used sparingly for real dates, durations, image counts, and version/location facts.
+2. **Typography (`Poppins` + `JetBrains Mono`)**:
+   - *Display & Body Copy*: `Poppins` (owner-specified brand font across headings and body text for geometric clarity and warmth).
+   - *Metadata / Indices*: `JetBrains Mono` (owner-specified monospace font for factual indices, dates, durations, and image counts).
 3. **Radius System (R-11)**:
    - Structural cards use `8px` (`rounded-lg`) with flat `1px` solid borders; buttons and inputs use `6px` (`rounded-md`); compact tags use `4px` (`rounded`). Pills (`rounded-full`) are avoided as a page-wide default.
 4. **Glassmorphism & Elevation (R-10, R-12)**:

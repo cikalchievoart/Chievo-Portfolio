@@ -369,7 +369,7 @@ export default function Projects({ items }: ProjectsProps) {
                     <div>
                       <div className="flex items-center justify-between text-xs font-mono text-[#525A65] dark:text-[#9AA2AC] mb-2">
                         <span className="text-[#A3320F] dark:text-[#F4784E] font-semibold">
-                          01 / Lead Showcase
+                          #01
                         </span>
                         <span>{featuredProject.tags[0] || "Engineering"}</span>
                       </div>
