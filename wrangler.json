@@ -1,0 +1,26 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "chievo-portfolio",
+	"compatibility_date": "2026-08-09",
+	"pages_build_output_dir": ".next",
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "chievo-portfolio-db",
+			"database_id": "local-d1-chievo-portfolio",
+			"migrations_dir": "drizzle"
+		},
+		{
+			"binding": "chievo_portfolio_db",
+			"database_name": "chievo-portfolio-db",
+			"database_id": "1fe5fdc9-55d1-44ac-9731-645a1f09c879",
+			"remote": true
+		}
+	],
+	"r2_buckets": [
+		{
+			"binding": "R2_BUCKET",
+			"bucket_name": "chievo-portfolio-assets"
+		}
+	]
+}

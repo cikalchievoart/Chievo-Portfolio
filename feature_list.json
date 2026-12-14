@@ -53,40 +53,48 @@
       "name": "Swagger UI Interactive API Documentation",
       "description": "Integrate next-swagger-doc and swagger-ui-react with JWT Bearer security scheme at /api-doc.",
       "dependencies": ["feat-006"],
-      "status": "planned",
-      "evidence": ""
+      "status": "completed",
+      "evidence": "Built lib/swagger.ts, app/api/doc/route.ts, components/SwaggerViewer.tsx, and app/api-doc/page.tsx. Verified clean npm run build."
     },
     {
       "id": "feat-008",
-      "name": "PostgreSQL Database Layer & Drizzle ORM",
-      "description": "Define database schemas for portfolio entities, setup connection client, and auto-seeder from portfolioData.ts.",
+      "name": "Cloudflare D1 Database Layer & Drizzle ORM",
+      "description": "Define SQLite database schemas for portfolio entities, setup Cloudflare D1 connection client, and auto-seeder from portfolioData.ts.",
       "dependencies": ["feat-007"],
-      "status": "planned",
-      "evidence": ""
+      "status": "completed",
+      "evidence": "Created db/schema.ts, db/index.ts, db/seed.ts, lib/r2.ts, wrangler.json, drizzle.config.ts, and generated migration in drizzle/."
     },
     {
       "id": "feat-009",
       "name": "JWT Bearer Authentication & Protected API Endpoints",
       "description": "Implement JWT issue and verify utilities, auth middleware, and protected CRUD endpoints.",
       "dependencies": ["feat-008"],
-      "status": "planned",
-      "evidence": ""
+      "status": "completed",
+      "evidence": "Built lib/auth.ts (jose), lib/password.ts (bcryptjs), middleware.ts route guard, /api/auth/login, and /api/auth/me endpoints."
     },
     {
       "id": "feat-010",
       "name": "Admin CMS Dashboard & Cloud Media Uploader",
       "description": "Build /admin CMS dashboard using shadcn/ui components with media upload pipeline.",
       "dependencies": ["feat-009"],
-      "status": "planned",
-      "evidence": ""
+      "status": "completed",
+      "evidence": "Built high-craft anti-AI-slop double-bezel CMS suite: AdminSidebar, AdminHeader, DataTable, ModalForm, R2Uploader, overview dashboard, projects manager, profile editor, experience manager, gallery manager, and skills manager."
     },
     {
       "id": "feat-011",
       "name": "Dynamic Frontend Data Migration & ISR Caching",
       "description": "Migrate landing page to dynamic database queries with revalidateTag ISR invalidation on CMS updates.",
       "dependencies": ["feat-010"],
-      "status": "planned",
-      "evidence": ""
+      "status": "completed",
+      "evidence": "Migrated app/page.tsx to Server Component with direct D1 queries via lib/data-fetcher.ts for Hero, Projects, Skills, Experience, and Gallery with 60s ISR revalidation and static fallbacks."
+    },
+    {
+      "id": "feat-012",
+      "name": "Visitor Analytics Tracking & Dashboard Telemetry Charts",
+      "description": "Log anonymous page visits into Cloudflare D1 with interactive SVG area chart, metrics, device breakdown, and traffic origin in CMS overview.",
+      "dependencies": ["feat-010"],
+      "status": "completed",
+      "evidence": "Built db/schema.ts visitorAnalytics table, /api/analytics/track beacon, /api/analytics/stats computation, AnalyticsTracker.tsx in RootLayout, and AnalyticsChart.tsx in admin dashboard overview."
     }
   ]
 }

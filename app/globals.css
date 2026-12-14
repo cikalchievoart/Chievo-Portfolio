@@ -5,48 +5,89 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --color-brand-cyan: #00f0ff;
-  --color-brand-indigo: #6366f1;
-  --color-brand-emerald: #10b981;
-  --color-brand-rose: #f43f5e;
-  --color-brand-amber: #f59e0b;
+  --color-brand-accent: #b83b14;
+  --color-brand-accent-dark: #e85d2f;
+  --color-brand-emerald: #0f6e47;
+  --color-brand-rose: #be123c;
+  --color-brand-amber: #b45309;
 
-  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-mono: "JetBrains Mono", "Fira Code", monospace;
+  --font-display: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-studio: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 :root {
-  --bg-base: #f8fafc;
+  --bg-base: #f6f4ef;
   --surface-card: #ffffff;
-  --surface-inner: #f1f5f9;
-  --surface-hover: #e2e8f0;
-  --text-main: #0f172a;
-  --text-sub: #334155;
-  --text-muted: #64748b;
-  --border-subtle: rgba(15, 23, 42, 0.08);
-  --border-glow: rgba(8, 145, 178, 0.3);
-  --scrollbar-bg: #f8fafc;
-  --scrollbar-thumb: rgba(15, 23, 42, 0.18);
-  --scrollbar-thumb-hover: rgba(8, 145, 178, 0.5);
+  --surface-inner: #ece8df;
+  --surface-hover: #e2ddd2;
+  --text-main: #141619;
+  --text-sub: #373d45;
+  --text-muted: #525a65;
+  --border-subtle: rgba(20, 22, 25, 0.14);
+  --border-control: #78808a;
+  --accent-fill: #b83b14;
+  --accent-text: #a3320f;
+  --scrollbar-bg: #f6f4ef;
+  --scrollbar-thumb: rgba(20, 22, 25, 0.25);
+  --scrollbar-thumb-hover: #b83b14;
   --grid-line: rgba(15, 23, 42, 0.05);
 }
 
 .dark {
-  --bg-base: #07090e;
-  --surface-card: #0c1017;
-  --surface-inner: #07090e;
-  --surface-hover: #131924;
-  --text-main: #f8fafc;
-  --text-sub: #cbd5e1;
-  --text-muted: #94a3b8;
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-glow: rgba(0, 240, 255, 0.3);
-  --scrollbar-bg: #07090e;
-  --scrollbar-thumb: rgba(255, 255, 255, 0.15);
-  --scrollbar-thumb-hover: rgba(0, 240, 255, 0.4);
+  --bg-base: #111315;
+  --surface-card: #181b1f;
+  --surface-inner: #20242a;
+  --surface-hover: #272c33;
+  --text-main: #f3f2ee;
+  --text-sub: #c7ccd1;
+  --text-muted: #9aa2ac;
+  --border-subtle: rgba(243, 242, 238, 0.14);
+  --border-control: #626a75;
+  --accent-fill: #e85d2f;
+  --accent-text: #f4784e;
+  --scrollbar-bg: #111315;
+  --scrollbar-thumb: rgba(243, 242, 238, 0.22);
+  --scrollbar-thumb-hover: #f4784e;
   --grid-line: rgba(255, 255, 255, 0.03);
+}
+
+/* ==========================================================================
+   Motion & Keyframes (60FPS Accelerated Animations)
+   ========================================================================== */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleUp {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 1; filter: drop-shadow(0 0 8px rgba(0, 240, 255, 0.4)); }
+  50% { opacity: 0.7; filter: drop-shadow(0 0 2px rgba(0, 240, 255, 0.2)); }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.25s ease-out forwards;
+}
+
+.animate-scaleUp {
+  animation: scaleUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-pulseGlow {
+  animation: pulseGlow 2s ease-in-out infinite;
 }
 
 /* ==========================================================================
@@ -62,7 +103,16 @@ body {
   background-color: var(--bg-base);
   color: var(--text-main);
   overflow-x: clip;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-fill);
+  outline-offset: 2px;
 }
 
 /* Smooth custom scrollbar */
@@ -263,5 +313,408 @@ body {
 .animate-project-reveal {
   animation: projectReveal 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
+
+/* ==========================================================================
+   SWAGGER UI CYBER-EDITORIAL DARK THEME
+   Anti-AI-slop & high contrast styling matching portfolio design system
+   ========================================================================== */
+.swagger-dark-theme .swagger-ui {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif !important;
+  color: #cbd5e1 !important;
+}
+
+/* General Typography & Headers */
+.swagger-dark-theme .swagger-ui .info {
+  margin: 20px 0 28px 0 !important;
+}
+
+.swagger-dark-theme .swagger-ui .info .title {
+  color: #ffffff !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 26px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em !important;
+}
+
+.swagger-dark-theme .swagger-ui .info .title small {
+  background: rgba(0, 240, 255, 0.15) !important;
+  color: #00f0ff !important;
+  border: 1px solid rgba(0, 240, 255, 0.3) !important;
+  border-radius: 9999px !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: 11px !important;
+  padding: 3px 10px !important;
+  top: -4px !important;
+}
+
+.swagger-dark-theme .swagger-ui .info .title small.version-stamp {
+  background: rgba(0, 240, 255, 0.15) !important;
+}
+
+.swagger-dark-theme .swagger-ui .info .description {
+  color: #94a3b8 !important;
+  font-size: 14px !important;
+  line-height: 1.6 !important;
+  margin-top: 10px !important;
+}
+
+.swagger-dark-theme .swagger-ui .info a {
+  color: #00f0ff !important;
+  text-decoration: none !important;
+  font-weight: 600 !important;
+}
+
+.swagger-dark-theme .swagger-ui .info a:hover {
+  text-decoration: underline !important;
+}
+
+/* Scheme Container & Auth Bar (Eliminate stark white block) */
+.swagger-dark-theme .swagger-ui .scheme-container {
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 12px 0 24px 0 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  margin-bottom: 24px !important;
+}
+
+.swagger-dark-theme .swagger-ui .auth-wrapper {
+  justify-content: flex-end !important;
+}
+
+.swagger-dark-theme .swagger-ui .btn.authorize {
+  background: rgba(0, 240, 255, 0.1) !important;
+  color: #00f0ff !important;
+  border: 1px solid rgba(0, 240, 255, 0.3) !important;
+  border-radius: 10px !important;
+  padding: 8px 18px !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  transition: all 0.2s ease !important;
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.1) !important;
+}
+
+.swagger-dark-theme .swagger-ui .btn.authorize:hover {
+  background: rgba(0, 240, 255, 0.2) !important;
+  box-shadow: 0 0 20px rgba(0, 240, 255, 0.25) !important;
+}
+
+.swagger-dark-theme .swagger-ui .btn.authorize svg {
+  fill: #00f0ff !important;
+}
+
+/* Tag & Section Headers */
+.swagger-dark-theme .swagger-ui .opblock-tag {
+  color: #f1f5f9 !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  padding: 14px 0 !important;
+  margin-bottom: 14px !important;
+}
+
+.swagger-dark-theme .swagger-ui .opblock-tag small {
+  color: #64748b !important;
+  font-family: 'JetBrains Mono', monospace !important;
+}
+
+.swagger-dark-theme .swagger-ui .opblock-tag:hover {
+  background: transparent !important;
+}
+
+/* Endpoint Operation Cards */
+.swagger-dark-theme .swagger-ui .opblock {
+  background: #0c1017 !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 12px !important;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.04) !important;
+  margin: 0 0 14px 0 !important;
+  transition: all 0.2s ease !important;
+}
+
+.swagger-dark-theme .swagger-ui .opblock:hover {
+  border-color: rgba(255, 255, 255, 0.16) !important;
+}
+
+.swagger-dark-theme .swagger-ui .opblock .opblock-summary {
+  padding: 10px 16px !important;
+  border: none !important;
+}
+
+.swagger-dark-theme .swagger-ui .opblock .opblock-summary-method {
+  font-family: 'JetBrains Mono', monospace !important;
+  font-weight: 800 !important;
+  font-size: 11px !important;
+  border-radius: 6px !important;
+  padding: 6px 12px !important;
+  min-width: 68px !important;
+  text-align: center !important;
+}
+
+.swagger-dark-theme .swagger-ui .opblock .opblock-summary-path {
+  color: #f8fafc !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+}
+
+.swagger-dark-theme .swagger-ui .opblock .opblock-summary-path a {
+  color: #f8fafc !important;
+}
+
+.swagger-dark-theme .swagger-ui .opblock .opblock-summary-description {
+  color: #94a3b8 !important;
+  font-size: 12px !important;
+}
+
+/* Specific Method Color Accents */
+.swagger-dark-theme .swagger-ui .opblock.opblock-get {
+  border-color: rgba(0, 240, 255, 0.25) !important;
+  background: rgba(0, 240, 255, 0.02) !important;
+}
+.swagger-dark-theme .swagger-ui .opblock.opblock-get .opblock-summary-method {
+  background: rgba(0, 240, 255, 0.2) !important;
+  color: #00f0ff !important;
+  border: 1px solid rgba(0, 240, 255, 0.4) !important;
+}
+
+.swagger-dark-theme .swagger-ui .opblock.opblock-post {
+  border-color: rgba(52, 211, 153, 0.25) !important;
+  background: rgba(52, 211, 153, 0.02) !important;
+}
+.swagger-dark-theme .swagger-ui .opblock.opblock-post .opblock-summary-method {
+  background: rgba(52, 211, 153, 0.2) !important;
+  color: #34d399 !important;
+  border: 1px solid rgba(52, 211, 153, 0.4) !important;
+}
+
+.swagger-dark-theme .swagger-ui .opblock.opblock-put {
+  border-color: rgba(251, 191, 36, 0.25) !important;
+  background: rgba(251, 191, 36, 0.02) !important;
+}
+.swagger-dark-theme .swagger-ui .opblock.opblock-put .opblock-summary-method {
+  background: rgba(251, 191, 36, 0.2) !important;
+  color: #fbbf24 !important;
+  border: 1px solid rgba(251, 191, 36, 0.4) !important;
+}
+
+.swagger-dark-theme .swagger-ui .opblock.opblock-delete {
+  border-color: rgba(244, 63, 94, 0.25) !important;
+  background: rgba(244, 63, 94, 0.02) !important;
+}
+.swagger-dark-theme .swagger-ui .opblock.opblock-delete .opblock-summary-method {
+  background: rgba(244, 63, 94, 0.2) !important;
+  color: #f43f5e !important;
+  border: 1px solid rgba(244, 63, 94, 0.4) !important;
+}
+
+/* Expanded Section Body */
+.swagger-dark-theme .swagger-ui .opblock-body {
+  background: #080a10 !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
+  padding: 16px 20px !important;
+}
+
+.swagger-dark-theme .swagger-ui .opblock-section-header {
+  background: #0f141d !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+  padding: 8px 14px !important;
+  border-radius: 8px !important;
+}
+
+.swagger-dark-theme .swagger-ui .opblock-section-header h4 {
+  color: #e2e8f0 !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: 12px !important;
+}
+
+.swagger-dark-theme .swagger-ui .tab {
+  color: #94a3b8 !important;
+  font-family: 'JetBrains Mono', monospace !important;
+}
+
+.swagger-dark-theme .swagger-ui .tab.active {
+  color: #00f0ff !important;
+}
+
+/* Tables, Parameters & Inputs */
+.swagger-dark-theme .swagger-ui table thead tr th,
+.swagger-dark-theme .swagger-ui table thead tr td {
+  color: #94a3b8 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: 11px !important;
+}
+
+.swagger-dark-theme .swagger-ui .parameter__name {
+  color: #00f0ff !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  font-weight: 700 !important;
+  font-size: 12px !important;
+}
+
+.swagger-dark-theme .swagger-ui .parameter__type {
+  color: #818cf8 !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: 11px !important;
+}
+
+.swagger-dark-theme .swagger-ui .parameter__in {
+  color: #64748b !important;
+  font-family: 'JetBrains Mono', monospace !important;
+}
+
+.swagger-dark-theme .swagger-ui input[type=text],
+.swagger-dark-theme .swagger-ui textarea,
+.swagger-dark-theme .swagger-ui select {
+  background: #0f141d !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 8px !important;
+  padding: 8px 12px !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: 12px !important;
+}
+
+.swagger-dark-theme .swagger-ui input[type=text]:focus,
+.swagger-dark-theme .swagger-ui textarea:focus,
+.swagger-dark-theme .swagger-ui select:focus {
+  border-color: rgba(0, 240, 255, 0.5) !important;
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.2) !important;
+  outline: none !important;
+}
+
+/* Responses & Code Blocks */
+.swagger-dark-theme .swagger-ui .response-col_status {
+  color: #34d399 !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  font-weight: 700 !important;
+  font-size: 12px !important;
+}
+
+.swagger-dark-theme .swagger-ui .response-col_description {
+  color: #cbd5e1 !important;
+  font-size: 12px !important;
+}
+
+.swagger-dark-theme .swagger-ui .responses-inner {
+  background: transparent !important;
+}
+
+.swagger-dark-theme .swagger-ui .highlight-code,
+.swagger-dark-theme .swagger-ui .microlight {
+  background: #07090e !important;
+  color: #e2e8f0 !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 8px !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: 12px !important;
+}
+
+/* Models & Schemas */
+.swagger-dark-theme .swagger-ui .models {
+  background: #0c1017 !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 12px !important;
+  padding: 16px !important;
+  margin-top: 24px !important;
+}
+
+.swagger-dark-theme .swagger-ui .models h4 {
+  color: #ffffff !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+}
+
+.swagger-dark-theme .swagger-ui .model-box {
+  background: #080a10 !important;
+  border-radius: 8px !important;
+  padding: 12px !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
+
+.swagger-dark-theme .swagger-ui .model {
+  color: #e2e8f0 !important;
+  font-family: 'JetBrains Mono', monospace !important;
+}
+
+.swagger-dark-theme .swagger-ui .model-title {
+  color: #00f0ff !important;
+}
+
+.swagger-dark-theme .swagger-ui .property {
+  color: #cbd5e1 !important;
+}
+
+.swagger-dark-theme .swagger-ui .prop-type {
+  color: #818cf8 !important;
+}
+
+/* Action Buttons (Try It Out, Execute, Clear) */
+.swagger-dark-theme .swagger-ui .btn.try-out__btn {
+  background: rgba(255, 255, 255, 0.05) !important;
+  color: #00f0ff !important;
+  border: 1px solid rgba(0, 240, 255, 0.3) !important;
+  border-radius: 8px !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: 11px !important;
+  padding: 4px 12px !important;
+}
+
+.swagger-dark-theme .swagger-ui .btn.try-out__btn:hover {
+  background: rgba(0, 240, 255, 0.15) !important;
+}
+
+.swagger-dark-theme .swagger-ui .btn.execute {
+  background: linear-gradient(135deg, #00f0ff, #0284c7) !important;
+  color: #000000 !important;
+  font-weight: 700 !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  border: none !important;
+  border-radius: 8px !important;
+  padding: 8px 24px !important;
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.25) !important;
+}
+
+.swagger-dark-theme .swagger-ui .btn.btn-clear {
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: #94a3b8 !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 8px !important;
+  font-family: 'JetBrains Mono', monospace !important;
+}
+
+/* Modal UX & Dialogs */
+.swagger-dark-theme .swagger-ui .dialog-ux .backdrop-ux {
+  background: rgba(0, 0, 0, 0.8) !important;
+  backdrop-filter: blur(12px) !important;
+}
+
+.swagger-dark-theme .swagger-ui .dialog-ux .modal-ux {
+  background: #0c1017 !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.9) !important;
+}
+
+.swagger-dark-theme .swagger-ui .dialog-ux .modal-ux-header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  padding: 16px 20px !important;
+}
+
+.swagger-dark-theme .swagger-ui .dialog-ux .modal-ux-header h3 {
+  color: #ffffff !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+}
+
+.swagger-dark-theme .swagger-ui .dialog-ux .modal-ux-content {
+  color: #cbd5e1 !important;
+  padding: 20px !important;
+}
+
+.swagger-dark-theme .swagger-ui .dialog-ux .modal-ux-content h4 {
+  color: #f1f5f9 !important;
+}
+
 
 

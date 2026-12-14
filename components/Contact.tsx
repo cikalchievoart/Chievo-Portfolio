@@ -34,7 +34,7 @@ export default function Contact() {
   const handleSendOtp = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsLoading(true);
-    setStatusMessage("Sending secure verification code...");
+    setStatusMessage("Sending 6-digit verification code...");
     setStatusType("info");
 
     try {
@@ -52,12 +52,14 @@ export default function Contact() {
         setStatusMessage("");
         setStep(2);
       } else {
-        setStatusMessage(data.error || "Failed to send verification code. Please try again.");
+        setStatusMessage(
+          data.error || "Failed to send verification code. Please try again."
+        );
         setStatusType("error");
       }
     } catch (err) {
       console.error("Contact form error:", err);
-      setStatusMessage("Network error. Please try again or reach out directly.");
+      setStatusMessage("Network error. Please try again or email directly.");
       setStatusType("error");
     } finally {
       setIsLoading(false);
@@ -73,7 +75,7 @@ export default function Contact() {
     }
 
     setIsLoading(true);
-    setStatusMessage("Verifying code & sending message...");
+    setStatusMessage("Verifying code and sending message...");
     setStatusType("info");
 
     try {
@@ -89,7 +91,7 @@ export default function Contact() {
       const data = await res.json();
 
       if (data.success) {
-        setStatusMessage("Message delivered successfully! I will respond promptly.");
+        setStatusMessage("Message delivered. I will respond promptly.");
         setStatusType("success");
         setFormData({ name: "", email: "", subject: "", message: "", website: "" });
         setOtpCode("");
@@ -111,271 +113,280 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-24 relative overflow-hidden">
-      {/* Glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-cyan-500/5 rounded-full blur-[140px] pointer-events-none" />
-
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
-
-        {/* Header */}
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-16 pb-6 border-b border-slate-200 dark:border-white/10">
+    <section
+      id="contact"
+      className="py-20 sm:py-24 border-b border-[#141619]/12 dark:border-[#F3F2EE]/12"
+    >
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 mb-10">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-700 dark:text-cyan-400 text-xs font-mono mb-3">
-              <span>06</span>
-              <span>/</span>
-              <span>GET IN TOUCH</span>
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
-              Let&apos;s Build Something Together
+            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#141619] dark:text-[#F3F2EE]">
+              Start a Conversation
             </h2>
+            <p className="text-sm sm:text-base text-[#373D45] dark:text-[#C7CCD1] mt-2">
+              Available for VR/simulation builds, game programming roles, and IT infrastructure engineering.
+            </p>
           </div>
-
-          <div className="text-xs font-mono text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-white/[0.03] border border-slate-200 dark:border-white/10 px-3.5 py-1.5 rounded-full">
-            Response Time: &lt; 24h
-          </div>
+          <span className="text-xs font-mono text-[#525A65] dark:text-[#9AA2AC]">
+            Typical reply within 24 hours
+          </span>
         </div>
 
-        {/* 2-Column Contact Surface */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Left Column: Direct Channels */}
+          <div className="lg:col-span-5 rounded-lg bg-[#FFFFFF] dark:bg-[#181B1F] border border-[#141619]/15 dark:border-[#F3F2EE]/15 p-6">
+            <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-[#E6F4ED] text-[#0F6E47] dark:bg-[#0F6E47]/25 dark:text-[#34D399] text-xs font-mono font-semibold mb-4">
+              <i className="fas fa-check-circle text-xs" aria-hidden="true"></i>
+              <span>Open for Full-time &amp; Project Work</span>
+            </div>
 
-          {/* Left Column: Direct Info & Availability Card */}
-          <div className="lg:col-span-5 space-y-6">
-            <div className="bezel-container border border-slate-200/80 dark:border-transparent">
-              <div className="bezel-inner p-6 sm:p-7">
+            <h3 className="font-display text-xl font-bold text-[#141619] dark:text-[#F3F2EE] mb-2">
+              Direct Contact Details
+            </h3>
+            <p className="text-sm text-[#373D45] dark:text-[#C7CCD1] leading-relaxed mb-6">
+              Send an inquiry through the form or reach out directly via email below.
+            </p>
 
-                {/* Live Status Badge */}
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-400 text-xs font-mono mb-4">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 dark:bg-emerald-400 animate-pulse" />
-                  <span>Available for Full-time & Projects</span>
+            <div className="space-y-3 pt-4 border-t border-[#141619]/12 dark:border-[#F3F2EE]/12 text-xs font-mono">
+              <div className="flex items-center justify-between gap-2 p-2.5 rounded-md bg-[#ECE8DF]/70 dark:bg-[#20242A] border border-[#141619]/12 dark:border-[#F3F2EE]/12">
+                <div className="flex items-center gap-2.5 text-[#141619] dark:text-[#F3F2EE] min-w-0">
+                  <i className="fas fa-envelope text-[#A3320F] dark:text-[#F4784E]" aria-hidden="true"></i>
+                  <span className="truncate">cikalchievo01@gmail.com</span>
                 </div>
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  className="min-h-[44px] px-3 rounded-md bg-[#FFFFFF] hover:bg-[#E2DDD2] dark:bg-[#181B1F] dark:hover:bg-[#272C33] text-[#141619] dark:text-[#F3F2EE] border border-[#78808A] dark:border-[#626A75] text-xs font-semibold transition-colors shrink-0"
+                  aria-label="Copy email address"
+                >
+                  {copiedEmail ? "Copied" : "Copy"}
+                </button>
+              </div>
 
-                <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">
-                  Direct Inquiries & Collaboration
-                </h3>
-                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-                  Whether you have an VR & simulation project, a modern web app to build, or IT systems to architect, feel free to reach out directly or send a message via the form.
-                </p>
+              <div className="flex items-center gap-2.5 p-3 rounded-md bg-[#ECE8DF]/70 dark:bg-[#20242A] border border-[#141619]/12 dark:border-[#F3F2EE]/12 text-[#373D45] dark:text-[#C7CCD1]">
+                <i className="fas fa-map-marker-alt text-[#A3320F] dark:text-[#F4784E]" aria-hidden="true"></i>
+                <span>Batam, Riau Islands, Indonesia (UTC+7)</span>
+              </div>
 
-                <div className="space-y-3 pt-4 border-t border-slate-100 dark:border-white/10 font-mono text-xs">
-                  {/* Email with 1-click copy */}
-                  <div className="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/5">
-                    <div className="flex items-center gap-2.5 text-slate-800 dark:text-slate-300">
-                      <i className="fas fa-envelope text-cyan-600 dark:text-cyan-400"></i>
-                      <span>cikalchievo01@gmail.com</span>
+              <div className="flex items-center gap-2.5 p-3 rounded-md bg-[#ECE8DF]/70 dark:bg-[#20242A] border border-[#141619]/12 dark:border-[#F3F2EE]/12 text-[#525A65] dark:text-[#9AA2AC]">
+                <i className="fas fa-shield-alt text-[#0F6E47] dark:text-[#34D399]" aria-hidden="true"></i>
+                <span>Verified with 6-digit email OTP before delivery</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Column: Contact Form */}
+          <div className="lg:col-span-7 rounded-lg bg-[#FFFFFF] dark:bg-[#181B1F] border border-[#141619]/15 dark:border-[#F3F2EE]/15 p-6 sm:p-7">
+            <form onSubmit={step === 1 ? handleSendOtp : handleVerifyOtp}>
+              <input
+                type="text"
+                name="website"
+                value={formData.website || ""}
+                onChange={handleInputChange}
+                style={{ position: "absolute", left: "-9999px", opacity: 0, height: 0, width: 0 }}
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+              />
+
+              {step === 1 && (
+                <div className="space-y-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label
+                        htmlFor="contact-name"
+                        className="block text-xs font-mono font-semibold text-[#373D45] dark:text-[#C7CCD1] mb-1.5"
+                      >
+                        Your Name
+                      </label>
+                      <input
+                        id="contact-name"
+                        type="text"
+                        name="name"
+                        required
+                        value={formData.name}
+                        onChange={handleInputChange}
+                        placeholder="Your Name"
+                        className="w-full min-h-[44px] px-3.5 py-2.5 rounded-md bg-[#F6F4EF] dark:bg-[#111315] border border-[#78808A] dark:border-[#626A75] text-[#141619] dark:text-[#F3F2EE] placeholder-[#525A65] dark:placeholder-[#9AA2AC] text-sm transition-colors"
+                      />
                     </div>
-                    <button
-                      onClick={handleCopyEmail}
-                      className="px-2.5 py-1 rounded-md bg-slate-200/70 hover:bg-slate-200 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white text-[11px] transition-colors"
-                      title="Copy email"
+
+                    <div>
+                      <label
+                        htmlFor="contact-email"
+                        className="block text-xs font-mono font-semibold text-[#373D45] dark:text-[#C7CCD1] mb-1.5"
+                      >
+                        Email Address
+                      </label>
+                      <input
+                        id="contact-email"
+                        type="email"
+                        name="email"
+                        required
+                        value={formData.email}
+                        onChange={handleInputChange}
+                        placeholder="email@example.com"
+                        className="w-full min-h-[44px] px-3.5 py-2.5 rounded-md bg-[#F6F4EF] dark:bg-[#111315] border border-[#78808A] dark:border-[#626A75] text-[#141619] dark:text-[#F3F2EE] placeholder-[#525A65] dark:placeholder-[#9AA2AC] text-sm transition-colors"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="contact-subject"
+                      className="block text-xs font-mono font-semibold text-[#373D45] dark:text-[#C7CCD1] mb-1.5"
                     >
-                      {copiedEmail ? "Copied!" : "Copy"}
+                      Subject
+                    </label>
+                    <input
+                      id="contact-subject"
+                      type="text"
+                      name="subject"
+                      required
+                      value={formData.subject}
+                      onChange={handleInputChange}
+                      placeholder="Project inquiry or role opportunity"
+                      className="w-full min-h-[44px] px-3.5 py-2.5 rounded-md bg-[#F6F4EF] dark:bg-[#111315] border border-[#78808A] dark:border-[#626A75] text-[#141619] dark:text-[#F3F2EE] placeholder-[#525A65] dark:placeholder-[#9AA2AC] text-sm transition-colors"
+                    />
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="contact-message"
+                      className="block text-xs font-mono font-semibold text-[#373D45] dark:text-[#C7CCD1] mb-1.5"
+                    >
+                      Message
+                    </label>
+                    <textarea
+                      id="contact-message"
+                      name="message"
+                      required
+                      rows={4}
+                      value={formData.message}
+                      onChange={handleInputChange}
+                      placeholder="Share project scope, timeline, or questions..."
+                      className="w-full px-3.5 py-2.5 rounded-md bg-[#F6F4EF] dark:bg-[#111315] border border-[#78808A] dark:border-[#626A75] text-[#141619] dark:text-[#F3F2EE] placeholder-[#525A65] dark:placeholder-[#9AA2AC] text-sm transition-colors resize-none"
+                    />
+                  </div>
+
+                  {statusMessage && (
+                    <div
+                      role="status"
+                      aria-live="polite"
+                      className={`p-3 rounded-md text-xs font-mono border flex items-center gap-2 ${
+                        statusType === "error"
+                          ? "bg-rose-50 dark:bg-rose-950/50 border-rose-700/40 text-rose-800 dark:text-rose-200"
+                          : statusType === "success"
+                          ? "bg-[#E6F4ED] dark:bg-[#0F6E47]/25 border-[#0F6E47]/40 text-[#0F6E47] dark:text-[#34D399]"
+                          : "bg-[#ECE8DF] dark:bg-[#20242A] border-[#78808A] text-[#141619] dark:text-[#F3F2EE]"
+                      }`}
+                    >
+                      <i
+                        className={`fas ${
+                          statusType === "error"
+                            ? "fa-exclamation-triangle"
+                            : statusType === "success"
+                            ? "fa-check-circle"
+                            : "fa-info-circle"
+                        }`}
+                        aria-hidden="true"
+                      ></i>
+                      <span>{statusMessage}</span>
+                    </div>
+                  )}
+
+                  <button
+                    type="submit"
+                    disabled={isLoading}
+                    className="w-full min-h-[44px] py-3 rounded-md bg-[#B83B14] hover:bg-[#9D300F] text-[#FFFFFF] dark:bg-[#E85D2F] dark:hover:bg-[#F4784E] dark:text-[#111315] font-semibold text-sm transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+                  >
+                    {isLoading ? (
+                      <>
+                        <i className="fas fa-spinner fa-spin text-xs" aria-hidden="true"></i>
+                        <span>Sending Verification Code...</span>
+                      </>
+                    ) : (
+                      <span>Request OTP &amp; Send Message</span>
+                    )}
+                  </button>
+                </div>
+              )}
+
+              {step === 2 && (
+                <div className="space-y-5 text-center py-2">
+                  <div className="w-12 h-12 rounded-md bg-[#ECE8DF] dark:bg-[#20242A] border border-[#78808A] dark:border-[#626A75] text-[#A3320F] dark:text-[#F4784E] flex items-center justify-center mx-auto text-lg">
+                    <i className="fas fa-key" aria-hidden="true"></i>
+                  </div>
+
+                  <div>
+                    <h4 className="font-display text-lg font-bold text-[#141619] dark:text-[#F3F2EE] mb-1">
+                      Enter Verification Code
+                    </h4>
+                    <p className="text-sm text-[#373D45] dark:text-[#C7CCD1]">
+                      A 6-digit code was sent to{" "}
+                      <span className="text-[#A3320F] dark:text-[#F4784E] font-mono font-semibold">
+                        {formData.email}
+                      </span>
+                    </p>
+                  </div>
+
+                  <div className="max-w-xs mx-auto">
+                    <label htmlFor="contact-otp" className="sr-only">
+                      6-digit verification code
+                    </label>
+                    <input
+                      id="contact-otp"
+                      type="text"
+                      inputMode="numeric"
+                      maxLength={6}
+                      value={otpCode}
+                      onChange={(e) => setOtpCode(e.target.value)}
+                      placeholder="000000"
+                      autoFocus
+                      className="w-full min-h-[48px] px-4 py-3 rounded-md bg-[#F6F4EF] dark:bg-[#111315] border border-[#78808A] dark:border-[#626A75] text-center text-2xl font-mono tracking-[0.35em] text-[#141619] dark:text-[#F3F2EE]"
+                    />
+                  </div>
+
+                  {statusMessage && (
+                    <div
+                      role="status"
+                      aria-live="polite"
+                      className={`p-3 rounded-md text-xs font-mono border flex items-center justify-center gap-2 ${
+                        statusType === "error"
+                          ? "bg-rose-50 dark:bg-rose-950/50 border-rose-700/40 text-rose-800 dark:text-rose-200"
+                          : statusType === "success"
+                          ? "bg-[#E6F4ED] dark:bg-[#0F6E47]/25 border-[#0F6E47]/40 text-[#0F6E47] dark:text-[#34D399]"
+                          : "bg-[#ECE8DF] dark:bg-[#20242A] border-[#78808A] text-[#141619] dark:text-[#F3F2EE]"
+                      }`}
+                    >
+                      <span>{statusMessage}</span>
+                    </div>
+                  )}
+
+                  <div className="flex gap-3 pt-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setStep(1);
+                        setStatusMessage("");
+                      }}
+                      className="w-1/3 min-h-[44px] rounded-md bg-[#ECE8DF] hover:bg-[#E2DDD2] dark:bg-[#20242A] dark:hover:bg-[#272C33] border border-[#78808A] dark:border-[#626A75] text-[#141619] dark:text-[#F3F2EE] text-sm font-semibold transition-colors"
+                    >
+                      Back
+                    </button>
+                    <button
+                      type="submit"
+                      disabled={isLoading}
+                      className="w-2/3 min-h-[44px] rounded-md bg-[#B83B14] hover:bg-[#9D300F] text-[#FFFFFF] dark:bg-[#E85D2F] dark:hover:bg-[#F4784E] dark:text-[#111315] text-sm font-semibold transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+                    >
+                      {isLoading ? "Verifying..." : "Verify & Deliver Message"}
                     </button>
                   </div>
-
-                  {/* Location */}
-                  <div className="flex items-center gap-2.5 p-3 rounded-xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/5 text-slate-800 dark:text-slate-300">
-                    <i className="fas fa-map-marker-alt text-rose-500 dark:text-rose-400"></i>
-                    <span>Batam, Riau Islands, Indonesia (UTC+7)</span>
-                  </div>
-
-                  {/* Security badge */}
-                  <div className="flex items-center gap-2.5 p-3 rounded-xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/5 text-slate-500 dark:text-slate-400 text-[11px]">
-                    <i className="fas fa-shield-alt text-emerald-600 dark:text-emerald-400"></i>
-                    <span>Protected by 2-Step OTP Authentication</span>
-                  </div>
                 </div>
-
-              </div>
-            </div>
+              )}
+            </form>
           </div>
-
-          {/* Right Column: High-Precision Form */}
-          <div className="lg:col-span-7">
-            <div className="bezel-container border border-slate-200/80 dark:border-transparent">
-              <div className="bezel-inner p-6 sm:p-8">
-
-                <form onSubmit={step === 1 ? handleSendOtp : handleVerifyOtp}>
-                  {/* Honeypot for bot protection */}
-                  <input
-                    type="text"
-                    name="website"
-                    value={formData.website || ""}
-                    onChange={handleInputChange}
-                    style={{ position: "absolute", left: "-9999px", opacity: 0, height: 0, width: 0 }}
-                    tabIndex={-1}
-                    autoComplete="off"
-                  />
-
-                  {/* Step 1: Message Input */}
-                  {step === 1 && (
-                    <div className="space-y-4">
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                          <label className="block text-xs font-mono text-slate-600 dark:text-slate-400 mb-1.5">
-                            Your Name
-                          </label>
-                          <input
-                            type="text"
-                            name="name"
-                            required
-                            value={formData.name}
-                            onChange={handleInputChange}
-                            placeholder="John Doe"
-                            className="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 text-sm focus:outline-none focus:border-cyan-500 dark:focus:border-cyan-400/80 focus:ring-1 focus:ring-cyan-500/30 dark:focus:ring-cyan-400/30 transition-all"
-                          />
-                        </div>
-
-                        <div>
-                          <label className="block text-xs font-mono text-slate-600 dark:text-slate-400 mb-1.5">
-                            Email Address
-                          </label>
-                          <input
-                            type="email"
-                            name="email"
-                            required
-                            value={formData.email}
-                            onChange={handleInputChange}
-                            placeholder="john@example.com"
-                            className="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 text-sm focus:outline-none focus:border-cyan-500 dark:focus:border-cyan-400/80 focus:ring-1 focus:ring-cyan-500/30 dark:focus:ring-cyan-400/30 transition-all"
-                          />
-                        </div>
-                      </div>
-
-                      <div>
-                        <label className="block text-xs font-mono text-slate-600 dark:text-slate-400 mb-1.5">
-                          Subject / Topic
-                        </label>
-                        <input
-                          type="text"
-                          name="subject"
-                          required
-                          value={formData.subject}
-                          onChange={handleInputChange}
-                          placeholder="Project Inquiry / Job Opportunity"
-                          className="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 text-sm focus:outline-none focus:border-cyan-500 dark:focus:border-cyan-400/80 focus:ring-1 focus:ring-cyan-500/30 dark:focus:ring-cyan-400/30 transition-all"
-                        />
-                      </div>
-
-                      <div>
-                        <label className="block text-xs font-mono text-slate-600 dark:text-slate-400 mb-1.5">
-                          Message
-                        </label>
-                        <textarea
-                          name="message"
-                          required
-                          rows={4}
-                          value={formData.message}
-                          onChange={handleInputChange}
-                          placeholder="Tell me about your project, timeline, or inquiries..."
-                          className="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 text-sm focus:outline-none focus:border-cyan-500 dark:focus:border-cyan-400/80 focus:ring-1 focus:ring-cyan-500/30 dark:focus:ring-cyan-400/30 transition-all resize-none"
-                        />
-                      </div>
-
-                      {statusMessage && (
-                        <div
-                          className={`p-3 rounded-xl text-xs font-mono text-center border ${statusType === "error"
-                              ? "bg-rose-500/10 border-rose-500/30 text-rose-700 dark:text-rose-300"
-                              : statusType === "success"
-                                ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-700 dark:text-emerald-300"
-                                : "bg-cyan-500/10 border-cyan-500/30 text-cyan-700 dark:text-cyan-300"
-                            }`}
-                        >
-                          {statusMessage}
-                        </div>
-                      )}
-
-                      <button
-                        type="submit"
-                        disabled={isLoading}
-                        className="w-full py-3 rounded-full bg-gradient-to-r from-cyan-500 to-teal-500 dark:from-cyan-400 dark:to-teal-400 text-white dark:text-[#07090e] font-semibold text-xs uppercase tracking-wider hover:shadow-lg hover:shadow-cyan-500/25 transition-all duration-300 hover:scale-[1.01] active:scale-[0.99] disabled:opacity-50 flex items-center justify-center gap-2"
-                      >
-                        {isLoading ? (
-                          <>
-                            <i className="fas fa-spinner fa-spin text-xs"></i>
-                            <span>Sending Verification Code...</span>
-                          </>
-                        ) : (
-                          <>
-                            <span>Send Message</span>
-                            <span className="font-mono text-sm">→</span>
-                          </>
-                        )}
-                      </button>
-                    </div>
-                  )}
-
-                  {/* Step 2: OTP Verification */}
-                  {step === 2 && (
-                    <div className="space-y-5 text-center py-2">
-                      <div className="w-12 h-12 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-600 dark:text-cyan-400 flex items-center justify-center mx-auto text-lg">
-                        <i className="fas fa-key"></i>
-                      </div>
-
-                      <div>
-                        <h4 className="text-base font-bold text-slate-900 dark:text-white mb-1">
-                          Enter Verification Code
-                        </h4>
-                        <p className="text-xs text-slate-600 dark:text-slate-400">
-                          A 6-digit code has been sent to{" "}
-                          <span className="text-cyan-700 dark:text-cyan-400 font-mono">{formData.email}</span>
-                        </p>
-                      </div>
-
-                      <div className="max-w-xs mx-auto">
-                        <input
-                          type="text"
-                          maxLength={6}
-                          value={otpCode}
-                          onChange={(e) => setOtpCode(e.target.value)}
-                          placeholder="------"
-                          autoFocus
-                          className="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-cyan-500/50 dark:border-cyan-400/40 text-center text-2xl font-mono tracking-[0.4em] text-cyan-700 dark:text-cyan-300 focus:outline-none focus:ring-2 focus:ring-cyan-500/30 dark:focus:ring-cyan-400/30"
-                        />
-                      </div>
-
-                      {statusMessage && (
-                        <div
-                          className={`p-3 rounded-xl text-xs font-mono text-center border ${statusType === "error"
-                              ? "bg-rose-500/10 border-rose-500/30 text-rose-700 dark:text-rose-300"
-                              : statusType === "success"
-                                ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-700 dark:text-emerald-300"
-                                : "bg-cyan-500/10 border-cyan-500/30 text-cyan-700 dark:text-cyan-300"
-                            }`}
-                        >
-                          {statusMessage}
-                        </div>
-                      )}
-
-                      <div className="flex gap-3 pt-2">
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setStep(1);
-                            setStatusMessage("");
-                          }}
-                          className="w-1/3 py-2.5 rounded-full bg-slate-100 hover:bg-slate-200 dark:bg-white/[0.04] dark:hover:bg-white/[0.08] text-slate-700 dark:text-slate-300 text-xs font-medium transition-all"
-                        >
-                          Back
-                        </button>
-                        <button
-                          type="submit"
-                          disabled={isLoading}
-                          className="w-2/3 py-2.5 rounded-full bg-gradient-to-r from-cyan-500 to-teal-500 dark:from-cyan-400 dark:to-teal-400 text-white dark:text-[#07090e] text-xs font-semibold uppercase tracking-wider hover:shadow-lg hover:shadow-cyan-500/25 transition-all disabled:opacity-50 flex items-center justify-center gap-2"
-                        >
-                          {isLoading ? "Verifying..." : "Verify & Confirm"}
-                        </button>
-                      </div>
-                    </div>
-                  )}
-
-                </form>
-
-              </div>
-            </div>
-          </div>
-
         </div>
-
       </div>
     </section>
   );

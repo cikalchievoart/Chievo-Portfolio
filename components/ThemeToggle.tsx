@@ -22,12 +22,12 @@ export default function ThemeToggle({
   if (!mounted) {
     return (
       <div
-        className={`inline-flex items-center gap-1 p-1 rounded-full bg-slate-200/50 dark:bg-white/5 border border-slate-300/60 dark:border-white/10 ${className}`}
+        className={`inline-flex items-center gap-1 p-1 rounded-md bg-[#ECE8DF] dark:bg-[#20242A] border border-[#78808A]/60 dark:border-[#626A75]/60 ${className}`}
         aria-hidden="true"
       >
-        <div className="w-6 h-6 rounded-full opacity-0" />
-        <div className="w-6 h-6 rounded-full opacity-0" />
-        <div className="w-6 h-6 rounded-full opacity-0" />
+        <div className="w-11 h-11 rounded" />
+        <div className="w-11 h-11 rounded" />
+        <div className="w-11 h-11 rounded" />
       </div>
     );
   }
@@ -41,10 +41,14 @@ export default function ThemeToggle({
   if (variant === "expanded") {
     return (
       <div className={`flex flex-col gap-2 ${className}`}>
-        <span className="text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">
-          Theme Mode
+        <span className="text-xs font-mono text-[#525A65] dark:text-[#9AA2AC]">
+          Theme
         </span>
-        <div className="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10">
+        <div
+          role="radiogroup"
+          aria-label="Theme selection"
+          className="grid grid-cols-3 gap-1.5 p-1 rounded-md bg-[#ECE8DF] dark:bg-[#20242A] border border-[#78808A] dark:border-[#626A75]"
+        >
           {themes.map((t) => {
             const isActive = theme === t.id;
             return (
@@ -52,14 +56,16 @@ export default function ThemeToggle({
                 key={t.id}
                 onClick={() => setTheme(t.id)}
                 type="button"
-                className={`flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-lg text-xs font-medium transition-all duration-200 ${
+                role="radio"
+                aria-checked={isActive}
+                className={`flex items-center justify-center gap-1.5 min-h-[44px] px-2.5 rounded text-xs font-medium transition-colors ${
                   isActive
-                    ? "bg-white dark:bg-cyan-500/20 text-cyan-700 dark:text-cyan-300 border border-slate-200 dark:border-cyan-500/40 shadow-sm font-semibold"
-                    : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/50 dark:hover:bg-white/5"
+                    ? "bg-[#FFFFFF] dark:bg-[#111315] text-[#141619] dark:text-[#F3F2EE] border border-[#78808A] dark:border-[#626A75] font-semibold"
+                    : "text-[#373D45] dark:text-[#C7CCD1] hover:bg-[#E2DDD2] dark:hover:bg-[#272C33]"
                 }`}
                 title={`Switch to ${t.label} theme`}
               >
-                <i className={`fas ${t.icon} text-xs`}></i>
+                <i className={`fas ${t.icon} text-xs`} aria-hidden="true"></i>
                 <span>{t.label}</span>
               </button>
             );
@@ -73,7 +79,7 @@ export default function ThemeToggle({
     <div
       role="radiogroup"
       aria-label="Theme selection"
-      className={`inline-flex items-center gap-0.5 p-1 rounded-full bg-slate-200/70 dark:bg-white/5 border border-slate-300/60 dark:border-white/10 backdrop-blur-md shadow-inner transition-colors ${className}`}
+      className={`inline-flex items-center gap-0.5 p-0.5 rounded-md bg-[#ECE8DF] dark:bg-[#20242A] border border-[#78808A] dark:border-[#626A75] ${className}`}
     >
       {themes.map((t) => {
         const isActive = theme === t.id;
@@ -84,14 +90,15 @@ export default function ThemeToggle({
             type="button"
             role="radio"
             aria-checked={isActive}
+            aria-label={`${t.label} theme`}
             title={`${t.label} theme`}
-            className={`relative flex items-center justify-center w-7 h-7 rounded-full text-xs transition-all duration-300 ${
+            className={`relative flex items-center justify-center min-w-[44px] min-h-[44px] rounded text-xs transition-colors ${
               isActive
-                ? "bg-white dark:bg-cyan-400/20 text-cyan-600 dark:text-cyan-300 shadow-sm border border-slate-200 dark:border-cyan-400/40 scale-105"
-                : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-300/50 dark:hover:bg-white/5"
+                ? "bg-[#FFFFFF] dark:bg-[#111315] text-[#A3320F] dark:text-[#F4784E] border border-[#78808A]/70 dark:border-[#626A75]"
+                : "text-[#373D45] dark:text-[#C7CCD1] hover:text-[#141619] dark:hover:text-[#F3F2EE] hover:bg-[#E2DDD2] dark:hover:bg-[#272C33]"
             }`}
           >
-            <i className={`fas ${t.icon} text-[11px]`}></i>
+            <i className={`fas ${t.icon} text-xs`} aria-hidden="true"></i>
           </button>
         );
       })}

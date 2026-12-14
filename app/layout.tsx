@@ -1,21 +1,22 @@
 import React from "react";
 import type { Metadata, Viewport } from "next";
 import { ThemeProvider } from "../components/ThemeProvider";
+import AnalyticsTracker from "../components/AnalyticsTracker";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Cikal Chievo Arment — IT & Multimedia Enthusiast",
+  title: "Cikal Chievo Arment | IT & Multimedia Enthusiast",
   description:
-    "Portfolio of Cikal Chievo Arment — Software Developer, 3D Environment Designer, and Systems Engineer crafting interactive worlds, hardware integrations, and modern web applications.",
+    "Portfolio of Cikal Chievo Arment: VR game programming in Unity, hardware-integrated simulators, and IT infrastructure engineering from Batam, Indonesia.",
   keywords: [
     "Cikal Chievo Arment",
-    "Software Developer",
-    "3D Environment Designer",
-    "Unity",
+    "Game Programmer",
+    "VR Developer",
+    "Unity 3D",
+    "Systems Engineer",
+    "IT Support",
     "Next.js",
-    "React",
     "TypeScript",
-    "VR Experience",
     "Batam",
     "Indonesia",
   ],
@@ -27,8 +28,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f8fafc" },
-    { media: "(prefers-color-scheme: dark)", color: "#07090e" },
+    { media: "(prefers-color-scheme: light)", color: "#f6f4ef" },
+    { media: "(prefers-color-scheme: dark)", color: "#111315" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -51,20 +52,21 @@ export default function RootLayout({
         />
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
         />
         <link
           rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
         />
       </head>
-      <body className="min-h-[100dvh] font-sans antialiased selection:bg-cyan-500/25 selection:text-cyan-700 dark:selection:text-cyan-200 overflow-x-clip">
+      <body className="min-h-[100dvh] font-sans antialiased bg-[#F6F4EF] text-[#141619] dark:bg-[#111315] dark:text-[#F3F2EE] selection:bg-[#B83B14]/20 selection:text-[#141619] dark:selection:bg-[#E85D2F]/30 dark:selection:text-[#F3F2EE] overflow-x-clip">
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
           enableSystem
           disableTransitionOnChange={false}
         >
+          <AnalyticsTracker />
           {children}
         </ThemeProvider>
       </body>

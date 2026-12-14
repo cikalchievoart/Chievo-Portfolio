@@ -32,55 +32,57 @@ export default function ImageModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/90 backdrop-blur-xl"
+      role="dialog"
+      aria-modal="true"
+      aria-label={`Image lightbox, photo ${currentIndex + 1} of ${images.length}`}
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/90 backdrop-blur-md"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      {/* Close Button */}
       <button
+        type="button"
         onClick={onClose}
-        className="absolute top-4 right-4 sm:top-6 sm:right-6 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-all z-50 focus:outline-none"
+        className="absolute top-4 right-4 sm:top-6 sm:right-6 min-w-[44px] min-h-[44px] rounded-md bg-[#181B1F] hover:bg-[#272C33] text-[#F3F2EE] border border-[#626A75] flex items-center justify-center transition-colors z-50"
         aria-label="Close image preview"
       >
-        <i className="fas fa-times text-base"></i>
+        <i className="fas fa-times text-base" aria-hidden="true"></i>
       </button>
 
-      {/* Main Image Container */}
       <div className="relative max-w-5xl w-full max-h-[85vh] flex flex-col items-center justify-center">
-        <div className="relative w-full rounded-2xl overflow-hidden border border-white/15 bg-black/60 shadow-2xl flex items-center justify-center">
+        <div className="relative w-full rounded-lg overflow-hidden border border-[#626A75] bg-black flex items-center justify-center">
           <img
             src={images[currentIndex]}
-            alt={`Preview ${currentIndex + 1}`}
+            alt={`Preview ${currentIndex + 1} of ${images.length}`}
             className="w-full max-h-[75vh] object-contain select-none"
           />
 
-          {/* Navigation Controls */}
           {images.length > 1 && (
             <>
               <button
+                type="button"
                 onClick={onPrev}
                 disabled={currentIndex === 0}
-                className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/75 hover:bg-black text-white flex items-center justify-center disabled:opacity-20 transition-all focus:outline-none"
+                className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] rounded-md bg-[#141619]/90 hover:bg-[#141619] text-[#FFFFFF] border border-[#626A75] flex items-center justify-center disabled:opacity-30 transition-opacity"
                 aria-label="Previous image"
               >
-                <i className="fas fa-chevron-left text-sm"></i>
+                <i className="fas fa-chevron-left text-sm" aria-hidden="true"></i>
               </button>
               <button
+                type="button"
                 onClick={onNext}
                 disabled={currentIndex === images.length - 1}
-                className="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/75 hover:bg-black text-white flex items-center justify-center disabled:opacity-20 transition-all focus:outline-none"
+                className="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] rounded-md bg-[#141619]/90 hover:bg-[#141619] text-[#FFFFFF] border border-[#626A75] flex items-center justify-center disabled:opacity-30 transition-opacity"
                 aria-label="Next image"
               >
-                <i className="fas fa-chevron-right text-sm"></i>
+                <i className="fas fa-chevron-right text-sm" aria-hidden="true"></i>
               </button>
             </>
           )}
         </div>
 
-        {/* Counter Bar */}
         {images.length > 1 && (
-          <div className="mt-3 px-3 py-1 rounded-full bg-white/10 text-white font-mono text-xs">
+          <div className="mt-3 px-3 py-1 rounded bg-[#181B1F] border border-[#626A75] text-[#F3F2EE] font-mono text-xs">
             {currentIndex + 1} / {images.length}
           </div>
         )}

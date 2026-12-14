@@ -9,6 +9,10 @@
 .env*.local
 .env.local
 
+# local sqlite & typescript build info
+local.db*
+*.tsbuildinfo
+
 # misc
 .DS_Store
 *.pem

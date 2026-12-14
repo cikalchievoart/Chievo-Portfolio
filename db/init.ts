@@ -1,0 +1,119 @@
+import { Client } from '@libsql/client';
+
+export const SCHEMA_SQL = `
+CREATE TABLE IF NOT EXISTS users (
+  id TEXT PRIMARY KEY,
+  email TEXT NOT NULL UNIQUE,
+  password_hash TEXT NOT NULL,
+  role TEXT NOT NULL DEFAULT 'admin',
+  created_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS projects (
+  id TEXT PRIMARY KEY,
+  title TEXT NOT NULL,
+  slug TEXT NOT NULL UNIQUE,
+  description TEXT NOT NULL,
+  details TEXT,
+  tech_stack TEXT NOT NULL,
+  image_url TEXT NOT NULL,
+  images TEXT,
+  demo_url TEXT,
+  github_url TEXT,
+  featured INTEGER NOT NULL DEFAULT 0,
+  "order" INTEGER NOT NULL DEFAULT 0,
+  created_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS gallery (
+  id TEXT PRIMARY KEY,
+  title TEXT NOT NULL,
+  description TEXT,
+  category TEXT NOT NULL,
+  dimensions TEXT,
+  image_url TEXT NOT NULL,
+  images TEXT,
+  aspect_ratio TEXT DEFAULT '16/9',
+  "order" INTEGER NOT NULL DEFAULT 0,
+  created_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS skills (
+  id TEXT PRIMARY KEY,
+  name TEXT NOT NULL,
+  category TEXT NOT NULL,
+  proficiency INTEGER NOT NULL,
+  icon_name TEXT,
+  "order" INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS experiences (
+  id TEXT PRIMARY KEY,
+  role TEXT NOT NULL,
+  company TEXT NOT NULL,
+  period TEXT NOT NULL,
+  description TEXT NOT NULL,
+  achievements TEXT NOT NULL DEFAULT '[]',
+  "order" INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS contact_messages (
+  id TEXT PRIMARY KEY,
+  sender_name TEXT NOT NULL,
+  sender_email TEXT NOT NULL,
+  subject TEXT,
+  message TEXT NOT NULL,
+  verified INTEGER NOT NULL DEFAULT 0,
+  otp_code TEXT,
+  created_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS media_assets (
+  id TEXT PRIMARY KEY,
+  file_name TEXT NOT NULL,
+  file_url TEXT NOT NULL,
+  mime_type TEXT NOT NULL,
+  file_size INTEGER NOT NULL,
+  uploaded_by TEXT,
+  created_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS visitor_analytics (
+  id TEXT PRIMARY KEY,
+  path TEXT NOT NULL DEFAULT '/',
+  visitor_hash TEXT NOT NULL,
+  country TEXT DEFAULT 'Unknown',
+  city TEXT DEFAULT 'Unknown',
+  device TEXT DEFAULT 'Desktop',
+  browser TEXT DEFAULT 'Chrome',
+  referrer TEXT DEFAULT 'Direct',
+  duration_seconds INTEGER DEFAULT 0,
+  created_at TEXT NOT NULL
+);
+`;
+
+let schemaInitialized = false;
+
+export function ensureTables(client: Client) {
+  if (schemaInitialized) return;
+  try {
+    const statements = SCHEMA_SQL.split(';')
+      .map((s) => s.trim())
+      .filter((s) => s.length > 0);
+
+    for (const statement of statements) {
+      client.execute(statement).catch(() => {});
+    }
+
+    // Attempt column migrations if table existed previously without 'images' or 'description'
+    client.execute('ALTER TABLE projects ADD COLUMN images TEXT;').catch(() => {});
+    client.execute('ALTER TABLE gallery ADD COLUMN images TEXT;').catch(() => {});
+    client.execute('ALTER TABLE gallery ADD COLUMN description TEXT;').catch(() => {});
+
+    schemaInitialized = true;
+  } catch {
+    // Ignore if already initialized
+  }
+}

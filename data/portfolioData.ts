@@ -1,13 +1,37 @@
 import { Project, GalleryItem, Skill, ExperienceItem } from "../types/portfolio";
 
+export interface ProfileData {
+  name: string;
+  avatarUrl: string;
+  headlineRoles: string[];
+  bio: string;
+  location: string;
+  status: string;
+  stats: { label: string; value: string }[];
+}
+
+export const profileData: ProfileData = {
+  name: "Cikal Chievo Arment",
+  avatarUrl: "/images/profil.png",
+  headlineRoles: ["GAME PROGRAMMER", "IT PROGRAMMER", "IT OFFICER", "IT TECHNICIAN"],
+  bio: "Multimedia Engineering Technology graduate specializing in VR game programming, hardware-integrated simulators, and IT Infrastructure Troubleshooting. Fusing physical sensors with interactive software logic.",
+  location: "Batam, Riau Islands, Indonesia",
+  status: "Available for Work · Batam, ID",
+  stats: [
+    { label: "Main Stack", value: "UNITY 3D" },
+    { label: "Total Projects", value: "10+ Done" },
+    { label: "Specialties", value: "IOT & IT Systems Eng." },
+  ],
+};
+
 export const projectsData: Project[] = [
   {
     id: "mahakarya",
     title: "Game VR Mahakarya",
     images: [
-      "images/mahakarya1.png",
-      "images/mahakarya2.png",
-      "images/mahakarya3.png"
+      "/images/mahakarya1.png",
+      "/images/mahakarya2.png",
+      "/images/mahakarya3.png"
     ],
     fullDescription: "Developed an immersive vocational exhibition VR game using Unity and Oculus. I was responsible for implementing enemy AI (for interactive storytelling), object interaction systems (grabbing, triggering, inspecting), and building modular environments. The game showcases iconic Indonesian landmarks such as Borobudur, Ulun Danu, Mount Merapi, Prambanan, Monas, Kota Tua, Jam Gadang, Toraja, and Honai, each embedded with real vocational student works from SMK and polytechnic institutions. This game was showcased at a national game event and received widespread appreciation for its cultural depth and interactive educational concept.",
     tags: ["Game", "Unity", "Virtual Reality", "Educational Game"],
@@ -18,9 +42,9 @@ export const projectsData: Project[] = [
     id: "battle-of-riau",
     title: "Game VR Battle of Riau",
     images: [
-      "images/riau1.png",
-      "images/riau2.png",
-      "images/riau3.png"
+      "/images/riau1.png",
+      "/images/riau2.png",
+      "/images/riau3.png"
     ],
     fullDescription: "Contributed as an environment and gameplay systems developer for a historical VR FPS game built using Unity and Oculus. The game reenacts the 1784 war between the Riau-Lingga Kingdom and Dutch forces. I designed immersive 3D environments representing Malay coastal territories, programmed NPCs onboard enemy ships, and implemented a dynamic difficulty adjustment (DDA) system based on real-time player performance (score-driven scaling). This game was showcased at a national game exhibition and received appreciation for its historical narrative and gameplay innovation.",
     tags: ["Game", "Unity", "Virtual Reality", "Educational Game"],
@@ -31,9 +55,9 @@ export const projectsData: Project[] = [
     id: "little-witch",
     title: "Game Little Witch: The Wanderer",
     images: [
-      "images/little1.jpg",
-      "images/little2.jpg",
-      "images/little3.jpg"
+      "/images/little1.jpg",
+      "/images/little2.jpg",
+      "/images/little3.jpg"
     ],
     fullDescription: "A side-scrolling adventure game inspired by Space Impact, featuring 3D assets and a magical witch theme. The game includes 15 levels with progressive difficulty and a character selection system. I contributed as a game programmer, developing key mechanics such as level-locking logic, enemy movement and shooting behavior, and integrating a custom Arduino-based joystick controller. The project showcases both gameplay balance and hardware interaction.",
     tags: ["Game", "Unity", "3D", "Arduino Controller"],
@@ -44,9 +68,9 @@ export const projectsData: Project[] = [
     id: "bike-simulator",
     title: "Bike Simulator PT. XYZ",
     images: [
-      "images/sumitomo1.png",
-      "images/sumitomo2.png",
-      "images/sumitomo3.jpg"
+      "/images/sumitomo1.png",
+      "/images/sumitomo2.png",
+      "/images/sumitomo3.jpg"
     ],
     fullDescription: "A motorcycle driving simulator developed using Unity, designed to provide a realistic riding experience from public roads to the final destination at PT. XYZ. The simulation features traffic systems, dynamic obstacles, and immersive road environments that reflect real-life driving challenges. I served as the game programmer, responsible for implementing traffic NPC movement and logic, motorcycle engine sound system, player scoring mechanics, and full hardware integration using Arduino sensors attached to a real motorcycle frame. The simulator was used for training and received positive feedback for its realism and functionality.",
     tags: ["Simulation", "Unity", "Embedded Systems Integrated", "Arduino Controller"],
@@ -57,10 +81,10 @@ export const projectsData: Project[] = [
     id: "journal",
     title: "Journaling Project Monitoring",
     images: [
-      "images/journal1.png",
-      "images/journal2.png",
-      "images/journal3.png",
-      "images/journal4.png"
+      "/images/journal1.png",
+      "/images/journal2.png",
+      "/images/journal3.png",
+      "/images/journal4.png"
     ],
     fullDescription: "The Journaling Project Monitoring website is a web-based application designed to help students submit weekly journals or logbooks based on the progress of their project work in specific courses. In this project, I contributed as a UI/UX Designer and Front-End Developer, focusing on creating an intuitive user interface, improving user experience, and developing responsive front-end features to support efficient project monitoring and journal submission.",
     tags: ["Website Application", "Laravel", "PHP", "MySQL", "JavaScript"],
@@ -71,11 +95,11 @@ export const projectsData: Project[] = [
     id: "health-app",
     title: "StuHealth: Mobile Health Application",
     images: [
-      "images/health1.png",
-      "images/health2.png",
-      "images/health3.png",
-      "images/health4.png",
-      "images/health5.png"
+      "/images/health1.png",
+      "/images/health2.png",
+      "/images/health3.png",
+      "/images/health4.png",
+      "/images/health5.png"
     ],
     fullDescription: "StuHealth is a mobile health application designed to help students access health information and healthcare services more easily, with the goal of improving health awareness and supporting students throughout their academic journey through features such as health education, health consultations, and nearby healthcare facility search. In this project, I worked as a Back-End Mobile Developer, responsible for developing the nearby healthcare facility feature, implementing the chat system, and managing database integration using Firebase.",
     tags: ["Mobile Application", "Flutter", "Dart", "Firebase"],
@@ -86,12 +110,12 @@ export const projectsData: Project[] = [
     id: "smk",
     title: "Video Safety Induction SMK Negeri 1 Batam",
     images: [
-      "images/smk1.png",
-      "images/smk2.png",
-      "images/smk3.png",
-      "images/smk4.png",
-      "images/smk5.png",
-      "images/smk6.png"
+      "/images/smk1.png",
+      "/images/smk2.png",
+      "/images/smk3.png",
+      "/images/smk4.png",
+      "/images/smk5.png",
+      "/images/smk6.png"
     ],
     fullDescription: "The Safety Induction Video for SMK Negeri 1 Batam provides guidance on the route from the main entrance gate to the Convention Center building while also explaining the rules and restrictions within the area. This project was created as an introductory video to familiarize visitors with the school environment, especially the Convention Center, in order to assist guests visiting the institution. In this project, I contributed as the Producer and Video Editor, overseeing the production process and editing the video to deliver clear and engaging visual information.",
     tags: ["Video", "Adobe Premiere Pro", "Videography", "Video Editing"],
@@ -102,7 +126,7 @@ export const projectsData: Project[] = [
     id: "safety-labkesmas",
     title: "Video Safety Induction Balai Labkesmas Batam",
     images: [
-      "images/safety-labkesmas1.png"
+      "/images/safety-labkesmas1.png"
     ],
     fullDescription: "The Safety Induction Video for Balai Laboratorium Kesehatan Masyarakat Batam was created to provide visitors, employees, and internship participants with important information regarding workplace safety procedures, facility areas, and operational guidelines within the laboratory environment. The video aims to improve safety awareness and help audiences better understand the rules, emergency procedures, and proper conduct while carrying out activities inside the institution. In this project, I worked as a Videographer and Video Editor, responsible for capturing visual footage and editing the video into an informative and engaging safety induction presentation.",
     tags: ["Video", "CapCut Desktop", "Videography", "Video Editing", "Adobe Illustrator"],
@@ -113,9 +137,9 @@ export const projectsData: Project[] = [
     id: "reels",
     title: "Video Reels Balai Labkesmas Batam",
     images: [
-      "images/reels1.jpeg",
-      "images/reels2.png",
-      "images/reels3.png"
+      "/images/reels1.jpeg",
+      "/images/reels2.png",
+      "/images/reels3.png"
     ],
     fullDescription: "The Reels Video Production project for Balai Laboratorium Kesehatan Masyarakat Batam focused on creating engaging and informative short-form video content for social media platforms to support public health campaigns, educational outreach, and institutional branding. The videos were designed to deliver health-related information in a creative, concise, and visually appealing format to increase audience engagement and awareness. In this project, I worked as a Videographer and Video Editor, responsible for capturing footage, organizing visual storytelling concepts, and editing the content into dynamic and impactful reels videos.",
     tags: ["Short Video", "CapCut Desktop", "Adobe Illustrator", "Videography", "Video Editing"],
@@ -125,11 +149,11 @@ export const projectsData: Project[] = [
     id: "computerlab",
     title: "Computer Laboratory Installation at SMA Negeri 18 Batam",
     images: [
-      "images/sma1.jpeg",
-      "images/sma2.jpeg",
-      "images/sma3.jpeg",
-      "images/sma4.jpeg",
-      "images/sma5.jpeg"
+      "/images/sma1.jpeg",
+      "/images/sma2.jpeg",
+      "/images/sma3.jpeg",
+      "/images/sma4.jpeg",
+      "/images/sma5.jpeg"
     ],
     fullDescription: "The Computer Laboratory Installation project at SMA Negeri 18 Batam involved setting up and preparing the computer laboratory infrastructure to support educational and practical learning activities. The project included computer setup, network configuration, and ensuring stable connectivity throughout the laboratory environment. In this project, I worked as a Computer and Network Installation Technician, responsible for computer installation, LAN cable crimping, connecting network devices to switches, and configuring access points to establish a functional and reliable network system.",
     tags: ["Computer & Network", "Computer Installation", "Network Installation"],
@@ -140,7 +164,7 @@ export const projectsData: Project[] = [
     id: "blynk",
     title: "ESP32-Based Multi-Sensor Temperature and Humidity Monitoring Simulation Integrated with Blynk",
     images: [
-      "images/blynk1.png"
+      "/images/blynk1.png"
     ],
     fullDescription: "The “Multisensor Room Prototype” project is an Internet of Things (IoT)-based room monitoring and automation system powered by the Espressif Systems ESP32 microcontroller and simulated using the Wokwi platform. The system integrates DHT22, HC-SR04, and LDR sensors to monitor temperature, humidity, object distance, and room light intensity. Developed using C++ programming, the system automatically controls LED indicators and displays monitoring data on a 16x2 LCD based on real-time sensor conditions. The data is also transmitted via Wi-Fi and synchronized with the Blynk IoT cloud platform for remote monitoring through an interactive dashboard.",
     tags: ["Internet of Things", "ESP32", "Multi-Sensor", "Blynk"],
@@ -154,9 +178,9 @@ export const galleryData: GalleryItem[] = [
     id: "exhibition",
     title: "INTI Gamecomm & Animation EXPO 2024",
     images: [
-      "images/background1.jpg",
-      "images/background2.jpg",
-      "images/background3.jpg"
+      "/images/background1.jpg",
+      "/images/background2.jpg",
+      "/images/background3.jpg"
     ],
     description: "Captured moments from the INTI Gamecomm & Animation EXPO 2024 at Jakarta International EXPO, North Jakarta, showcasing VR projects including Game VR Mahakarya and Game VR Battle of Riau with the DigiArs Game Development Team (2024–2025), featuring interactive setups, simulation experiences, and visitor engagement."
   }

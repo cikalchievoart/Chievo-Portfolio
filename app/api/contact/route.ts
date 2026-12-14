@@ -56,6 +56,51 @@ function createTransporter() {
   });
 }
 
+/**
+ * @swagger
+ * /api/contact:
+ *   post:
+ *     summary: Submit contact inquiry or verify OTP
+ *     tags:
+ *       - Contact & OTP
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - name
+ *               - email
+ *               - subject
+ *               - message
+ *             properties:
+ *               name:
+ *                 type: string
+ *                 example: "Dr. Alexander Wright"
+ *               email:
+ *                 type: string
+ *                 example: "alexander@technologies.com"
+ *               subject:
+ *                 type: string
+ *                 example: "Simulasi VR & Proyek Hardware"
+ *               message:
+ *                 type: string
+ *                 example: "Halo Chievo, kami tertarik mengajak kolaborasi pembuatan simulator VR interaktif..."
+ *               action:
+ *                 type: string
+ *                 description: Leave empty for initial request, or pass 'verify-otp'
+ *                 example: "send-otp"
+ *               otp:
+ *                 type: string
+ *                 description: 6-digit code received via email (when action is verify-otp)
+ *                 example: "123456"
+ *     responses:
+ *       200:
+ *         description: OTP dispatched or message sent successfully
+ *       400:
+ *         description: Validation error or invalid OTP
+ */
 export async function POST(request: Request) {
   try {
     const body = await request.json();

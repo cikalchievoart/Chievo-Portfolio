@@ -8,26 +8,26 @@ interface NavItem {
   label: string;
 }
 
+const NAV_ITEMS: NavItem[] = [
+  { id: "home", label: "Home" },
+  { id: "projects", label: "Projects" },
+  { id: "skills", label: "Skills" },
+  { id: "experience", label: "Experience" },
+  { id: "gallery", label: "Gallery" },
+  { id: "contact", label: "Contact" },
+];
+
 export default function Header() {
   const [activeSection, setActiveSection] = useState<string>("home");
   const [isMobileOpen, setIsMobileOpen] = useState<boolean>(false);
   const [scrolled, setScrolled] = useState<boolean>(false);
 
-  const navItems: NavItem[] = [
-    { id: "home", label: "Home" },
-    { id: "projects", label: "Projects" },
-    { id: "skills", label: "Skills" },
-    { id: "experience", label: "Experience" },
-    { id: "gallery", label: "Gallery" },
-    { id: "contact", label: "Contact" },
-  ];
-
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
+      setScrolled(window.scrollY > 16);
 
-      const scrollPosition = window.scrollY + 200;
-      for (const item of navItems) {
+      const scrollPosition = window.scrollY + 180;
+      for (const item of NAV_ITEMS) {
         const el = document.getElementById(item.id);
         if (el) {
           const top = el.offsetTop;
@@ -45,11 +45,23 @@ export default function Header() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  useEffect(() => {
+    if (!isMobileOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setIsMobileOpen(false);
+        document.body.style.overflow = "auto";
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isMobileOpen]);
+
   const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     e.preventDefault();
     const el = document.getElementById(id);
     if (el) {
-      const yOffset = -90;
+      const yOffset = -84;
       const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
       window.scrollTo({ top: y, behavior: "smooth" });
       setActiveSection(id);
@@ -71,146 +83,156 @@ export default function Header() {
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 pt-3 sm:pt-4 pointer-events-none">
-      <div className="max-w-5xl mx-auto flex items-center justify-between">
-        {/* Floating Dynamic Island Nav Pill */}
-        <div
-          className={`pointer-events-auto flex items-center justify-between w-full p-1.5 sm:p-2 rounded-full transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${scrolled
-              ? "bg-white/85 dark:bg-[#0b0f17]/90 border border-slate-200/90 dark:border-white/10 ring-1 ring-slate-900/5 dark:ring-white/5 shadow-xl shadow-slate-900/5 dark:shadow-2xl dark:shadow-black/70 backdrop-blur-2xl"
-              : "bg-white/70 dark:bg-[#0b0f17]/70 border border-slate-200/70 dark:border-white/10 backdrop-blur-xl shadow-md"
-            }`}
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 transition-colors border-b ${
+        scrolled
+          ? "bg-[#F6F4EF] dark:bg-[#111315] border-[#141619]/15 dark:border-[#F3F2EE]/15"
+          : "bg-[#F6F4EF]/95 dark:bg-[#111315]/95 border-[#141619]/10 dark:border-[#F3F2EE]/10"
+      }`}
+    >
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+        {/* Identity Link */}
+        <a
+          href="#home"
+          onClick={(e) => scrollToSection(e, "home")}
+          className="flex items-center gap-3 min-w-0 flex-1 lg:flex-initial min-h-[44px] pr-2 rounded-md hover:opacity-85 transition-opacity group"
         >
-          {/* Brand Logo & Live Status */}
+          <div className="w-9 h-9 rounded-md overflow-hidden border border-[#78808A] dark:border-[#626A75] flex-shrink-0 bg-[#ECE8DF] dark:bg-[#20242A]">
+            <img
+              src="/images/profil.png"
+              alt="Cikal Chievo Arment"
+              className="w-full h-full object-cover"
+            />
+          </div>
+          <div className="flex flex-col min-w-0">
+            <span className="font-display font-bold text-sm text-[#141619] dark:text-[#F3F2EE] tracking-tight truncate">
+              Cikal Chievo Arment
+            </span>
+            <span className="text-xs text-[#525A65] dark:text-[#9AA2AC] font-mono truncate">
+              IT &amp; Multimedia Enthusiast
+            </span>
+          </div>
+        </a>
+
+        {/* Desktop Nav */}
+        <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-1">
+          {NAV_ITEMS.map((item) => {
+            const isActive = activeSection === item.id;
+            return (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                onClick={(e) => scrollToSection(e, item.id)}
+                className={`inline-flex items-center min-h-[44px] px-3.5 rounded-md text-sm font-medium transition-colors ${
+                  isActive
+                    ? "bg-[#141619] text-[#F6F4EF] dark:bg-[#F3F2EE] dark:text-[#111315] font-semibold"
+                    : "text-[#373D45] dark:text-[#C7CCD1] hover:text-[#141619] dark:hover:text-[#F3F2EE] hover:bg-[#ECE8DF] dark:hover:bg-[#20242A]"
+                }`}
+              >
+                {item.label}
+              </a>
+            );
+          })}
+        </nav>
+
+        {/* Actions */}
+        <div className="flex items-center gap-2 shrink-0">
+          <div className="hidden sm:block">
+            <ThemeToggle />
+          </div>
+
           <a
-            href="#home"
-            onClick={(e) => scrollToSection(e, "home")}
-            className="flex items-center gap-2.5 px-3 py-1.5 rounded-full hover:bg-slate-100 dark:hover:bg-white/5 transition-colors group"
+            href="#contact"
+            onClick={(e) => scrollToSection(e, "contact")}
+            className="hidden sm:inline-flex items-center justify-center min-h-[44px] px-4 rounded-md bg-[#B83B14] hover:bg-[#9D300F] text-[#FFFFFF] dark:bg-[#E85D2F] dark:hover:bg-[#F4784E] dark:text-[#111315] text-sm font-semibold transition-colors"
           >
-            <div className="w-8 h-8 rounded-full overflow-hidden border border-cyan-500/40 ring-1 ring-cyan-500/20 flex-shrink-0 group-hover:scale-105 transition-transform bg-slate-100 dark:bg-slate-800">
-              <img
-                src="images/profil.png"
-                alt="Cikal Chievo Arment"
-                className="w-full h-full object-cover grayscale contrast-110 group-hover:grayscale-0 transition-all duration-300"
-              />
-            </div>
-            <div className="flex flex-col min-w-0">
-              <span className="font-bold text-[13px] sm:text-sm text-slate-900 dark:text-slate-100 tracking-tight group-hover:text-cyan-600 dark:group-hover:text-white transition-colors truncate">
-                Cikal Chievo Arment
-              </span>
-              <span className="text-[10px] text-slate-500 dark:text-slate-400 font-mono truncate">
-                IT &amp; Multimedia Enthusiast
-              </span>
-            </div>
+            Contact
           </a>
 
-          {/* Desktop Nav Items */}
-          <nav className="hidden lg:flex items-center gap-1 bg-slate-100/80 dark:bg-black/20 p-1 rounded-full border border-slate-200/60 dark:border-white/5">
-            {navItems.map((item) => {
-              const isActive = activeSection === item.id;
-              return (
-                <a
-                  key={item.id}
-                  href={`#${item.id}`}
-                  onClick={(e) => scrollToSection(e, item.id)}
-                  className={`relative px-3.5 py-1.5 rounded-full text-xs font-medium transition-all duration-300 ${isActive
-                      ? "text-slate-900 dark:text-white bg-white dark:bg-white/10 shadow-sm border border-slate-200/80 dark:border-white/10 font-semibold"
-                      : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-200/50 dark:hover:bg-white/5"
-                    }`}
-                >
-                  {item.label}
-                </a>
-              );
-            })}
-          </nav>
-
-          {/* Action CTA, Theme Toggle & Mobile Toggle */}
-          <div className="flex items-center gap-2">
-            {/* Desktop Theme Toggle */}
-            <ThemeToggle className="hidden sm:inline-flex" />
-
-            <a
-              href="#contact"
-              onClick={(e) => scrollToSection(e, "contact")}
-              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-cyan-500/15 to-indigo-500/15 dark:from-cyan-500/20 dark:to-indigo-500/20 hover:from-cyan-500/25 hover:to-indigo-500/25 dark:hover:from-cyan-500/30 dark:hover:to-indigo-500/30 border border-cyan-500/30 text-cyan-700 dark:text-cyan-300 text-xs font-medium transition-all hover:scale-[1.02] active:scale-[0.98]"
-            >
-              <span>Get in Touch</span>
-              <span className="text-[10px] font-mono">↗</span>
-            </a>
-
-            {/* Mobile / Tablet Hamburger Button */}
-            <button
-              onClick={toggleMobileMenu}
-              className="lg:hidden w-9 h-9 rounded-full bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-white/10 transition-colors focus:outline-none"
-              aria-label="Toggle navigation menu"
-            >
-              <i className={`fas ${isMobileOpen ? "fa-times" : "fa-bars"} text-sm`}></i>
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={toggleMobileMenu}
+            aria-expanded={isMobileOpen}
+            aria-controls="mobile-nav-drawer"
+            aria-label={isMobileOpen ? "Close navigation menu" : "Open navigation menu"}
+            className="lg:hidden min-w-[44px] min-h-[44px] rounded-md bg-[#ECE8DF] dark:bg-[#20242A] border border-[#78808A] dark:border-[#626A75] flex items-center justify-center text-[#141619] dark:text-[#F3F2EE] hover:bg-[#E2DDD2] dark:hover:bg-[#272C33] transition-colors"
+          >
+            <i className={`fas ${isMobileOpen ? "fa-times" : "fa-bars"} text-sm`} aria-hidden="true"></i>
+          </button>
         </div>
       </div>
 
-      {/* Mobile / Tablet Drawer Overlay */}
+      {/* Mobile / Tablet Drawer */}
       {isMobileOpen && (
-        <div className="pointer-events-auto fixed inset-0 z-50 lg:hidden">
-          {/* Backdrop */}
+        <div id="mobile-nav-drawer" className="fixed inset-0 z-50 lg:hidden">
           <div
             onClick={toggleMobileMenu}
-            className="absolute inset-0 bg-black/60 dark:bg-black/80 backdrop-blur-md transition-opacity duration-300"
+            aria-hidden="true"
+            className="absolute inset-0 bg-black/60 backdrop-blur-sm"
           />
 
-          {/* Slide-in Menu Panel */}
-          <div className="absolute top-0 right-0 w-[82%] max-w-xs h-full bg-white dark:bg-[#0c1017] border-l border-slate-200 dark:border-white/10 p-6 flex flex-col justify-between shadow-2xl">
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile navigation"
+            className="absolute top-0 right-0 w-[85%] max-w-xs h-full bg-[#F6F4EF] dark:bg-[#111315] border-l border-[#141619]/15 dark:border-[#F3F2EE]/15 p-5 flex flex-col justify-between shadow-2xl"
+          >
             <div>
-              {/* Header */}
-              <div className="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-white/10">
-                <div className="flex items-center gap-2">
-                  <div className="w-2 h-2 rounded-full bg-cyan-500 dark:bg-cyan-400 animate-pulse" />
-                  <span className="font-mono text-xs text-slate-500 dark:text-slate-400 uppercase tracking-wider">Navigation</span>
-                </div>
+              <div className="flex items-center justify-between pb-4 border-b border-[#141619]/15 dark:border-[#F3F2EE]/15">
+                <span className="font-mono text-xs text-[#525A65] dark:text-[#9AA2AC]">
+                  Navigation
+                </span>
                 <button
+                  type="button"
                   onClick={toggleMobileMenu}
-                  className="w-8 h-8 rounded-full bg-slate-100 dark:bg-white/5 flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
-                  aria-label="Close menu"
+                  className="min-w-[44px] min-h-[44px] rounded-md bg-[#ECE8DF] dark:bg-[#20242A] border border-[#78808A] dark:border-[#626A75] flex items-center justify-center text-[#141619] dark:text-[#F3F2EE]"
+                  aria-label="Close navigation menu"
                 >
-                  <i className="fas fa-times text-xs"></i>
+                  <i className="fas fa-times text-sm" aria-hidden="true"></i>
                 </button>
               </div>
 
-              {/* Links */}
-              <nav className="flex flex-col gap-2 mt-6">
-                {navItems.map((item, index) => {
+              <nav aria-label="Mobile sections" className="flex flex-col gap-1.5 mt-5">
+                {NAV_ITEMS.map((item, index) => {
                   const isActive = activeSection === item.id;
                   return (
                     <a
                       key={item.id}
                       href={`#${item.id}`}
                       onClick={(e) => scrollToSection(e, item.id)}
-                      style={{ animationDelay: `${index * 50}ms` }}
-                      className={`flex items-center justify-between px-4 py-3 rounded-xl text-sm font-medium transition-all ${isActive
-                          ? "bg-cyan-50 dark:bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border border-cyan-200 dark:border-cyan-500/30 font-semibold"
-                          : "text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-white"
-                        }`}
+                      className={`flex items-center justify-between min-h-[44px] px-4 rounded-md text-sm font-medium transition-colors ${
+                        isActive
+                          ? "bg-[#141619] text-[#F6F4EF] dark:bg-[#F3F2EE] dark:text-[#111315] font-semibold"
+                          : "text-[#373D45] dark:text-[#C7CCD1] hover:bg-[#ECE8DF] dark:hover:bg-[#20242A]"
+                      }`}
                     >
                       <span>{item.label}</span>
-                      <span className="font-mono text-xs text-slate-400 dark:text-slate-500">0{index + 1}</span>
+                      <span
+                        className={`font-mono text-xs ${
+                          isActive
+                            ? "text-[#F6F4EF]/80 dark:text-[#111315]/80"
+                            : "text-[#525A65] dark:text-[#9AA2AC]"
+                        }`}
+                      >
+                        0{index + 1}
+                      </span>
                     </a>
                   );
                 })}
               </nav>
             </div>
 
-            {/* Bottom Info & Mobile Theme Controls */}
-            <div className="pt-4 border-t border-slate-200 dark:border-white/10 flex flex-col gap-4">
+            <div className="pt-4 border-t border-[#141619]/15 dark:border-[#F3F2EE]/15 flex flex-col gap-4">
               <ThemeToggle variant="expanded" />
 
               <a
                 href="#contact"
                 onClick={(e) => scrollToSection(e, "contact")}
-                className="w-full text-center py-2.5 rounded-full bg-cyan-500/15 dark:bg-cyan-500/20 border border-cyan-500/30 dark:border-cyan-500/40 text-cyan-700 dark:text-cyan-300 text-xs font-semibold uppercase tracking-wider hover:bg-cyan-500/25 dark:hover:bg-cyan-500/30 transition-all"
+                className="w-full inline-flex items-center justify-center min-h-[44px] rounded-md bg-[#B83B14] hover:bg-[#9D300F] text-[#FFFFFF] dark:bg-[#E85D2F] dark:hover:bg-[#F4784E] dark:text-[#111315] text-sm font-semibold transition-colors"
               >
-                Hire / Contact Me
+                Send Project Brief
               </a>
-              <p className="text-[11px] font-mono text-slate-500 text-center">
+              <p className="text-xs font-mono text-[#525A65] dark:text-[#9AA2AC] text-center">
                 © {new Date().getFullYear()} Cikal Chievo Arment
               </p>
             </div>
