@@ -1,7 +1,16 @@
 'use client';
 
 import React, { useState, useId, useMemo } from 'react';
-import { Button, Group, Loader, Paper, Select, TextInput } from '@mantine/core';
+import {
+  Button,
+  Group,
+  Loader,
+  NumberInput,
+  Paper,
+  Select,
+  SimpleGrid,
+  TextInput,
+} from '@mantine/core';
 import type { Skill } from '@domain/entities/Skill';
 import AppTable, { AppTableColumn } from '@presentation/shared/ui/AppTable';
 import AppModal from '@presentation/shared/ui/AppModal';
@@ -9,6 +18,7 @@ import AppConfirmDialog from '@presentation/shared/ui/AppConfirmDialog';
 import AppStatusBanner from '@presentation/shared/ui/AppStatusBanner';
 import AppSkillIcon, { SKILL_ICON_PRESETS } from '@presentation/shared/ui/AppSkillIcon';
 import { useCrudResource } from '@presentation/features/admin/hooks/useCrudResource';
+import { useSectionCategories } from '@presentation/features/admin/hooks/useSectionCategories';
 
 export default function AdminSkillsView() {
   const {
@@ -21,6 +31,8 @@ export default function AdminSkillsView() {
     deleteItem,
   } = useCrudResource<Skill>('/api/skills');
 
+  const { categoryNames } = useSectionCategories('skills');
+
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingSkill, setEditingSkill] = useState<Skill | null>(null);
   const [skillToDelete, setSkillToDelete] = useState<Skill | null>(null);
@@ -28,14 +40,25 @@ export default function AdminSkillsView() {
   const [formData, setFormData] = useState({
     id: '',
     name: '',
+    desc: '',
     category: 'Game Dev & XR',
     icon: 'pi:code',
     proficiency: 85,
   });
 
   const nameId = useId();
+  const descId = useId();
   const categoryId = useId();
   const iconId = useId();
+  const proficiencyId = useId();
+
+  const categoryOptions = useMemo(() => {
+    const base = [...categoryNames];
+    if (formData.category && !base.includes(formData.category)) {
+      base.unshift(formData.category);
+    }
+    return base;
+  }, [categoryNames, formData.category]);
 
   const iconOptions = useMemo(() => {
     const exists = SKILL_ICON_PRESETS.some((item) => item.value === formData.icon);
@@ -54,22 +77,29 @@ export default function AdminSkillsView() {
           <div className="w-9 h-9 rounded-md bg-[#ECE8DF] dark:bg-[#20242A] border border-[#141619]/12 dark:border-[#F3F2EE]/12 flex items-center justify-center text-[#A3320F] dark:text-[#F4784E] shrink-0">
             <AppSkillIcon icon={s.icon} size={18} />
           </div>
-          <span className="font-semibold text-[#141619] dark:text-[#F3F2EE]">{s.name}</span>
+          <div className="min-w-0">
+            <p className="font-semibold text-[#141619] dark:text-[#F3F2EE]">{s.name}</p>
+            <p className="text-xs text-[#525A65] dark:text-[#9AA2AC] line-clamp-1">
+              {s.desc}
+            </p>
+          </div>
         </div>
       ),
     },
     {
-      header: 'Domain Category',
+      header: 'Master Category',
       accessor: (s) => (
-        <span className="px-2 py-0.5 rounded bg-[#ECE8DF] dark:bg-[#20242A] text-[#373D45] dark:text-[#C7CCD1] text-xs font-mono">
-          {s.category || s.desc || 'Technical'}
+        <span className="px-2 py-0.5 rounded bg-[#ECE8DF] dark:bg-[#20242A] text-[#A3320F] dark:text-[#F4784E] text-xs font-mono">
+          {s.category || 'IT & Systems'}
         </span>
       ),
     },
     {
-      header: 'Icon Key',
+      header: 'Proficiency',
       accessor: (s) => (
-        <span className="text-xs font-mono text-[#525A65] dark:text-[#9AA2AC]">{s.icon}</span>
+        <span className="text-xs font-mono tabular-nums text-[#373D45] dark:text-[#C7CCD1]">
+          {s.proficiency ?? 85}%
+        </span>
       ),
     },
   ];
@@ -79,7 +109,8 @@ export default function AdminSkillsView() {
     setFormData({
       id: '',
       name: '',
-      category: 'Game Dev & XR',
+      desc: '',
+      category: categoryNames[0] || 'Game Dev & XR',
       icon: 'pi:code',
       proficiency: 85,
     });
@@ -91,7 +122,8 @@ export default function AdminSkillsView() {
     setFormData({
       id: s.id || s.name,
       name: s.name,
-      category: s.category || s.desc || 'Game Dev & XR',
+      desc: s.desc || '',
+      category: s.category || categoryNames[0] || 'Game Dev & XR',
       icon: s.icon || 'pi:code',
       proficiency: s.proficiency || 85,
     });
@@ -114,11 +146,11 @@ export default function AdminSkillsView() {
     e.preventDefault();
     const payload = {
       id: editingSkill?.id,
-      name: formData.name,
+      name: formData.name.trim(),
+      desc: formData.desc.trim() || formData.category,
       category: formData.category,
-      desc: formData.category,
       icon: formData.icon,
-      proficiency: formData.proficiency,
+      proficiency: Number(formData.proficiency) || 85,
     };
 
     const ok = await saveItem(
@@ -153,16 +185,11 @@ export default function AdminSkillsView() {
       ) : (
         <AppTable
           title="Skills Matrix"
-          subtitle="Manage technical skills, domains, and Phosphor icon identifiers."
+          subtitle="Manage technical skills, master categories, descriptions, and Phosphor icons."
           data={skills}
           columns={columns}
           searchField="name"
-          filterCategories={[
-            'Game Dev & XR',
-            'IT & Systems',
-            'Multimedia & Design',
-            'Professional & Team',
-          ]}
+          filterCategories={categoryNames}
           categoryField="category"
           onAddNew={handleOpenAddModal}
           onEdit={handleEdit}
@@ -177,13 +204,48 @@ export default function AdminSkillsView() {
         subtitle="Update skill metadata and Phosphor icon preset in Cloudflare D1."
       >
         <form onSubmit={handleSubmit} className="space-y-4">
+          <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md">
+            <TextInput
+              id={nameId}
+              label="Skill Name"
+              required
+              value={formData.name}
+              onChange={(e) => setFormData({ ...formData, name: e.currentTarget.value })}
+              placeholder="e.g. Unity 3D, React.js"
+              styles={{ input: { minHeight: 44 } }}
+              classNames={{
+                label:
+                  'text-xs font-semibold uppercase tracking-wider text-[#373D45] dark:text-[#C7CCD1] mb-1.5',
+                input:
+                  'bg-[#F6F4EF] dark:bg-[#111315] border-[#141619]/20 dark:border-[#F3F2EE]/20 text-sm text-[#141619] dark:text-[#F3F2EE]',
+              }}
+            />
+
+            <Select
+              id={categoryId}
+              label="Master Category"
+              allowDeselect={false}
+              value={formData.category}
+              onChange={(val) =>
+                setFormData({ ...formData, category: val || categoryNames[0] || 'Game Dev & XR' })
+              }
+              data={categoryOptions}
+              styles={{ input: { minHeight: 44 } }}
+              classNames={{
+                label:
+                  'text-xs font-semibold uppercase tracking-wider text-[#373D45] dark:text-[#C7CCD1] mb-1.5',
+                input:
+                  'bg-[#F6F4EF] dark:bg-[#111315] border-[#141619]/20 dark:border-[#F3F2EE]/20 text-sm text-[#141619] dark:text-[#F3F2EE]',
+              }}
+            />
+          </SimpleGrid>
+
           <TextInput
-            id={nameId}
-            label="Skill Name"
-            required
-            value={formData.name}
-            onChange={(e) => setFormData({ ...formData, name: e.currentTarget.value })}
-            placeholder="e.g. Unity 3D, React.js, Network Infrastructure"
+            id={descId}
+            label="Skill Subtitle / Specialization"
+            value={formData.desc}
+            onChange={(e) => setFormData({ ...formData, desc: e.currentTarget.value })}
+            placeholder="e.g. 2D/3D Game & VR Dev"
             styles={{ input: { minHeight: 44 } }}
             classNames={{
               label:
@@ -193,50 +255,47 @@ export default function AdminSkillsView() {
             }}
           />
 
-          <Select
-            id={categoryId}
-            label="Domain Category"
-            allowDeselect={false}
-            value={formData.category}
-            onChange={(val) => setFormData({ ...formData, category: val || 'Game Dev & XR' })}
-            data={[
-              'Game Dev & XR',
-              'IT & Systems',
-              'Multimedia & Design',
-              'Professional & Team',
-            ]}
-            styles={{ input: { minHeight: 44 } }}
-            classNames={{
-              label:
-                'text-xs font-semibold uppercase tracking-wider text-[#373D45] dark:text-[#C7CCD1] mb-1.5',
-              input:
-                'bg-[#F6F4EF] dark:bg-[#111315] border-[#141619]/20 dark:border-[#F3F2EE]/20 text-sm text-[#141619] dark:text-[#F3F2EE]',
-            }}
-          />
+          <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md">
+            <Select
+              id={iconId}
+              label="Phosphor Icon (react-icons/pi)"
+              searchable
+              allowDeselect={false}
+              value={formData.icon}
+              onChange={(val) => setFormData({ ...formData, icon: val || 'pi:code' })}
+              data={iconOptions}
+              leftSection={
+                <AppSkillIcon
+                  icon={formData.icon}
+                  size={18}
+                  className="text-[#A3320F] dark:text-[#F4784E]"
+                />
+              }
+              styles={{ input: { minHeight: 44 } }}
+              classNames={{
+                label:
+                  'text-xs font-semibold uppercase tracking-wider text-[#373D45] dark:text-[#C7CCD1] mb-1.5',
+                input:
+                  'bg-[#F6F4EF] dark:bg-[#111315] border-[#141619]/20 dark:border-[#F3F2EE]/20 text-sm font-mono text-[#141619] dark:text-[#F3F2EE]',
+              }}
+            />
 
-          <Select
-            id={iconId}
-            label="Phosphor Icon (react-icons/pi)"
-            searchable
-            allowDeselect={false}
-            value={formData.icon}
-            onChange={(val) => setFormData({ ...formData, icon: val || 'pi:code' })}
-            data={iconOptions}
-            leftSection={
-              <AppSkillIcon
-                icon={formData.icon}
-                size={18}
-                className="text-[#A3320F] dark:text-[#F4784E]"
-              />
-            }
-            styles={{ input: { minHeight: 44 } }}
-            classNames={{
-              label:
-                'text-xs font-semibold uppercase tracking-wider text-[#373D45] dark:text-[#C7CCD1] mb-1.5',
-              input:
-                'bg-[#F6F4EF] dark:bg-[#111315] border-[#141619]/20 dark:border-[#F3F2EE]/20 text-sm font-mono text-[#141619] dark:text-[#F3F2EE]',
-            }}
-          />
+            <NumberInput
+              id={proficiencyId}
+              label="Proficiency (%)"
+              min={10}
+              max={100}
+              value={formData.proficiency}
+              onChange={(val) => setFormData({ ...formData, proficiency: Number(val) || 85 })}
+              styles={{ input: { minHeight: 44 } }}
+              classNames={{
+                label:
+                  'text-xs font-semibold uppercase tracking-wider text-[#373D45] dark:text-[#C7CCD1] mb-1.5',
+                input:
+                  'bg-[#F6F4EF] dark:bg-[#111315] border-[#141619]/20 dark:border-[#F3F2EE]/20 text-sm font-mono text-[#141619] dark:text-[#F3F2EE]',
+              }}
+            />
+          </SimpleGrid>
 
           <Group
             justify="flex-end"

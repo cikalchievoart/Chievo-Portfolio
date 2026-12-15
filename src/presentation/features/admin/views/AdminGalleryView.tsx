@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useId } from 'react';
+import React, { useState, useId, useMemo } from 'react';
 import {
   Button,
   Group,
@@ -18,6 +18,7 @@ import AppConfirmDialog from '@presentation/shared/ui/AppConfirmDialog';
 import AppStatusBanner from '@presentation/shared/ui/AppStatusBanner';
 import AdminMultiImageUploader from '@presentation/features/admin/components/AdminMultiImageUploader';
 import { useCrudResource } from '@presentation/features/admin/hooks/useCrudResource';
+import { useSectionCategories } from '@presentation/features/admin/hooks/useSectionCategories';
 import { formatMediaUrl } from '@presentation/shared/lib/mediaUrlUtil';
 
 export default function AdminGalleryView() {
@@ -30,6 +31,8 @@ export default function AdminGalleryView() {
     saveItem,
     deleteItem,
   } = useCrudResource<GalleryItem>('/api/gallery');
+
+  const { categoryNames } = useSectionCategories('gallery');
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingItem, setEditingItem] = useState<GalleryItem | null>(null);
@@ -48,6 +51,14 @@ export default function AdminGalleryView() {
   const descId = useId();
   const categoryId = useId();
   const aspectRatioId = useId();
+
+  const categoryOptions = useMemo(() => {
+    const base = [...categoryNames];
+    if (formData.category && !base.includes(formData.category)) {
+      base.unshift(formData.category);
+    }
+    return base;
+  }, [categoryNames, formData.category]);
 
   const columns: AppTableColumn<GalleryItem>[] = [
     {
@@ -102,7 +113,7 @@ export default function AdminGalleryView() {
     setFormData({
       title: '',
       description: '',
-      category: 'Exhibition',
+      category: categoryNames[0] || 'Exhibition',
       images: [],
       dimensions: '1920x1080',
       aspectRatio: '16/9',
@@ -118,7 +129,7 @@ export default function AdminGalleryView() {
     setFormData({
       title: item.title || '',
       description: item.description || '',
-      category: item.category || 'Exhibition',
+      category: item.category || categoryNames[0] || 'Exhibition',
       images: initialImages,
       dimensions: item.dimensions || '1920x1080',
       aspectRatio: item.aspectRatio || '16/9',
@@ -144,8 +155,8 @@ export default function AdminGalleryView() {
 
     const payload = {
       id: editingItem?.id,
-      title: formData.title,
-      description: formData.description || formData.title,
+      title: formData.title.trim(),
+      description: formData.description.trim() || formData.title.trim(),
       category: formData.category,
       imageUrl: imagesList[0],
       images: imagesList,
@@ -189,7 +200,7 @@ export default function AdminGalleryView() {
           data={gallery}
           columns={columns}
           searchField="title"
-          filterCategories={['Exhibition', 'Photography', 'Design', 'VR/AR']}
+          filterCategories={categoryNames}
           categoryField="category"
           onAddNew={handleOpenAddModal}
           onEdit={handleEdit}
@@ -240,16 +251,13 @@ export default function AdminGalleryView() {
           <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md">
             <Select
               id={categoryId}
-              label="Category"
+              label="Master Category"
               allowDeselect={false}
               value={formData.category}
-              onChange={(val) => setFormData({ ...formData, category: val || 'Exhibition' })}
-              data={[
-                { value: 'Exhibition', label: 'Exhibition' },
-                { value: 'Photography', label: 'Photography' },
-                { value: 'Design', label: 'Design' },
-                { value: 'VR/AR', label: 'VR / AR' },
-              ]}
+              onChange={(val) =>
+                setFormData({ ...formData, category: val || categoryNames[0] || 'Exhibition' })
+              }
+              data={categoryOptions}
               styles={{ input: { minHeight: 44 } }}
               classNames={{
                 label:

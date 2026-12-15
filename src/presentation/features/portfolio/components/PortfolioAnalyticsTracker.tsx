@@ -4,7 +4,7 @@ import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 
 export default function PortfolioAnalyticsTracker() {
-  const pathname = usePathname();
+  const pathname = usePathname() || '/';
 
   useEffect(() => {
     if (pathname.startsWith('/admin') || pathname.startsWith('/api')) {
@@ -12,25 +12,29 @@ export default function PortfolioAnalyticsTracker() {
     }
 
     try {
-      const payload = JSON.stringify({
-        path: pathname,
-        referrer: document.referrer || 'Direct',
-      });
-
-      if (typeof navigator !== 'undefined' && 'sendBeacon' in navigator) {
-        const blob = new Blob([payload], { type: 'application/json' });
-        navigator.sendBeacon('/api/analytics/track', blob);
-      } else {
-        fetch('/api/analytics/track', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: payload,
-          keepalive: true,
-        }).catch(() => {});
+      const dedupeKey = `chievo_tracked_${pathname}`;
+      const lastTrackedAt = Number(window.sessionStorage.getItem(dedupeKey) || '0');
+      const now = Date.now();
+      // Allow re-tracking same path after 60 seconds so active visitors stay accurate
+      if (lastTrackedAt && now - lastTrackedAt < 60_000) {
+        return;
       }
+      window.sessionStorage.setItem(dedupeKey, String(now));
     } catch {
-      // Fail silently
+      // Ignore storage access restrictions
     }
+
+    const payload = {
+      path: pathname,
+      referrer: typeof document !== 'undefined' ? document.referrer || 'Direct' : 'Direct',
+    };
+
+    fetch('/api/analytics/track', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      keepalive: true,
+    }).catch(() => {});
   }, [pathname]);
 
   return null;

@@ -3,6 +3,9 @@ export interface AppEnv {
   isProduction: boolean;
   databaseUrl: string;
   databaseAuthToken: string | undefined;
+  cloudflareAccountId: string | undefined;
+  cloudflareDatabaseId: string | undefined;
+  cloudflareD1Token: string | undefined;
   jwtSecret: string;
   captchaSecret: string;
   adminEmail: string;
@@ -29,6 +32,9 @@ export function getAppEnv(): AppEnv {
       process.env.DATABASE_URL || process.env.TURSO_DATABASE_URL || 'file:local.db',
     databaseAuthToken:
       process.env.DATABASE_AUTH_TOKEN || process.env.TURSO_AUTH_TOKEN || undefined,
+    cloudflareAccountId: process.env.CLOUDFLARE_ACCOUNT_ID || undefined,
+    cloudflareDatabaseId: process.env.CLOUDFLARE_DATABASE_ID || undefined,
+    cloudflareD1Token: process.env.CLOUDFLARE_D1_TOKEN || undefined,
     jwtSecret,
     captchaSecret,
     adminEmail: process.env.ADMIN_EMAIL || 'admin@chievo.com',

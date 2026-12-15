@@ -29,12 +29,27 @@ export const profiles = sqliteTable('profiles', {
     .notNull(),
 });
 
+export const categories = sqliteTable('categories', {
+  id: text('id')
+    .primaryKey()
+    .$defaultFn(() => crypto.randomUUID()),
+  name: text('name').notNull(),
+  slug: text('slug').notNull(),
+  section: text('section').notNull(),
+  description: text('description').default(''),
+  order: integer('order').default(0).notNull(),
+  createdAt: text('created_at')
+    .$defaultFn(() => new Date().toISOString())
+    .notNull(),
+});
+
 export const projects = sqliteTable('projects', {
   id: text('id')
     .primaryKey()
     .$defaultFn(() => crypto.randomUUID()),
   title: text('title').notNull(),
   slug: text('slug').notNull().unique(),
+  category: text('category').default('IT & Software'),
   description: text('description').notNull(),
   details: text('details'),
   techStack: text('tech_stack', { mode: 'json' }).$type<string[]>().notNull(),
@@ -77,6 +92,7 @@ export const skills = sqliteTable('skills', {
     .$defaultFn(() => crypto.randomUUID()),
   name: text('name').notNull(),
   category: text('category').notNull(),
+  description: text('description'),
   proficiency: integer('proficiency').notNull(),
   iconName: text('icon_name'),
   order: integer('order').default(0).notNull(),
@@ -146,6 +162,7 @@ export const visitorAnalytics = sqliteTable('visitor_analytics', {
 
 export type UserRow = typeof users.$inferSelect;
 export type ProfileRow = typeof profiles.$inferSelect;
+export type CategoryRow = typeof categories.$inferSelect;
 export type ProjectRow = typeof projects.$inferSelect;
 export type GalleryRow = typeof gallery.$inferSelect;
 export type SkillRow = typeof skills.$inferSelect;

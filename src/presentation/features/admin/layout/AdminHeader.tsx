@@ -3,17 +3,24 @@
 import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { ActionIcon, Button } from '@mantine/core';
+import { ActionIcon, Button, Tooltip } from '@mantine/core';
 import { PiList } from 'react-icons/pi';
 import AppThemeToggle from '@presentation/shared/ui/AppThemeToggle';
-import { ArrowRightIcon } from '@presentation/shared/ui/AppIcons';
+import { ArrowRightIcon, SidebarIcon } from '@presentation/shared/ui/AppIcons';
 
 interface AdminHeaderProps {
   onMenuClick: () => void;
   isMenuOpen: boolean;
+  isCollapsed: boolean;
+  onToggleCollapse: () => void;
 }
 
-export default function AdminHeader({ onMenuClick, isMenuOpen }: AdminHeaderProps) {
+export default function AdminHeader({
+  onMenuClick,
+  isMenuOpen,
+  isCollapsed,
+  onToggleCollapse,
+}: AdminHeaderProps) {
   const router = useRouter();
   const [time, setTime] = useState<string>('');
 
@@ -39,7 +46,7 @@ export default function AdminHeader({ onMenuClick, isMenuOpen }: AdminHeaderProp
   };
 
   return (
-    <header className="h-16 sticky top-0 z-30 bg-[#FFFFFF] dark:bg-[#181B1F] border-b border-[#141619]/15 dark:border-[#F3F2EE]/15 px-4 sm:px-6 flex items-center justify-between gap-3">
+    <header className="h-16 shrink-0 sticky top-0 z-30 bg-[#FFFFFF]/95 dark:bg-[#181B1F]/95 backdrop-blur-md border-b border-[#141619]/15 dark:border-[#F3F2EE]/15 px-4 sm:px-6 flex items-center justify-between gap-3">
       <div className="flex items-center gap-3 min-w-0">
         <ActionIcon
           type="button"
@@ -53,6 +60,21 @@ export default function AdminHeader({ onMenuClick, isMenuOpen }: AdminHeaderProp
         >
           <PiList size={20} aria-hidden="true" />
         </ActionIcon>
+
+        <Tooltip label={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'} withArrow>
+          <ActionIcon
+            type="button"
+            variant="default"
+            onClick={onToggleCollapse}
+            aria-label={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+            aria-expanded={!isCollapsed}
+            aria-controls="admin-sidebar"
+            className="hidden lg:inline-flex border-[#141619]/15 dark:border-[#F3F2EE]/15 bg-[#F6F4EF] dark:bg-[#20242A] text-[#141619] dark:text-[#F3F2EE] hover:bg-[#ECE8DF] dark:hover:bg-[#262B32]"
+            styles={{ root: { minWidth: 44, minHeight: 44 } }}
+          >
+            <SidebarIcon size={18} />
+          </ActionIcon>
+        </Tooltip>
 
         <div className="hidden sm:flex items-center gap-2.5 text-xs font-mono text-[#525A65] dark:text-[#9AA2AC]">
           <span className="text-[#141619] dark:text-[#F3F2EE] font-medium">Admin Studio</span>

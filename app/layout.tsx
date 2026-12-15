@@ -43,7 +43,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" {...mantineHtmlProps} className="scroll-smooth">
+    <html lang="en" data-scroll-behavior="smooth" {...mantineHtmlProps} className="scroll-smooth">
       <head>
         <ColorSchemeScript defaultColorScheme="auto" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />

@@ -4,6 +4,7 @@ export interface Project {
   id: string;
   title: string;
   slug?: string;
+  category?: string;
   images: string[];
   fullDescription: string;
   tags: string[];

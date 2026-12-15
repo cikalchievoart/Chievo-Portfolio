@@ -2,6 +2,7 @@ import { CacheRevalidateUseCase } from '@application/use-cases/system/CacheReval
 import { SystemSeedUseCase } from '@application/use-cases/system/SystemSeedUseCase';
 import { NextCacheRevalidator } from '@infrastructure/cache/NextCacheRevalidator';
 import { getDrizzleClient } from '@infrastructure/database/drizzle/DrizzleClient';
+import { DrizzleCategoryRepository } from '@infrastructure/database/drizzle/repositories/DrizzleCategoryRepository';
 import { DrizzleExperienceRepository } from '@infrastructure/database/drizzle/repositories/DrizzleExperienceRepository';
 import { DrizzleGalleryRepository } from '@infrastructure/database/drizzle/repositories/DrizzleGalleryRepository';
 import { DrizzleProfileRepository } from '@infrastructure/database/drizzle/repositories/DrizzleProfileRepository';
@@ -10,6 +11,7 @@ import { DrizzleSkillRepository } from '@infrastructure/database/drizzle/reposit
 import { getApiDocs } from '@infrastructure/openapi/SwaggerSpecBuilder';
 import { JoseTokenService } from '@infrastructure/security/JoseTokenService';
 import {
+  defaultCategories,
   defaultExperiences,
   defaultGallery,
   defaultProfile,
@@ -37,12 +39,14 @@ export function createSystemContainer(d1Binding?: unknown) {
     cacheRevalidator,
     tokenService,
     {
+      categories: defaultCategories,
       projects: defaultProjects,
       gallery: defaultGallery,
       skills: defaultSkills,
       experiences: defaultExperiences,
       profile: defaultProfile,
-    }
+    },
+    new DrizzleCategoryRepository(db)
   );
 
   const revalidateUseCase = new CacheRevalidateUseCase(cacheRevalidator);

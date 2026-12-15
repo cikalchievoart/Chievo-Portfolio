@@ -15,6 +15,13 @@
       "when": 1797323675665,
       "tag": "0001_clean_architecture_alignment",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1797341432670,
+      "tag": "0002_master_categories",
+      "breakpoints": true
     }
   ]
 }

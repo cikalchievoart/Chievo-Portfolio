@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useId } from 'react';
+import React, { useState, useId, useMemo } from 'react';
 import {
   Button,
   Group,
@@ -18,6 +18,7 @@ import AppConfirmDialog from '@presentation/shared/ui/AppConfirmDialog';
 import AppStatusBanner from '@presentation/shared/ui/AppStatusBanner';
 import AdminMultiImageUploader from '@presentation/features/admin/components/AdminMultiImageUploader';
 import { useCrudResource } from '@presentation/features/admin/hooks/useCrudResource';
+import { useSectionCategories } from '@presentation/features/admin/hooks/useSectionCategories';
 import { formatMediaUrl } from '@presentation/shared/lib/mediaUrlUtil';
 
 export default function AdminProjectsView() {
@@ -31,26 +32,40 @@ export default function AdminProjectsView() {
     deleteItem,
   } = useCrudResource<Project>('/api/projects');
 
+  const { categoryNames } = useSectionCategories('projects');
+
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingProject, setEditingProject] = useState<Project | null>(null);
   const [projectToDelete, setProjectToDelete] = useState<Project | null>(null);
 
   const [formData, setFormData] = useState({
     title: '',
+    category: 'IT & Software',
     fullDescription: '',
     tags: '',
     images: [] as string[],
     embedUrl: '',
     linkUrl: '',
     modalType: 'youtube' as ProjectModalType,
+    customText: '',
   });
 
   const titleId = useId();
+  const categoryId = useId();
   const descId = useId();
   const tagsId = useId();
   const linkUrlId = useId();
   const embedUrlId = useId();
   const modalTypeId = useId();
+  const customTextId = useId();
+
+  const categoryOptions = useMemo(() => {
+    const base = [...categoryNames];
+    if (formData.category && !base.includes(formData.category)) {
+      base.unshift(formData.category);
+    }
+    return base;
+  }, [categoryNames, formData.category]);
 
   const columns: AppTableColumn<Project>[] = [
     {
@@ -76,10 +91,10 @@ export default function AdminProjectsView() {
       ),
     },
     {
-      header: 'Media',
+      header: 'Category',
       accessor: (p) => (
-        <span className="inline-flex items-center px-2 py-0.5 rounded bg-[#ECE8DF] dark:bg-[#20242A] text-[#373D45] dark:text-[#C7CCD1] font-mono text-xs tabular-nums">
-          {p.images?.length || 1} img
+        <span className="inline-flex px-2 py-0.5 rounded bg-[#ECE8DF] dark:bg-[#20242A] text-[#A3320F] dark:text-[#F4784E] text-xs font-mono">
+          {p.category || 'IT & Software'}
         </span>
       ),
     },
@@ -99,10 +114,10 @@ export default function AdminProjectsView() {
       ),
     },
     {
-      header: 'Modal',
+      header: 'Format',
       accessor: (p) => (
-        <span className="inline-flex px-2 py-0.5 rounded bg-[#ECE8DF] dark:bg-[#20242A] text-[#A3320F] dark:text-[#F4784E] text-xs font-mono uppercase">
-          {p.modalType || (p.linkUrl ? 'link' : 'standard')}
+        <span className="inline-flex px-2 py-0.5 rounded bg-[#ECE8DF] dark:bg-[#20242A] text-[#373D45] dark:text-[#C7CCD1] text-xs font-mono uppercase">
+          {p.modalType || 'youtube'}
         </span>
       ),
     },
@@ -112,12 +127,14 @@ export default function AdminProjectsView() {
     setEditingProject(null);
     setFormData({
       title: '',
+      category: categoryNames[0] || 'IT & Software',
       fullDescription: '',
       tags: '',
       images: [],
       embedUrl: '',
       linkUrl: '',
       modalType: 'youtube',
+      customText: '',
     });
     setIsModalOpen(true);
   };
@@ -129,12 +146,14 @@ export default function AdminProjectsView() {
 
     setFormData({
       title: project.title || '',
+      category: project.category || categoryNames[0] || 'IT & Software',
       fullDescription: project.fullDescription || '',
       tags: Array.isArray(project.tags) ? project.tags.join(', ') : '',
       images: initialImages,
       embedUrl: project.embedUrl || '',
       linkUrl: project.linkUrl || '',
       modalType: project.modalType || 'youtube',
+      customText: project.customText || '',
     });
     setIsModalOpen(true);
   };
@@ -162,14 +181,16 @@ export default function AdminProjectsView() {
 
     const payload = {
       id: editingProject?.id,
-      title: formData.title,
-      fullDescription: formData.fullDescription,
+      title: formData.title.trim(),
+      category: formData.category,
+      fullDescription: formData.fullDescription.trim(),
       tags: tagsArray,
       imageUrl: imagesList[0],
       images: imagesList,
-      embedUrl: formData.embedUrl || undefined,
-      linkUrl: formData.linkUrl || undefined,
+      embedUrl: formData.embedUrl.trim(),
+      linkUrl: formData.linkUrl.trim(),
       modalType: formData.modalType,
+      customText: formData.customText.trim(),
     };
 
     const ok = await saveItem(
@@ -204,10 +225,12 @@ export default function AdminProjectsView() {
       ) : (
         <AppTable
           title="Projects Matrix"
-          subtitle="Manage featured projects, case studies, tags, and galleries."
+          subtitle="Manage featured projects, master categories, tags, and galleries."
           data={projects}
           columns={columns}
           searchField="title"
+          filterCategories={categoryNames}
+          categoryField="category"
           onAddNew={handleOpenAddModal}
           onEdit={handleEdit}
           onDelete={(project) => setProjectToDelete(project)}
@@ -221,21 +244,44 @@ export default function AdminProjectsView() {
         subtitle="Configure case study details and upload preview media to Cloudflare R2."
       >
         <form onSubmit={handleSubmit} className="space-y-4">
-          <TextInput
-            id={titleId}
-            label="Project Title"
-            required
-            value={formData.title}
-            onChange={(e) => setFormData({ ...formData, title: e.currentTarget.value })}
-            placeholder="e.g. Mahakarya XR - Virtual Reality Simulator"
-            styles={{ input: { minHeight: 44 } }}
-            classNames={{
-              label:
-                'text-xs font-semibold uppercase tracking-wider text-[#373D45] dark:text-[#C7CCD1] mb-1.5',
-              input:
-                'bg-[#F6F4EF] dark:bg-[#111315] border-[#141619]/20 dark:border-[#F3F2EE]/20 text-sm text-[#141619] dark:text-[#F3F2EE]',
-            }}
-          />
+          <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md">
+            <TextInput
+              id={titleId}
+              label="Project Title"
+              required
+              value={formData.title}
+              onChange={(e) => setFormData({ ...formData, title: e.currentTarget.value })}
+              placeholder="e.g. Mahakarya XR - Virtual Reality Simulator"
+              styles={{ input: { minHeight: 44 } }}
+              classNames={{
+                label:
+                  'text-xs font-semibold uppercase tracking-wider text-[#373D45] dark:text-[#C7CCD1] mb-1.5',
+                input:
+                  'bg-[#F6F4EF] dark:bg-[#111315] border-[#141619]/20 dark:border-[#F3F2EE]/20 text-sm text-[#141619] dark:text-[#F3F2EE]',
+              }}
+            />
+
+            <Select
+              id={categoryId}
+              label="Master Category"
+              allowDeselect={false}
+              value={formData.category}
+              onChange={(val) =>
+                setFormData({
+                  ...formData,
+                  category: val || categoryNames[0] || 'IT & Software',
+                })
+              }
+              data={categoryOptions}
+              styles={{ input: { minHeight: 44 } }}
+              classNames={{
+                label:
+                  'text-xs font-semibold uppercase tracking-wider text-[#373D45] dark:text-[#C7CCD1] mb-1.5',
+                input:
+                  'bg-[#F6F4EF] dark:bg-[#111315] border-[#141619]/20 dark:border-[#F3F2EE]/20 text-sm text-[#141619] dark:text-[#F3F2EE]',
+              }}
+            />
+          </SimpleGrid>
 
           <Textarea
             id={descId}
@@ -335,6 +381,24 @@ export default function AdminProjectsView() {
                 'bg-[#F6F4EF] dark:bg-[#111315] border-[#141619]/20 dark:border-[#F3F2EE]/20 text-sm text-[#141619] dark:text-[#F3F2EE]',
             }}
           />
+
+          {formData.modalType === 'customText' && (
+            <Textarea
+              id={customTextId}
+              label="Custom Modal Highlight Text"
+              autosize
+              minRows={2}
+              value={formData.customText}
+              onChange={(e) => setFormData({ ...formData, customText: e.currentTarget.value })}
+              placeholder="Summary shown when opening customText detail dialog..."
+              classNames={{
+                label:
+                  'text-xs font-semibold uppercase tracking-wider text-[#373D45] dark:text-[#C7CCD1] mb-1.5',
+                input:
+                  'bg-[#F6F4EF] dark:bg-[#111315] border-[#141619]/20 dark:border-[#F3F2EE]/20 text-sm text-[#141619] dark:text-[#F3F2EE]',
+              }}
+            />
+          )}
 
           <Group
             justify="flex-end"

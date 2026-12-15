@@ -36,6 +36,7 @@ export class ProjectUseCase {
     const id = await this.projectRepo.create({
       id: dto.id || crypto.randomUUID(),
       title,
+      category: dto.category || 'IT & Software',
       fullDescription: dto.fullDescription || dto.description || '',
       tags,
       images,
@@ -74,6 +75,7 @@ export class ProjectUseCase {
 
     await this.projectRepo.update(dto.id, {
       title: dto.title,
+      category: dto.category,
       fullDescription: dto.fullDescription || dto.description,
       tags,
       images,

@@ -2,13 +2,14 @@
 
 import React, { useState } from 'react';
 import { PiCaretDown } from 'react-icons/pi';
+import type { Category as MasterCategory } from '@domain/entities/Category';
 import type { Project } from '@domain/entities/Project';
 import { ProjectOrderingDomainService } from '@domain/services/ProjectOrderingDomainService';
 import PortfolioImageModal from './PortfolioImageModal';
 import PortfolioProjectCard from './PortfolioProjectCard';
 import PortfolioProjectModal from './PortfolioProjectModal';
 
-interface Category {
+interface FilterTab {
   id: string;
   label: string;
   count: number;
@@ -23,9 +24,53 @@ interface ImageModalState {
 
 interface PortfolioProjectsSectionProps {
   items: Project[];
+  categories?: MasterCategory[];
 }
 
-export default function PortfolioProjectsSection({ items }: PortfolioProjectsSectionProps) {
+const FALLBACK_PROJECT_CATEGORIES = ['VR & Games', 'IT & Software', 'Simulators & IoT'];
+
+function matchesProjectCategory(project: Project, categoryName: string): boolean {
+  if (project.category && project.category.toLowerCase() === categoryName.toLowerCase()) {
+    return true;
+  }
+
+  const lower = categoryName.toLowerCase();
+  if (lower.includes('vr') || lower.includes('game')) {
+    return Boolean(
+      project.tags?.includes('Game') ||
+        project.tags?.includes('Virtual Reality') ||
+        project.tags?.includes('Unity 3D')
+    );
+  }
+  if (lower.includes('it') || lower.includes('software')) {
+    return Boolean(
+      project.tags?.includes('IT Software') ||
+        project.tags?.includes('Infrastructure') ||
+        project.tags?.includes('C#') ||
+        project.tags?.includes('Website Application') ||
+        project.tags?.includes('Mobile Application') ||
+        project.tags?.includes('Computer & Network')
+    );
+  }
+  if (lower.includes('sim') || lower.includes('iot')) {
+    return Boolean(
+      project.tags?.includes('Simulation') ||
+        project.tags?.includes('Simulator') ||
+        project.tags?.includes('Hardware') ||
+        project.tags?.includes('Internet of Things')
+    );
+  }
+  if (lower.includes('multimedia') || lower.includes('video')) {
+    return Boolean(project.tags?.includes('Video Editing') || project.tags?.includes('Videography'));
+  }
+
+  return Boolean(project.tags?.some((tag) => tag.toLowerCase() === lower));
+}
+
+export default function PortfolioProjectsSection({
+  items,
+  categories: masterCategories = [],
+}: PortfolioProjectsSectionProps) {
   const list = ProjectOrderingDomainService.sort(items);
 
   const [activeCategory, setActiveCategory] = useState<string>('ALL');
@@ -40,39 +85,24 @@ export default function PortfolioProjectsSection({ items }: PortfolioProjectsSec
     projectId: null,
   });
 
-  const isGameCategory = (p: Project) =>
-    p.tags?.includes('Game') ||
-    p.tags?.includes('Virtual Reality') ||
-    p.tags?.includes('Unity 3D');
+  const projectCategoryNames =
+    masterCategories.length > 0
+      ? masterCategories.map((c) => c.name)
+      : FALLBACK_PROJECT_CATEGORIES;
 
-  const isItCategory = (p: Project) =>
-    p.tags?.includes('IT Software') ||
-    p.tags?.includes('Infrastructure') ||
-    p.tags?.includes('C#') ||
-    p.tags?.includes('Website Application') ||
-    p.tags?.includes('Mobile Application') ||
-    p.tags?.includes('Computer & Network');
-
-  const isSimCategory = (p: Project) =>
-    p.tags?.includes('Simulation') ||
-    p.tags?.includes('Simulator') ||
-    p.tags?.includes('Hardware') ||
-    p.tags?.includes('Internet of Things');
-
-  const categories: Category[] = [
+  const categories: FilterTab[] = [
     { id: 'ALL', label: 'All Projects', count: list.length },
-    { id: 'GAME', label: 'VR & Games', count: list.filter(isGameCategory).length },
-    { id: 'IT', label: 'IT & Software', count: list.filter(isItCategory).length },
-    { id: 'SIMULATOR', label: 'Simulators & IoT', count: list.filter(isSimCategory).length },
+    ...projectCategoryNames.map((name) => ({
+      id: name,
+      label: name,
+      count: list.filter((p) => matchesProjectCategory(p, name)).length,
+    })),
   ];
 
-  const filteredProjects = list.filter((project) => {
-    if (activeCategory === 'ALL') return true;
-    if (activeCategory === 'GAME') return isGameCategory(project);
-    if (activeCategory === 'IT') return isItCategory(project);
-    if (activeCategory === 'SIMULATOR') return isSimCategory(project);
-    return true;
-  });
+  const filteredProjects =
+    activeCategory === 'ALL'
+      ? list
+      : list.filter((project) => matchesProjectCategory(project, activeCategory));
 
   const limit = 5;
   const hasMore = filteredProjects.length > limit;

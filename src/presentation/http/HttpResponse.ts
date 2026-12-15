@@ -2,8 +2,14 @@ import { NextResponse } from 'next/server';
 import { DomainError } from '@domain/errors/DomainError';
 
 export class HttpResponse {
-  static ok<T extends Record<string, unknown>>(payload: T, status = 200): NextResponse {
-    return NextResponse.json(payload, { status });
+  static ok<T extends Record<string, unknown>>(
+    payload: T,
+    init?: number | Record<string, string>
+  ): NextResponse {
+    if (typeof init === 'number') {
+      return NextResponse.json(payload, { status: init });
+    }
+    return NextResponse.json(payload, { status: 200, headers: init });
   }
 
   static created<T extends Record<string, unknown>>(payload: T): NextResponse {

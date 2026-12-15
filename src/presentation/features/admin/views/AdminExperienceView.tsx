@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useId } from 'react';
+import React, { useState, useId, useMemo } from 'react';
 import {
   Button,
   Group,
@@ -17,6 +17,7 @@ import AppModal from '@presentation/shared/ui/AppModal';
 import AppConfirmDialog from '@presentation/shared/ui/AppConfirmDialog';
 import AppStatusBanner from '@presentation/shared/ui/AppStatusBanner';
 import { useCrudResource } from '@presentation/features/admin/hooks/useCrudResource';
+import { useSectionCategories } from '@presentation/features/admin/hooks/useSectionCategories';
 
 export default function AdminExperienceView() {
   const {
@@ -28,6 +29,8 @@ export default function AdminExperienceView() {
     saveItem,
     deleteItem,
   } = useCrudResource<Experience>('/api/experience');
+
+  const { categoryNames } = useSectionCategories('experience');
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingItem, setEditingItem] = useState<Experience | null>(null);
@@ -48,8 +51,17 @@ export default function AdminExperienceView() {
   const companyId = useId();
   const typeId = useId();
   const periodId = useId();
+  const durationId = useId();
   const locationId = useId();
   const detailsId = useId();
+
+  const categoryOptions = useMemo(() => {
+    const base = [...categoryNames];
+    if (formData.type && !base.includes(formData.type)) {
+      base.unshift(formData.type);
+    }
+    return base;
+  }, [categoryNames, formData.type]);
 
   const columns: AppTableColumn<Experience>[] = [
     {
@@ -88,9 +100,9 @@ export default function AdminExperienceView() {
       id: '',
       company: '',
       role: '',
-      type: 'Full-time',
+      type: categoryNames[0] || 'Full-time',
       period: '',
-      duration: '',
+      duration: '1 yr',
       location: 'Batam, Indonesia',
       details: '',
     });
@@ -103,7 +115,7 @@ export default function AdminExperienceView() {
       id: item.id || item.company,
       company: item.company || '',
       role: item.role || '',
-      type: item.type || 'Full-time',
+      type: item.type || categoryNames[0] || 'Full-time',
       period: item.period || '',
       duration: item.duration || '',
       location: item.location || '',
@@ -133,12 +145,12 @@ export default function AdminExperienceView() {
 
     const payload = {
       id: editingItem?.id,
-      company: formData.company,
-      role: formData.role,
+      company: formData.company.trim(),
+      role: formData.role.trim(),
       type: formData.type,
-      period: formData.period,
-      duration: formData.duration,
-      location: formData.location,
+      period: formData.period.trim(),
+      duration: formData.duration.trim() || '1 yr',
+      location: formData.location.trim(),
       details: detailsArray,
     };
 
@@ -178,7 +190,7 @@ export default function AdminExperienceView() {
           data={experiences}
           columns={columns}
           searchField="company"
-          filterCategories={['Full-time', 'Contract', 'Internship', 'Freelance']}
+          filterCategories={categoryNames}
           categoryField="type"
           onAddNew={handleOpenAddModal}
           onEdit={handleEdit}
@@ -227,14 +239,16 @@ export default function AdminExperienceView() {
             />
           </SimpleGrid>
 
-          <SimpleGrid cols={{ base: 1, sm: 3 }} spacing="md">
+          <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md">
             <Select
               id={typeId}
-              label="Type"
+              label="Master Category / Type"
               allowDeselect={false}
               value={formData.type}
-              onChange={(val) => setFormData({ ...formData, type: val || 'Full-time' })}
-              data={['Full-time', 'Contract', 'Internship', 'Freelance']}
+              onChange={(val) =>
+                setFormData({ ...formData, type: val || categoryNames[0] || 'Full-time' })
+              }
+              data={categoryOptions}
               styles={{ input: { minHeight: 44 } }}
               classNames={{
                 label:
@@ -251,6 +265,21 @@ export default function AdminExperienceView() {
               value={formData.period}
               onChange={(e) => setFormData({ ...formData, period: e.currentTarget.value })}
               placeholder="Jan 2024 - Present"
+              styles={{ input: { minHeight: 44 } }}
+              classNames={{
+                label:
+                  'text-xs font-semibold uppercase tracking-wider text-[#373D45] dark:text-[#C7CCD1] mb-1.5',
+                input:
+                  'bg-[#F6F4EF] dark:bg-[#111315] border-[#141619]/20 dark:border-[#F3F2EE]/20 text-sm font-mono text-[#141619] dark:text-[#F3F2EE]',
+              }}
+            />
+
+            <TextInput
+              id={durationId}
+              label="Duration"
+              value={formData.duration}
+              onChange={(e) => setFormData({ ...formData, duration: e.currentTarget.value })}
+              placeholder="1 yr 2 mos"
               styles={{ input: { minHeight: 44 } }}
               classNames={{
                 label:

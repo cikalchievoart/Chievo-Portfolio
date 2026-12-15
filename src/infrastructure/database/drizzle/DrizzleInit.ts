@@ -1,4 +1,4 @@
-import { Client } from '@libsql/client';
+import type { Client } from '@libsql/client';
 
 export const SCHEMA_SQL = `
 CREATE TABLE IF NOT EXISTS users (
@@ -22,10 +22,21 @@ CREATE TABLE IF NOT EXISTS profiles (
   updated_at TEXT NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS categories (
+  id TEXT PRIMARY KEY,
+  name TEXT NOT NULL,
+  slug TEXT NOT NULL,
+  section TEXT NOT NULL,
+  description TEXT DEFAULT '',
+  "order" INTEGER NOT NULL DEFAULT 0,
+  created_at TEXT NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS projects (
   id TEXT PRIMARY KEY,
   title TEXT NOT NULL,
   slug TEXT NOT NULL UNIQUE,
+  category TEXT DEFAULT 'IT & Software',
   description TEXT NOT NULL,
   details TEXT,
   tech_stack TEXT NOT NULL,
@@ -58,6 +69,7 @@ CREATE TABLE IF NOT EXISTS skills (
   id TEXT PRIMARY KEY,
   name TEXT NOT NULL,
   category TEXT NOT NULL,
+  description TEXT,
   proficiency INTEGER NOT NULL,
   icon_name TEXT,
   "order" INTEGER NOT NULL DEFAULT 0
@@ -112,10 +124,24 @@ CREATE TABLE IF NOT EXISTS visitor_analytics (
 );
 `;
 
-let schemaInitialized = false;
+const ADDITIVE_ALTERS = [
+  "ALTER TABLE projects ADD COLUMN category TEXT DEFAULT 'IT & Software';",
+  'ALTER TABLE projects ADD COLUMN images TEXT;',
+  "ALTER TABLE projects ADD COLUMN modal_type TEXT DEFAULT 'youtube';",
+  'ALTER TABLE projects ADD COLUMN custom_text TEXT;',
+  'ALTER TABLE gallery ADD COLUMN images TEXT;',
+  'ALTER TABLE gallery ADD COLUMN description TEXT;',
+  'ALTER TABLE skills ADD COLUMN description TEXT;',
+  "ALTER TABLE experiences ADD COLUMN employment_type TEXT DEFAULT 'Full-time';",
+  "ALTER TABLE experiences ADD COLUMN duration TEXT DEFAULT '1 yr';",
+  "ALTER TABLE experiences ADD COLUMN location TEXT DEFAULT 'Batam, ID';",
+  "ALTER TABLE experiences ADD COLUMN skills TEXT DEFAULT '[]';",
+];
+
+let libsqlInitialized = false;
 
 export function ensureTables(client: Client) {
-  if (schemaInitialized) return;
+  if (libsqlInitialized) return;
   try {
     const statements = SCHEMA_SQL.split(';')
       .map((s) => s.trim())
@@ -125,24 +151,44 @@ export function ensureTables(client: Client) {
       client.execute(statement).catch(() => {});
     }
 
-    const additiveAlters = [
-      'ALTER TABLE projects ADD COLUMN images TEXT;',
-      "ALTER TABLE projects ADD COLUMN modal_type TEXT DEFAULT 'youtube';",
-      'ALTER TABLE projects ADD COLUMN custom_text TEXT;',
-      'ALTER TABLE gallery ADD COLUMN images TEXT;',
-      'ALTER TABLE gallery ADD COLUMN description TEXT;',
-      "ALTER TABLE experiences ADD COLUMN employment_type TEXT DEFAULT 'Full-time';",
-      "ALTER TABLE experiences ADD COLUMN duration TEXT DEFAULT '1 yr';",
-      "ALTER TABLE experiences ADD COLUMN location TEXT DEFAULT 'Batam, ID';",
-      "ALTER TABLE experiences ADD COLUMN skills TEXT DEFAULT '[]';",
-    ];
-
-    for (const sql of additiveAlters) {
+    for (const sql of ADDITIVE_ALTERS) {
       client.execute(sql).catch(() => {});
     }
 
-    schemaInitialized = true;
+    libsqlInitialized = true;
   } catch {
     // Tables already initialized
+  }
+}
+
+export async function ensureD1TablesViaHttp(
+  accountId: string,
+  databaseId: string,
+  apiToken: string
+): Promise<void> {
+  const endpoint = `https://api.cloudflare.com/client/v4/accounts/${accountId}/d1/database/${databaseId}/query`;
+  const headers = {
+    Authorization: `Bearer ${apiToken}`,
+    'Content-Type': 'application/json',
+  };
+
+  const res = await fetch(endpoint, {
+    method: 'POST',
+    headers,
+    body: JSON.stringify({ sql: SCHEMA_SQL }),
+  });
+
+  if (!res.ok) {
+    const text = await res.text().catch(() => '');
+    throw new Error(`Cloudflare D1 schema initialization failed (${res.status}): ${text}`);
+  }
+
+  // Safely apply additive columns for pre-existing tables
+  for (const alterSql of ADDITIVE_ALTERS) {
+    await fetch(endpoint, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({ sql: alterSql }),
+    }).catch(() => {});
   }
 }

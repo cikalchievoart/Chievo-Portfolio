@@ -11,6 +11,6 @@ export class NextCacheRevalidator implements CacheRevalidatorPort {
   }
 
   revalidateTag(tag: string): void {
-    revalidateTag(tag);
+    revalidateTag(tag, 'max');
   }
 }

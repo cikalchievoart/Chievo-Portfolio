@@ -1,11 +1,16 @@
 import type { AnalyticsEvent } from '../entities/AnalyticsEvent';
-import type { AnalyticsChartPoint, AnalyticsSummary } from '../entities/AnalyticsSummary';
+import type {
+  AnalyticsChartPoint,
+  AnalyticsRecentEvent,
+  AnalyticsSummary,
+} from '../entities/AnalyticsSummary';
 
 export class AnalyticsAggregatorDomainService {
   public static aggregate(logs: AnalyticsEvent[], now = new Date()): AnalyticsSummary {
     const todayStart = new Date(
       Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate())
     ).toISOString();
+    const fiveMinutesAgo = new Date(now.getTime() - 5 * 60 * 1000).toISOString();
 
     const totalViews = logs.length;
     const uniqueVisitors = new Set(logs.map((l) => l.visitorHash)).size;
@@ -13,6 +18,9 @@ export class AnalyticsAggregatorDomainService {
     const todayLogs = logs.filter((l) => l.createdAt >= todayStart);
     const todayViews = todayLogs.length;
     const todayUniques = new Set(todayLogs.map((l) => l.visitorHash)).size;
+
+    const activeLogs = logs.filter((l) => l.createdAt >= fiveMinutesAgo);
+    const activeVisitorsLast5Min = new Set(activeLogs.map((l) => l.visitorHash)).size;
 
     const chartSeries: AnalyticsChartPoint[] = [];
     for (let i = 6; i >= 0; i--) {
@@ -65,15 +73,31 @@ export class AnalyticsAggregatorDomainService {
       .slice(0, 5)
       .map(([country, count]) => ({ country, count }));
 
+    const recentEvents: AnalyticsRecentEvent[] = [...logs]
+      .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+      .slice(0, 10)
+      .map((l) => ({
+        id: l.id || `${l.visitorHash}-${l.createdAt}`,
+        path: l.path || '/',
+        device: l.device || 'Desktop',
+        browser: l.browser || 'Browser',
+        country: l.country || 'ID',
+        city: l.city || 'Batam',
+        referrer: l.referrer || 'Direct',
+        createdAt: l.createdAt,
+      }));
+
     return {
       totalViews,
       uniqueVisitors,
       todayViews,
       todayUniques,
+      activeVisitorsLast5Min,
       chartSeries,
       deviceBreakdown,
       topReferrers,
       topCountries,
+      recentEvents,
     };
   }
 }

@@ -4,6 +4,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import { Button, Paper, SimpleGrid } from '@mantine/core';
 import { notifications } from '@mantine/notifications';
+import type { Category } from '@domain/entities/Category';
 import type { Project } from '@domain/entities/Project';
 import type { Experience } from '@domain/entities/Experience';
 import type { GalleryItem } from '@domain/entities/GalleryItem';
@@ -20,12 +21,14 @@ import {
   BriefcaseIcon,
   PaletteIcon,
   ZapIcon,
+  TagIcon,
   ArrowUpRightIcon,
   CheckCircleIcon,
   AlertTriangleIcon,
 } from '@presentation/shared/ui/AppIcons';
 
 interface OverviewCounts {
+  categories: number;
   projects: number;
   experience: number;
   gallery: number;
@@ -34,6 +37,7 @@ interface OverviewCounts {
 
 export default function AdminOverviewView() {
   const [counts, setCounts] = useState<OverviewCounts>({
+    categories: 0,
     projects: 0,
     experience: 0,
     gallery: 0,
@@ -56,7 +60,8 @@ export default function AdminOverviewView() {
 
   const loadOverview = useCallback(async () => {
     setLoadingStats(true);
-    const [projRes, expRes, galRes, skillRes, profRes] = await Promise.all([
+    const [catRes, projRes, expRes, galRes, skillRes, profRes] = await Promise.all([
+      adminApiService.list<Category>('/api/categories'),
       adminApiService.list<Project>('/api/projects'),
       adminApiService.list<Experience>('/api/experience'),
       adminApiService.list<GalleryItem>('/api/gallery'),
@@ -65,6 +70,7 @@ export default function AdminOverviewView() {
     ]);
 
     setCounts({
+      categories: catRes.success && Array.isArray(catRes.data) ? catRes.data.length : 0,
       projects: projRes.success && Array.isArray(projRes.data) ? projRes.data.length : 0,
       experience: expRes.success && Array.isArray(expRes.data) ? expRes.data.length : 0,
       gallery: galRes.success && Array.isArray(galRes.data) ? galRes.data.length : 0,
@@ -87,7 +93,7 @@ export default function AdminOverviewView() {
 
     const res = await adminApiService.seedDatabase();
     if (res.success) {
-      const msg = 'Database synchronized with default portfolio data.';
+      const msg = 'Database synchronized with default portfolio data (including master categories).';
       setSeedResult({ type: 'success', text: msg });
       notifications.show({
         title: 'Seed Synchronized',
@@ -113,19 +119,25 @@ export default function AdminOverviewView() {
 
   const statCards = [
     {
+      label: 'Categories',
+      value: counts.categories,
+      href: '/admin/dashboard/categories',
+      icon: TagIcon,
+    },
+    {
       label: 'Projects',
       value: counts.projects,
       href: '/admin/dashboard/projects',
       icon: GlobeIcon,
     },
     {
-      label: 'Work Experience',
+      label: 'Experience',
       value: counts.experience,
       href: '/admin/dashboard/experience',
       icon: BriefcaseIcon,
     },
     {
-      label: 'Gallery Items',
+      label: 'Gallery',
       value: counts.gallery,
       href: '/admin/dashboard/gallery',
       icon: PaletteIcon,
@@ -139,6 +151,11 @@ export default function AdminOverviewView() {
   ];
 
   const quickActions = [
+    {
+      title: 'Master Categories',
+      description: 'Manage dynamic categories across all 4 sections.',
+      href: '/admin/dashboard/categories',
+    },
     {
       title: 'Manage Projects',
       description: 'Add, reorder, or edit portfolio work.',
@@ -191,7 +208,7 @@ export default function AdminOverviewView() {
 
       {seedResult && <AppStatusBanner type={seedResult.type} text={seedResult.text} />}
 
-      <SimpleGrid cols={{ base: 2, lg: 4 }} spacing="md">
+      <SimpleGrid cols={{ base: 2, sm: 3, lg: 5 }} spacing="md">
         {statCards.map((card) => {
           const Icon = card.icon;
           return (

@@ -15,11 +15,13 @@ export class SkillUseCase {
   }
 
   async create(dto: CreateSkillDto): Promise<{ id: string }> {
+    const category = (dto.category || 'IT & Systems').trim();
+    const desc = (dto.desc ?? category).trim() || category;
     const id = await this.skillRepo.create({
       id: dto.id || crypto.randomUUID(),
-      name: dto.name || 'New Skill',
-      desc: dto.category || dto.desc || 'General',
-      category: dto.category || dto.desc || 'General',
+      name: (dto.name || 'New Skill').trim(),
+      desc,
+      category,
       proficiency: Number(dto.proficiency) || 80,
       icon: dto.icon || dto.iconName || 'fa-solid fa-code',
       order: dto.order ?? 0,
@@ -35,11 +37,12 @@ export class SkillUseCase {
     }
 
     const patch: Partial<Skill> = {
-      name: dto.name,
-      desc: dto.category || dto.desc || 'General',
-      category: dto.category || dto.desc || 'General',
-      proficiency: Number(dto.proficiency) || 80,
-      icon: dto.icon || dto.iconName || 'fa-solid fa-code',
+      name: dto.name !== undefined ? dto.name.trim() : undefined,
+      desc: dto.desc !== undefined ? dto.desc.trim() : undefined,
+      category: dto.category !== undefined ? dto.category.trim() : undefined,
+      proficiency: dto.proficiency !== undefined ? Number(dto.proficiency) : undefined,
+      icon: dto.icon || dto.iconName,
+      order: dto.order,
     };
 
     if (dto.id) {

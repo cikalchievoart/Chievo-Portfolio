@@ -1,6 +1,8 @@
 import { NextRequest } from 'next/server';
 import { createPortfolioContainer } from '@composition/PortfolioContainer';
 
+export const dynamic = 'force-dynamic';
+
 /**
  * @swagger
  * /api/skills:

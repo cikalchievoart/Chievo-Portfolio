@@ -6,6 +6,7 @@ import { HttpAuthContext } from '@presentation/http/HttpAuthContext';
 const tokenService = new JoseTokenService();
 
 const PROTECTED_API_PREFIXES = [
+  '/api/categories',
   '/api/projects',
   '/api/gallery',
   '/api/skills',
@@ -16,7 +17,7 @@ const PROTECTED_API_PREFIXES = [
   '/api/revalidate',
 ];
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   if (pathname.startsWith('/admin/dashboard')) {
@@ -62,6 +63,8 @@ export async function middleware(request: NextRequest) {
 export const config = {
   matcher: [
     '/admin/dashboard/:path*',
+    '/api/categories/:path*',
+    '/api/categories',
     '/api/projects/:path*',
     '/api/gallery/:path*',
     '/api/skills/:path*',

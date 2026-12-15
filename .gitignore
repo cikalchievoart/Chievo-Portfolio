@@ -6,8 +6,10 @@
 /out/
 
 # env files
+.env
 .env*.local
 .env.local
+!.env.example
 
 # local sqlite & typescript build info
 local.db*

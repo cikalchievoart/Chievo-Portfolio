@@ -9,11 +9,14 @@ import PortfolioContactSection from "@presentation/features/portfolio/components
 import PortfolioFooter from "@presentation/features/portfolio/components/PortfolioFooter";
 import { createPortfolioContainer } from "@composition/PortfolioContainer";
 
-export const revalidate = 60;
+export const dynamic = 'force-dynamic';
 
 export default async function Home() {
-  const { projects, gallery, skills, experiences, profile } =
+  const { projects, gallery, skills, experiences, profile, categories } =
     await createPortfolioContainer().overviewUseCase.execute();
+
+  const projectCategories = categories.filter((c) => c.section === 'projects');
+  const skillCategories = categories.filter((c) => c.section === 'skills');
 
   return (
     <>
@@ -26,8 +29,8 @@ export default async function Home() {
       <PortfolioHeader />
       <main id="main-content" tabIndex={-1}>
         <PortfolioHero profile={profile} projectCount={projects.length} />
-        <PortfolioProjectsSection items={projects} />
-        <PortfolioSkillsSection items={skills} />
+        <PortfolioProjectsSection items={projects} categories={projectCategories} />
+        <PortfolioSkillsSection items={skills} categories={skillCategories} />
         <PortfolioExperienceSection items={experiences} />
         <PortfolioGallerySection items={gallery} />
         <PortfolioContactSection />

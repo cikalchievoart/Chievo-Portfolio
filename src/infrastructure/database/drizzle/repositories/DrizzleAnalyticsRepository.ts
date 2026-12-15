@@ -10,6 +10,7 @@ export class DrizzleAnalyticsRepository implements AnalyticsRepository {
 
   async record(event: Omit<AnalyticsEvent, 'id' | 'createdAt'>): Promise<void> {
     await this.db.insert(schema.visitorAnalytics).values({
+      id: crypto.randomUUID(),
       path: event.path,
       visitorHash: event.visitorHash,
       country: event.country,
@@ -18,21 +19,17 @@ export class DrizzleAnalyticsRepository implements AnalyticsRepository {
       browser: event.browser,
       referrer: event.referrer,
       durationSeconds: event.durationSeconds ?? 0,
+      createdAt: new Date().toISOString(),
     });
   }
 
   async findSince(isoTimestamp: string): Promise<AnalyticsEvent[]> {
-    try {
-      const rows = await this.db
-        .select()
-        .from(schema.visitorAnalytics)
-        .where(gte(schema.visitorAnalytics.createdAt, isoTimestamp))
-        .orderBy(desc(schema.visitorAnalytics.createdAt));
+    const rows = await this.db
+      .select()
+      .from(schema.visitorAnalytics)
+      .where(gte(schema.visitorAnalytics.createdAt, isoTimestamp))
+      .orderBy(desc(schema.visitorAnalytics.createdAt));
 
-      return rows.map(AnalyticsMapper.toDomain);
-    } catch (error) {
-      console.error('DrizzleAnalyticsRepository.findSince fallback to empty:', error);
-      return [];
-    }
+    return rows.map(AnalyticsMapper.toDomain);
   }
 }

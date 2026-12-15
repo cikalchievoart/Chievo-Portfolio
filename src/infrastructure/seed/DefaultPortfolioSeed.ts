@@ -1,8 +1,147 @@
+import type { Category } from '@domain/entities/Category';
+import type { Experience } from '@domain/entities/Experience';
+import type { GalleryItem } from '@domain/entities/GalleryItem';
 import type { Profile } from '@domain/entities/Profile';
 import type { Project } from '@domain/entities/Project';
-import type { GalleryItem } from '@domain/entities/GalleryItem';
 import type { Skill } from '@domain/entities/Skill';
-import type { Experience } from '@domain/entities/Experience';
+
+export const defaultCategories: Category[] = [
+  // Projects
+  {
+    id: 'cat-proj-vr-games',
+    name: 'VR & Games',
+    slug: 'vr-and-games',
+    section: 'projects',
+    description: 'Unity 3D, Oculus XR, and interactive games',
+    order: 1,
+  },
+  {
+    id: 'cat-proj-it-software',
+    name: 'IT & Software',
+    slug: 'it-and-software',
+    section: 'projects',
+    description: 'Web, mobile, and computer network infrastructure',
+    order: 2,
+  },
+  {
+    id: 'cat-proj-simulators-iot',
+    name: 'Simulators & IoT',
+    slug: 'simulators-and-iot',
+    section: 'projects',
+    description: 'Hardware-linked simulators and ESP32/Arduino sensors',
+    order: 3,
+  },
+  {
+    id: 'cat-proj-multimedia',
+    name: 'Multimedia & Video',
+    slug: 'multimedia-and-video',
+    section: 'projects',
+    description: 'Safety induction, reels, and video production',
+    order: 4,
+  },
+
+  // Skills
+  {
+    id: 'cat-skill-game-xr',
+    name: 'Game Dev & XR',
+    slug: 'game-dev-and-xr',
+    section: 'skills',
+    description: 'Game engines, C#, and spatial computing',
+    order: 1,
+  },
+  {
+    id: 'cat-skill-it-systems',
+    name: 'IT & Systems',
+    slug: 'it-and-systems',
+    section: 'skills',
+    description: 'Networking, embedded systems, hardware, and sysadmin',
+    order: 2,
+  },
+  {
+    id: 'cat-skill-multimedia',
+    name: 'Multimedia & Design',
+    slug: 'multimedia-and-design',
+    section: 'skills',
+    description: 'UI/UX design, video editing, and visual tools',
+    order: 3,
+  },
+  {
+    id: 'cat-skill-pro-team',
+    name: 'Professional & Team',
+    slug: 'professional-and-team',
+    section: 'skills',
+    description: 'Leadership, collaboration, and delivery practices',
+    order: 4,
+  },
+
+  // Gallery
+  {
+    id: 'cat-gallery-exhibition',
+    name: 'Exhibition',
+    slug: 'exhibition',
+    section: 'gallery',
+    description: 'Expo showcases and public demos',
+    order: 1,
+  },
+  {
+    id: 'cat-gallery-photography',
+    name: 'Photography',
+    slug: 'photography',
+    section: 'gallery',
+    description: 'Photography captures and documentation',
+    order: 2,
+  },
+  {
+    id: 'cat-gallery-design',
+    name: 'Design',
+    slug: 'design',
+    section: 'gallery',
+    description: 'Graphic design and visual artwork',
+    order: 3,
+  },
+  {
+    id: 'cat-gallery-vr-ar',
+    name: 'VR/AR',
+    slug: 'vr-ar',
+    section: 'gallery',
+    description: 'Virtual and augmented reality showcases',
+    order: 4,
+  },
+
+  // Experience
+  {
+    id: 'cat-exp-fulltime',
+    name: 'Full-time',
+    slug: 'full-time',
+    section: 'experience',
+    description: 'Full-time employment roles',
+    order: 1,
+  },
+  {
+    id: 'cat-exp-contract',
+    name: 'Contract',
+    slug: 'contract',
+    section: 'experience',
+    description: 'Contract engagements',
+    order: 2,
+  },
+  {
+    id: 'cat-exp-internship',
+    name: 'Internship',
+    slug: 'internship',
+    section: 'experience',
+    description: 'Internship and apprenticeship roles',
+    order: 3,
+  },
+  {
+    id: 'cat-exp-freelance',
+    name: 'Freelance',
+    slug: 'freelance',
+    section: 'experience',
+    description: 'Independent project work',
+    order: 4,
+  },
+];
 
 export const defaultProfile: Profile = {
   name: 'Cikal Chievo Arment',
@@ -22,6 +161,7 @@ export const defaultProjects: Project[] = [
   {
     id: 'mahakarya',
     title: 'Game VR Mahakarya',
+    category: 'VR & Games',
     images: ['/images/mahakarya1.png', '/images/mahakarya2.png', '/images/mahakarya3.png'],
     fullDescription:
       'Built a VR exhibition game in Unity for Oculus where players tour Indonesian landmarks, including Borobudur, Ulun Danu, Mount Merapi, Prambanan, Monas, Kota Tua, Jam Gadang, Toraja, and Honai, with real SMK and polytechnic student works placed inside each site. I programmed the enemy AI, object grabbing and inspection interactions, and modular scenes for a national game exhibition.',
@@ -32,6 +172,7 @@ export const defaultProjects: Project[] = [
   {
     id: 'battle-of-riau',
     title: 'Game VR Battle of Riau',
+    category: 'VR & Games',
     images: ['/images/riau1.png', '/images/riau2.png', '/images/riau3.png'],
     fullDescription:
       'Worked on environments and gameplay systems for a historical VR FPS in Unity and Oculus set during the 1784 war between the Riau-Lingga Kingdom and Dutch forces. I built Malay coastal 3D scenes, programmed shipboard enemy NPCs, and added score-based dynamic difficulty adjustment (DDA) for a national game exhibition.',
@@ -42,6 +183,7 @@ export const defaultProjects: Project[] = [
   {
     id: 'little-witch',
     title: 'Game Little Witch: The Wanderer',
+    category: 'VR & Games',
     images: ['/images/little1.jpg', '/images/little2.jpg', '/images/little3.jpg'],
     fullDescription:
       'A 3D side-scrolling witch game inspired by Space Impact with 15 progressive levels and character selection. I programmed the level-unlocking flow, enemy movement and shooting patterns, and wired a custom Arduino joystick controller into Unity.',
@@ -52,6 +194,7 @@ export const defaultProjects: Project[] = [
   {
     id: 'bike-simulator',
     title: 'Bike Simulator PT. XYZ',
+    category: 'Simulators & IoT',
     images: ['/images/sumitomo1.png', '/images/sumitomo2.png', '/images/sumitomo3.jpg'],
     fullDescription:
       'A Unity motorcycle training simulator covering the route from public roads to PT. XYZ, complete with traffic, road hazards, and rider scoring. I programmed the traffic NPC logic, engine audio, scoring rules, and connected Arduino sensors mounted on a real motorcycle frame for rider training.',
@@ -62,6 +205,7 @@ export const defaultProjects: Project[] = [
   {
     id: 'journal',
     title: 'Journaling Project Monitoring',
+    category: 'IT & Software',
     images: [
       '/images/journal1.png',
       '/images/journal2.png',
@@ -77,6 +221,7 @@ export const defaultProjects: Project[] = [
   {
     id: 'health-app',
     title: 'StuHealth: Mobile Health Application',
+    category: 'IT & Software',
     images: [
       '/images/health1.png',
       '/images/health2.png',
@@ -93,6 +238,7 @@ export const defaultProjects: Project[] = [
   {
     id: 'smk',
     title: 'Video Safety Induction SMK Negeri 1 Batam',
+    category: 'Multimedia & Video',
     images: [
       '/images/smk1.png',
       '/images/smk2.png',
@@ -110,6 +256,7 @@ export const defaultProjects: Project[] = [
   {
     id: 'safety-labkesmas',
     title: 'Video Safety Induction Balai Labkesmas Batam',
+    category: 'Multimedia & Video',
     images: ['/images/safety-labkesmas1.png'],
     fullDescription:
       'A safety induction video for visitors, staff, and interns at Balai Laboratorium Kesehatan Masyarakat Batam covering lab zones, daily rules, and emergency steps. I filmed on site and edited the final video.',
@@ -120,6 +267,7 @@ export const defaultProjects: Project[] = [
   {
     id: 'reels',
     title: 'Video Reels Balai Labkesmas Batam',
+    category: 'Multimedia & Video',
     images: ['/images/reels1.jpeg', '/images/reels2.png', '/images/reels3.png'],
     fullDescription:
       'Short-form vertical videos for Balai Laboratorium Kesehatan Masyarakat Batam sharing public health tips and lab updates on Instagram. I planned the shot lists, filmed on site, and edited the reels.',
@@ -129,6 +277,7 @@ export const defaultProjects: Project[] = [
   {
     id: 'computerlab',
     title: 'Computer Laboratory Installation at SMA Negeri 18 Batam',
+    category: 'IT & Software',
     images: [
       '/images/sma1.jpeg',
       '/images/sma2.jpeg',
@@ -146,6 +295,7 @@ export const defaultProjects: Project[] = [
     id: 'blynk',
     title:
       'ESP32-Based Multi-Sensor Temperature and Humidity Monitoring Simulation Integrated with Blynk',
+    category: 'Simulators & IoT',
     images: ['/images/blynk1.png'],
     fullDescription:
       'A simulated IoT room monitor built with an ESP32 in Wokwi using C++. It reads temperature and humidity (DHT22), distance (HC-SR04), and ambient light (LDR), updates a 16x2 LCD and status LEDs locally, and sends live readings over Wi-Fi to a Blynk dashboard.',
@@ -169,32 +319,33 @@ export const defaultGallery: GalleryItem[] = [
 ];
 
 export const defaultSkills: Skill[] = [
-  { name: 'Unity', desc: '2+ years', icon: 'fab fa-unity', category: 'Game Dev & XR', proficiency: 90 },
-  { name: 'C#', desc: '2+ years', icon: 'fas fa-laptop-code', category: 'Game Dev & XR', proficiency: 88 },
-  { name: 'Embedded Systems Integration', desc: '1+ years', icon: 'fas fa-cogs', category: 'IT & Systems', proficiency: 82 },
-  { name: 'IT Support', desc: 'Technician', icon: 'fas fa-headset', category: 'IT & Systems', proficiency: 90 },
-  { name: 'Software', desc: 'Troubleshooting', icon: 'fas fa-microchip', category: 'IT & Systems', proficiency: 88 },
-  { name: 'Hardware', desc: 'Troubleshooting', icon: 'fas fa-tools', category: 'IT & Systems', proficiency: 90 },
-  { name: 'Networking', desc: 'LAN & WAN', icon: 'fas fa-network-wired', category: 'IT & Systems', proficiency: 85 },
-  { name: 'Internet of Things', desc: 'Beginner', icon: 'fas fa-microchip', category: 'IT & Systems', proficiency: 75 },
-  { name: 'System Administrator', desc: 'Windows & Linux', icon: 'fas fa-server', category: 'IT & Systems', proficiency: 84 },
-  { name: 'UI/UX Design', desc: 'Websites, Mobile Apps & Games', icon: 'fas fa-palette', category: 'Multimedia & Design', proficiency: 84 },
-  { name: 'Adobe Illustrator', desc: 'Junior Graphic Designer', icon: 'fas fa-pen-nib', category: 'Multimedia & Design', proficiency: 80 },
-  { name: 'Canva', desc: 'Junior Graphic Designer', icon: 'fas fa-paint-brush', category: 'Multimedia & Design', proficiency: 85 },
-  { name: 'Microsoft Office', desc: 'Word, Excel, PowerPoint & Outlook', icon: 'fas fa-file-word', category: 'Professional & Team', proficiency: 90 },
-  { name: 'Figma', desc: 'UI/UX Design', icon: 'fab fa-figma', category: 'Multimedia & Design', proficiency: 84 },
-  { name: 'Video Editing', desc: 'Adobe Premiere Pro & CapCut', icon: 'fas fa-film', category: 'Multimedia & Design', proficiency: 88 },
-  { name: 'Videography', desc: 'Smartphone & DSLR Camera', icon: 'fas fa-video', category: 'Multimedia & Design', proficiency: 85 },
-  { name: 'Photography', desc: 'Smartphone & DSLR Camera', icon: 'fas fa-camera-retro', category: 'Multimedia & Design', proficiency: 84 },
-  { name: 'Leadership & Teamwork', desc: 'With Team', icon: 'fas fa-users', category: 'Professional & Team', proficiency: 88 },
-  { name: 'Time Management', desc: 'Schedule & Deadline Management', icon: 'fas fa-clock', category: 'Professional & Team', proficiency: 86 },
-  { name: 'Creative Problem Solving', desc: 'With Logic & Creativity', icon: 'fas fa-lightbulb', category: 'Professional & Team', proficiency: 88 },
-  { name: 'Communication & Collaboration', desc: 'With Public & With Team', icon: 'fas fa-user-friends', category: 'Professional & Team', proficiency: 88 },
-  { name: 'Attention to Detail', desc: 'Checking & Refining', icon: 'fas fa-search-plus', category: 'Professional & Team', proficiency: 90 },
+  { id: 'skill-unity', name: 'Unity', desc: '2+ years', icon: 'pi:cube', category: 'Game Dev & XR', proficiency: 90 },
+  { id: 'skill-csharp', name: 'C#', desc: '2+ years', icon: 'pi:laptop', category: 'Game Dev & XR', proficiency: 88 },
+  { id: 'skill-embedded', name: 'Embedded Systems Integration', desc: '1+ years', icon: 'pi:gear', category: 'IT & Systems', proficiency: 82 },
+  { id: 'skill-it-support', name: 'IT Support', desc: 'Technician', icon: 'pi:headset', category: 'IT & Systems', proficiency: 90 },
+  { id: 'skill-software', name: 'Software', desc: 'Troubleshooting', icon: 'pi:cpu', category: 'IT & Systems', proficiency: 88 },
+  { id: 'skill-hardware', name: 'Hardware', desc: 'Troubleshooting', icon: 'pi:wrench', category: 'IT & Systems', proficiency: 90 },
+  { id: 'skill-networking', name: 'Networking', desc: 'LAN & WAN', icon: 'pi:network', category: 'IT & Systems', proficiency: 85 },
+  { id: 'skill-iot', name: 'Internet of Things', desc: 'Beginner', icon: 'pi:cpu', category: 'IT & Systems', proficiency: 75 },
+  { id: 'skill-sysadmin', name: 'System Administrator', desc: 'Windows & Linux', icon: 'pi:server', category: 'IT & Systems', proficiency: 84 },
+  { id: 'skill-uiux', name: 'UI/UX Design', desc: 'Websites, Mobile Apps & Games', icon: 'pi:palette', category: 'Multimedia & Design', proficiency: 84 },
+  { id: 'skill-illustrator', name: 'Adobe Illustrator', desc: 'Junior Graphic Designer', icon: 'pi:pen', category: 'Multimedia & Design', proficiency: 80 },
+  { id: 'skill-canva', name: 'Canva', desc: 'Junior Graphic Designer', icon: 'pi:brush', category: 'Multimedia & Design', proficiency: 85 },
+  { id: 'skill-office', name: 'Microsoft Office', desc: 'Word, Excel, PowerPoint & Outlook', icon: 'pi:doc', category: 'Professional & Team', proficiency: 90 },
+  { id: 'skill-figma', name: 'Figma', desc: 'UI/UX Design', icon: 'pi:figma', category: 'Multimedia & Design', proficiency: 84 },
+  { id: 'skill-video-editing', name: 'Video Editing', desc: 'Adobe Premiere Pro & CapCut', icon: 'pi:film', category: 'Multimedia & Design', proficiency: 88 },
+  { id: 'skill-videography', name: 'Videography', desc: 'Smartphone & DSLR Camera', icon: 'pi:video', category: 'Multimedia & Design', proficiency: 85 },
+  { id: 'skill-photography', name: 'Photography', desc: 'Smartphone & DSLR Camera', icon: 'pi:camera', category: 'Multimedia & Design', proficiency: 84 },
+  { id: 'skill-leadership', name: 'Leadership & Teamwork', desc: 'With Team', icon: 'pi:users', category: 'Professional & Team', proficiency: 88 },
+  { id: 'skill-time-mgmt', name: 'Time Management', desc: 'Schedule & Deadline Management', icon: 'pi:clock', category: 'Professional & Team', proficiency: 86 },
+  { id: 'skill-problem-solving', name: 'Creative Problem Solving', desc: 'With Logic & Creativity', icon: 'pi:lightbulb', category: 'Professional & Team', proficiency: 88 },
+  { id: 'skill-communication', name: 'Communication & Collaboration', desc: 'With Public & With Team', icon: 'pi:handshake', category: 'Professional & Team', proficiency: 88 },
+  { id: 'skill-detail', name: 'Attention to Detail', desc: 'Checking & Refining', icon: 'pi:inspect', category: 'Professional & Team', proficiency: 90 },
 ];
 
 export const defaultExperiences: Experience[] = [
   {
+    id: 'exp-smoe',
     company: 'PT SMOE Indonesia',
     role: 'IT Programmer',
     type: 'Full-time',
@@ -221,6 +372,7 @@ export const defaultExperiences: Experience[] = [
     ],
   },
   {
+    id: 'exp-labkesmas',
     company: 'Balai Laboratorium Kesehatan Masyarakat Batam',
     role: 'IT Officer',
     type: 'Internship',
@@ -250,6 +402,7 @@ export const defaultExperiences: Experience[] = [
     ],
   },
   {
+    id: 'exp-digiars',
     company: 'DigiArs Studios',
     role: 'Game Programmer',
     type: 'Internship',
@@ -276,6 +429,7 @@ export const defaultExperiences: Experience[] = [
     ],
   },
   {
+    id: 'exp-siix',
     company: 'PT. SIIX ELECTRONICS INDONESIA',
     role: 'IT Support Technician',
     type: 'Internship',

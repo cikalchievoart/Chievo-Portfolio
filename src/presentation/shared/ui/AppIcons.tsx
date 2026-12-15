@@ -16,6 +16,9 @@ import {
   PiEyeSlash,
   PiArrowRight,
   PiArrowUpRight,
+  PiTag,
+  PiSidebarSimple,
+  PiPulse,
 } from 'react-icons/pi';
 
 export interface IconProps extends React.SVGProps<SVGSVGElement> {
@@ -57,6 +60,18 @@ export function ZapIcon({ className = 'w-4 h-4', size = 16, ...props }: IconProp
 
 export function CodeIcon({ className = 'w-4 h-4', size = 16, ...props }: IconProps) {
   return <PiCode size={size} className={className} aria-hidden="true" {...props} />;
+}
+
+export function TagIcon({ className = 'w-4 h-4', size = 16, ...props }: IconProps) {
+  return <PiTag size={size} className={className} aria-hidden="true" {...props} />;
+}
+
+export function SidebarIcon({ className = 'w-4 h-4', size = 16, ...props }: IconProps) {
+  return <PiSidebarSimple size={size} className={className} aria-hidden="true" {...props} />;
+}
+
+export function PulseIcon({ className = 'w-4 h-4', size = 16, ...props }: IconProps) {
+  return <PiPulse size={size} className={className} aria-hidden="true" {...props} />;
 }
 
 export function CheckCircleIcon({ className = 'w-4 h-4', size = 16, ...props }: IconProps) {

@@ -1,5 +1,7 @@
 import { createAnalyticsContainer } from '@composition/AnalyticsContainer';
 
+export const dynamic = 'force-dynamic';
+
 /**
  * @swagger
  * /api/analytics/stats:

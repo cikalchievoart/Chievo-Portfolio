@@ -2,10 +2,11 @@
 
 import React, { useState, useEffect } from 'react';
 import { PiCaretDown } from 'react-icons/pi';
+import type { Category as MasterCategory } from '@domain/entities/Category';
 import type { Skill } from '@domain/entities/Skill';
 import AppSkillIcon from '@presentation/shared/ui/AppSkillIcon';
 
-interface SkillCategory {
+interface SkillCategoryTab {
   id: string;
   label: string;
   count: number;
@@ -13,9 +14,20 @@ interface SkillCategory {
 
 interface PortfolioSkillsSectionProps {
   items: Skill[];
+  categories?: MasterCategory[];
 }
 
-export default function PortfolioSkillsSection({ items }: PortfolioSkillsSectionProps) {
+const FALLBACK_SKILL_CATEGORIES = [
+  'Game Dev & XR',
+  'IT & Systems',
+  'Multimedia & Design',
+  'Professional & Team',
+];
+
+export default function PortfolioSkillsSection({
+  items,
+  categories: masterCategories = [],
+}: PortfolioSkillsSectionProps) {
   const [activeCategory, setActiveCategory] = useState<string>('ALL');
   const [showAll, setShowAll] = useState<boolean>(false);
   const [isMobile, setIsMobile] = useState<boolean>(false);
@@ -60,61 +72,54 @@ export default function PortfolioSkillsSection({ items }: PortfolioSkillsSection
     'Attention to Detail',
   ];
 
-  const categorizeSkill = (name: string): string => {
-    if (gameDevKeywords.includes(name)) return 'GAME';
-    if (itInfrastructureKeywords.includes(name)) return 'IT';
-    if (multimediaKeywords.includes(name)) return 'MEDIA';
-    if (professionalKeywords.includes(name)) return 'PRO';
-    return 'OTHER';
+  const resolveSkillCategory = (skill: Skill): string => {
+    if (skill.category && skill.category.trim()) return skill.category.trim();
+    if (gameDevKeywords.includes(skill.name)) return 'Game Dev & XR';
+    if (itInfrastructureKeywords.includes(skill.name)) return 'IT & Systems';
+    if (multimediaKeywords.includes(skill.name)) return 'Multimedia & Design';
+    if (professionalKeywords.includes(skill.name)) return 'Professional & Team';
+    return 'General';
   };
 
-  const domainLabels: Record<string, string> = {
-    GAME: 'Game Dev, XR & Hardware',
-    IT: 'IT Infrastructure & Support',
-    MEDIA: 'Multimedia & Visual Design',
-    PRO: 'Teamwork & Delivery',
-    OTHER: 'Additional Capabilities',
-  };
+  const orderedCategoryNames = Array.from(
+    new Set([
+      ...(masterCategories.length > 0
+        ? masterCategories.map((c) => c.name)
+        : FALLBACK_SKILL_CATEGORIES),
+      ...items.map((s) => resolveSkillCategory(s)),
+    ])
+  );
 
-  const categories: SkillCategory[] = [
+  const categories: SkillCategoryTab[] = [
     { id: 'ALL', label: 'All Domains', count: items.length },
-    {
-      id: 'GAME',
-      label: 'Game Dev & XR',
-      count: items.filter((s) => categorizeSkill(s.name) === 'GAME').length,
-    },
-    {
-      id: 'IT',
-      label: 'IT & Systems',
-      count: items.filter((s) => categorizeSkill(s.name) === 'IT').length,
-    },
-    {
-      id: 'MEDIA',
-      label: 'Multimedia',
-      count: items.filter((s) => categorizeSkill(s.name) === 'MEDIA').length,
-    },
-    {
-      id: 'PRO',
-      label: 'Team & Delivery',
-      count: items.filter((s) => categorizeSkill(s.name) === 'PRO').length,
-    },
+    ...orderedCategoryNames
+      .filter((name) => items.some((s) => resolveSkillCategory(s).toLowerCase() === name.toLowerCase()))
+      .map((name) => ({
+        id: name,
+        label: name,
+        count: items.filter((s) => resolveSkillCategory(s).toLowerCase() === name.toLowerCase()).length,
+      })),
   ];
 
   const filteredSkills =
     activeCategory === 'ALL'
       ? items
-      : items.filter((skill) => categorizeSkill(skill.name) === activeCategory);
+      : items.filter(
+          (skill) => resolveSkillCategory(skill).toLowerCase() === activeCategory.toLowerCase()
+        );
 
   const limit = isMobile ? 6 : 12;
   const hasMore = filteredSkills.length > limit;
   const displayedSkills =
     showAll || !hasMore ? filteredSkills : filteredSkills.slice(0, limit);
 
-  const groupedDomains = (['GAME', 'IT', 'MEDIA', 'PRO', 'OTHER'] as const)
-    .map((key) => ({
-      key,
-      title: domainLabels[key],
-      skills: displayedSkills.filter((s) => categorizeSkill(s.name) === key),
+  const groupedDomains = orderedCategoryNames
+    .map((categoryName) => ({
+      key: categoryName,
+      title: categoryName,
+      skills: displayedSkills.filter(
+        (s) => resolveSkillCategory(s).toLowerCase() === categoryName.toLowerCase()
+      ),
     }))
     .filter((group) => group.skills.length > 0);
 
