@@ -22,7 +22,7 @@
 
 This repository houses the official personal portfolio and edge-powered content management system (CMS) of **Cikal Chievo Arment** — a Multimedia Engineering Technology graduate, VR Game Programmer, and IT Systems Engineer based in Batam, Indonesia.
 
-Built with **Next.js 15 (App Router)**, **React 19**, and **strict TypeScript**, the application combines a **Precision Dark-Tech / Swiss Kinetic** aesthetic with high-performance interactive elements, an anti-spam **2-Step OTP email contact terminal**, an **anti-AI-slop double-bezel Admin CMS**, **real-time visitor analytics graphics**, and **Cloudflare D1 / R2 edge persistence**.
+Built with **Next.js 15 (App Router)**, **React 19**, and **strict TypeScript**, the application combines a **Precision Dark-Tech / Swiss Kinetic** aesthetic with high-performance interactive elements, an anti-spam **CAPTCHA-protected email contact terminal**, an **anti-AI-slop double-bezel Admin CMS**, **real-time visitor analytics graphics**, and **Cloudflare D1 / R2 edge persistence**.
 
 ---
 
@@ -35,7 +35,7 @@ Built with **Next.js 15 (App Router)**, **React 19**, and **strict TypeScript**,
 - **Dynamic Skills Matrix (`Skills.tsx`)**: Filterable catalog of 22+ technical disciplines (Game Dev, IT Systems, Multimedia, Professional Leadership).
 - **Mission Timeline & Milestones (`Experience.tsx`)**: Vertical glowing circuit rail tracking education, certifications, and career experience.
 - **Exhibition Gallery (`Gallery.tsx` & `ImageModal.tsx`)**: Expo showcases (INTI Gamecomm, Polibatam Expo) with keyboard-navigable fullscreen lightbox viewer (`ESC`, `←`, `→`).
-- **Secure 2-Step OTP Contact Terminal (`Contact.tsx` & `/api/contact`)**: In-memory IP rate limiting, bot-trapping honeypot, 6-digit OTP verification via Nodemailer with cyber-styled HTML dispatch.
+- **CAPTCHA-Protected Contact Terminal (`Contact.tsx`, `/api/captcha` & `/api/contact`)**: In-memory IP rate limiting, bot-trapping honeypot, stateless HMAC-signed SVG CAPTCHA verification, and Nodemailer dispatch.
 - **Dual Theme Engine (`ThemeToggle.tsx` & `ThemeProvider.tsx`)**: Seamless Dark / Light / System preferences powered by `next-themes` with zero hydration flash.
 
 ### 2. Studio Operations Center & Admin CMS (`/admin/dashboard`)
@@ -78,7 +78,7 @@ Built with **Next.js 15 (App Router)**, **React 19**, and **strict TypeScript**,
 | | [bcryptjs](https://github.com/dcodeIO/bcrypt.js) | `3.0.3` | Password hashing for admin credentials |
 | | [Swagger UI](https://swagger.io/) / [next-swagger-doc](https://github.com/jellydn/next-swagger-doc) | `5.32.13` | OpenAPI 3.0 documentation suite at `/api-doc` |
 | **Security & Email** | [Nodemailer](https://nodemailer.com/) | `6.10.1` | Automated SMTP email delivery with Gmail App Password integration |
-| | **OTP Engine** | Custom In-Memory | 6-digit one-time passcode verification (5-min TTL, 3 max attempts) |
+| | **CAPTCHA Engine** | Built-in Stateless SVG | HMAC-SHA256 signed 5-character SVG CAPTCHA (5-min TTL, single-use nonce) |
 
 ---
 
@@ -104,7 +104,8 @@ Chievo-Portfolio/
 │   │   ├── auth/
 │   │   │   ├── login/route.ts      # JWT issue endpoint
 │   │   │   └── me/route.ts         # User session validator
-│   │   ├── contact/route.ts        # 2-step OTP email dispatch & rate limiter
+│   │   ├── captcha/route.ts        # Stateless SVG CAPTCHA challenge generator
+│   │   ├── contact/route.ts        # CAPTCHA-verified email dispatch & rate limiter
 │   │   ├── db/seed/route.ts        # Automated D1 database seeder
 │   │   ├── doc/route.ts            # OpenAPI 3.0 JSON spec generator
 │   │   ├── gallery/route.ts        # Gallery REST CRUD endpoint
@@ -128,7 +129,7 @@ Chievo-Portfolio/
 │   ├── ui/
 │   │   └── icons.tsx               # Dedicated precision SVG vector icon library
 │   ├── AnalyticsTracker.tsx        # Client telemetry beacon for public visits
-│   ├── Contact.tsx                 # Contact form with 2-step OTP modal
+│   ├── Contact.tsx                 # Contact form with built-in SVG CAPTCHA
 │   ├── Experience.tsx              # Mission timeline & experience cards
 │   ├── Footer.tsx                  # Footer & social links
 │   ├── Gallery.tsx                 # Exhibition gallery carousel

@@ -1,10 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { ContactFormData } from "../types/portfolio";
 
 export default function Contact() {
-  const [step, setStep] = useState<number>(1);
   const [formData, setFormData] = useState<ContactFormData>({
     name: "",
     email: "",
@@ -12,11 +11,35 @@ export default function Contact() {
     message: "",
     website: "", // Honeypot
   });
-  const [otpCode, setOtpCode] = useState<string>("");
+  const [captchaImage, setCaptchaImage] = useState<string>("");
+  const [captchaToken, setCaptchaToken] = useState<string>("");
+  const [captchaAnswer, setCaptchaAnswer] = useState<string>("");
+  const [isLoadingCaptcha, setIsLoadingCaptcha] = useState<boolean>(true);
   const [statusMessage, setStatusMessage] = useState<string>("");
   const [statusType, setStatusType] = useState<"info" | "error" | "success">("info");
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [copiedEmail, setCopiedEmail] = useState<boolean>(false);
+
+  const loadCaptcha = useCallback(async () => {
+    setIsLoadingCaptcha(true);
+    try {
+      const res = await fetch("/api/captcha", { cache: "no-store" });
+      const data = await res.json();
+      if (data.success && data.image && data.token) {
+        setCaptchaImage(data.image);
+        setCaptchaToken(data.token);
+        setCaptchaAnswer("");
+      }
+    } catch (err) {
+      console.error("Failed to load CAPTCHA:", err);
+    } finally {
+      setIsLoadingCaptcha(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    loadCaptcha();
+  }, [loadCaptcha]);
 
   const handleInputChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -31,51 +54,17 @@ export default function Contact() {
     setTimeout(() => setCopiedEmail(false), 2000);
   };
 
-  const handleSendOtp = async (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setIsLoading(true);
-    setStatusMessage("Sending 6-digit verification code...");
-    setStatusType("info");
 
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          action: "send-otp",
-          ...formData,
-        }),
-      });
-      const data = await res.json();
-
-      if (data.success) {
-        setStatusMessage("");
-        setStep(2);
-      } else {
-        setStatusMessage(
-          data.error || "Failed to send verification code. Please try again."
-        );
-        setStatusType("error");
-      }
-    } catch (err) {
-      console.error("Contact form error:", err);
-      setStatusMessage("Network error. Please try again or email directly.");
-      setStatusType("error");
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  const handleVerifyOtp = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    if (!otpCode || otpCode.length !== 6) {
-      setStatusMessage("Please enter a valid 6-digit verification code.");
+    if (!captchaToken || !captchaAnswer.trim()) {
+      setStatusMessage("Please enter the CAPTCHA verification code.");
       setStatusType("error");
       return;
     }
 
     setIsLoading(true);
-    setStatusMessage("Verifying code and sending message...");
+    setStatusMessage("Verifying CAPTCHA and sending message...");
     setStatusType("info");
 
     try {
@@ -83,9 +72,9 @@ export default function Contact() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          action: "verify-otp",
-          email: formData.email,
-          otp: otpCode,
+          ...formData,
+          captchaToken,
+          captchaAnswer: captchaAnswer.trim().toUpperCase(),
         }),
       });
       const data = await res.json();
@@ -94,18 +83,17 @@ export default function Contact() {
         setStatusMessage("Message delivered. I will respond promptly.");
         setStatusType("success");
         setFormData({ name: "", email: "", subject: "", message: "", website: "" });
-        setOtpCode("");
-        setTimeout(() => {
-          setStep(1);
-          setStatusMessage("");
-        }, 3500);
+        await loadCaptcha();
       } else {
-        setStatusMessage(data.error || "Verification code invalid or expired.");
+        setStatusMessage(
+          data.error || "Failed to send message. Please try again."
+        );
         setStatusType("error");
+        await loadCaptcha();
       }
     } catch (err) {
-      console.error("Verification error:", err);
-      setStatusMessage("Verification failed. Please retry.");
+      console.error("Contact form error:", err);
+      setStatusMessage("Network error. Please try again or email directly.");
       setStatusType("error");
     } finally {
       setIsLoading(false);
@@ -170,14 +158,14 @@ export default function Contact() {
 
               <div className="flex items-center gap-2.5 p-3 rounded-md bg-[#ECE8DF]/70 dark:bg-[#20242A] border border-[#141619]/12 dark:border-[#F3F2EE]/12 text-[#525A65] dark:text-[#9AA2AC]">
                 <i className="fas fa-shield-alt text-[#0F6E47] dark:text-[#34D399]" aria-hidden="true"></i>
-                <span>Verified with 6-digit email OTP before delivery</span>
+                <span>Protected with security CAPTCHA before delivery</span>
               </div>
             </div>
           </div>
 
           {/* Right Column: Contact Form */}
           <div className="lg:col-span-7 rounded-lg bg-[#FFFFFF] dark:bg-[#181B1F] border border-[#141619]/15 dark:border-[#F3F2EE]/15 p-6 sm:p-7">
-            <form onSubmit={step === 1 ? handleSendOtp : handleVerifyOtp}>
+            <form onSubmit={handleSubmit}>
               <input
                 type="text"
                 name="website"
@@ -189,201 +177,186 @@ export default function Contact() {
                 aria-hidden="true"
               />
 
-              {step === 1 && (
-                <div className="space-y-4">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label
-                        htmlFor="contact-name"
-                        className="block text-xs font-mono font-semibold text-[#373D45] dark:text-[#C7CCD1] mb-1.5"
-                      >
-                        Your Name
-                      </label>
-                      <input
-                        id="contact-name"
-                        type="text"
-                        name="name"
-                        required
-                        value={formData.name}
-                        onChange={handleInputChange}
-                        placeholder="Your Name"
-                        className="w-full min-h-[44px] px-3.5 py-2.5 rounded-md bg-[#F6F4EF] dark:bg-[#111315] border border-[#78808A] dark:border-[#626A75] text-[#141619] dark:text-[#F3F2EE] placeholder-[#525A65] dark:placeholder-[#9AA2AC] text-sm transition-colors"
-                      />
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor="contact-email"
-                        className="block text-xs font-mono font-semibold text-[#373D45] dark:text-[#C7CCD1] mb-1.5"
-                      >
-                        Email Address
-                      </label>
-                      <input
-                        id="contact-email"
-                        type="email"
-                        name="email"
-                        required
-                        value={formData.email}
-                        onChange={handleInputChange}
-                        placeholder="email@example.com"
-                        className="w-full min-h-[44px] px-3.5 py-2.5 rounded-md bg-[#F6F4EF] dark:bg-[#111315] border border-[#78808A] dark:border-[#626A75] text-[#141619] dark:text-[#F3F2EE] placeholder-[#525A65] dark:placeholder-[#9AA2AC] text-sm transition-colors"
-                      />
-                    </div>
-                  </div>
-
+              <div className="space-y-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label
-                      htmlFor="contact-subject"
+                      htmlFor="contact-name"
                       className="block text-xs font-mono font-semibold text-[#373D45] dark:text-[#C7CCD1] mb-1.5"
                     >
-                      Subject
+                      Your Name
                     </label>
                     <input
-                      id="contact-subject"
+                      id="contact-name"
                       type="text"
-                      name="subject"
+                      name="name"
                       required
-                      value={formData.subject}
+                      value={formData.name}
                       onChange={handleInputChange}
-                      placeholder="Project inquiry or role opportunity"
+                      placeholder="Your Name"
                       className="w-full min-h-[44px] px-3.5 py-2.5 rounded-md bg-[#F6F4EF] dark:bg-[#111315] border border-[#78808A] dark:border-[#626A75] text-[#141619] dark:text-[#F3F2EE] placeholder-[#525A65] dark:placeholder-[#9AA2AC] text-sm transition-colors"
                     />
                   </div>
 
                   <div>
                     <label
-                      htmlFor="contact-message"
+                      htmlFor="contact-email"
                       className="block text-xs font-mono font-semibold text-[#373D45] dark:text-[#C7CCD1] mb-1.5"
                     >
-                      Message
-                    </label>
-                    <textarea
-                      id="contact-message"
-                      name="message"
-                      required
-                      rows={4}
-                      value={formData.message}
-                      onChange={handleInputChange}
-                      placeholder="Share project scope, timeline, or questions..."
-                      className="w-full px-3.5 py-2.5 rounded-md bg-[#F6F4EF] dark:bg-[#111315] border border-[#78808A] dark:border-[#626A75] text-[#141619] dark:text-[#F3F2EE] placeholder-[#525A65] dark:placeholder-[#9AA2AC] text-sm transition-colors resize-none"
-                    />
-                  </div>
-
-                  {statusMessage && (
-                    <div
-                      role="status"
-                      aria-live="polite"
-                      className={`p-3 rounded-md text-xs font-mono border flex items-center gap-2 ${
-                        statusType === "error"
-                          ? "bg-rose-50 dark:bg-rose-950/50 border-rose-700/40 text-rose-800 dark:text-rose-200"
-                          : statusType === "success"
-                          ? "bg-[#E6F4ED] dark:bg-[#0F6E47]/25 border-[#0F6E47]/40 text-[#0F6E47] dark:text-[#34D399]"
-                          : "bg-[#ECE8DF] dark:bg-[#20242A] border-[#78808A] text-[#141619] dark:text-[#F3F2EE]"
-                      }`}
-                    >
-                      <i
-                        className={`fas ${
-                          statusType === "error"
-                            ? "fa-exclamation-triangle"
-                            : statusType === "success"
-                            ? "fa-check-circle"
-                            : "fa-info-circle"
-                        }`}
-                        aria-hidden="true"
-                      ></i>
-                      <span>{statusMessage}</span>
-                    </div>
-                  )}
-
-                  <button
-                    type="submit"
-                    disabled={isLoading}
-                    className="w-full min-h-[44px] py-3 rounded-md bg-[#B83B14] hover:bg-[#9D300F] text-[#FFFFFF] dark:bg-[#E85D2F] dark:hover:bg-[#F4784E] dark:text-[#111315] font-semibold text-sm transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
-                  >
-                    {isLoading ? (
-                      <>
-                        <i className="fas fa-spinner fa-spin text-xs" aria-hidden="true"></i>
-                        <span>Sending Verification Code...</span>
-                      </>
-                    ) : (
-                      <span>Request OTP &amp; Send Message</span>
-                    )}
-                  </button>
-                </div>
-              )}
-
-              {step === 2 && (
-                <div className="space-y-5 text-center py-2">
-                  <div className="w-12 h-12 rounded-md bg-[#ECE8DF] dark:bg-[#20242A] border border-[#78808A] dark:border-[#626A75] text-[#A3320F] dark:text-[#F4784E] flex items-center justify-center mx-auto text-lg">
-                    <i className="fas fa-key" aria-hidden="true"></i>
-                  </div>
-
-                  <div>
-                    <h4 className="font-display text-lg font-bold text-[#141619] dark:text-[#F3F2EE] mb-1">
-                      Enter Verification Code
-                    </h4>
-                    <p className="text-sm text-[#373D45] dark:text-[#C7CCD1]">
-                      A 6-digit code was sent to{" "}
-                      <span className="text-[#A3320F] dark:text-[#F4784E] font-mono font-semibold">
-                        {formData.email}
-                      </span>
-                    </p>
-                  </div>
-
-                  <div className="max-w-xs mx-auto">
-                    <label htmlFor="contact-otp" className="sr-only">
-                      6-digit verification code
+                      Email Address
                     </label>
                     <input
-                      id="contact-otp"
-                      type="text"
-                      inputMode="numeric"
-                      maxLength={6}
-                      value={otpCode}
-                      onChange={(e) => setOtpCode(e.target.value)}
-                      placeholder="000000"
-                      autoFocus
-                      className="w-full min-h-[48px] px-4 py-3 rounded-md bg-[#F6F4EF] dark:bg-[#111315] border border-[#78808A] dark:border-[#626A75] text-center text-2xl font-mono tracking-[0.35em] text-[#141619] dark:text-[#F3F2EE]"
+                      id="contact-email"
+                      type="email"
+                      name="email"
+                      required
+                      value={formData.email}
+                      onChange={handleInputChange}
+                      placeholder="email@example.com"
+                      className="w-full min-h-[44px] px-3.5 py-2.5 rounded-md bg-[#F6F4EF] dark:bg-[#111315] border border-[#78808A] dark:border-[#626A75] text-[#141619] dark:text-[#F3F2EE] placeholder-[#525A65] dark:placeholder-[#9AA2AC] text-sm transition-colors"
                     />
                   </div>
+                </div>
 
-                  {statusMessage && (
-                    <div
-                      role="status"
-                      aria-live="polite"
-                      className={`p-3 rounded-md text-xs font-mono border flex items-center justify-center gap-2 ${
-                        statusType === "error"
-                          ? "bg-rose-50 dark:bg-rose-950/50 border-rose-700/40 text-rose-800 dark:text-rose-200"
-                          : statusType === "success"
-                          ? "bg-[#E6F4ED] dark:bg-[#0F6E47]/25 border-[#0F6E47]/40 text-[#0F6E47] dark:text-[#34D399]"
-                          : "bg-[#ECE8DF] dark:bg-[#20242A] border-[#78808A] text-[#141619] dark:text-[#F3F2EE]"
-                      }`}
+                <div>
+                  <label
+                    htmlFor="contact-subject"
+                    className="block text-xs font-mono font-semibold text-[#373D45] dark:text-[#C7CCD1] mb-1.5"
+                  >
+                    Subject
+                  </label>
+                  <input
+                    id="contact-subject"
+                    type="text"
+                    name="subject"
+                    required
+                    value={formData.subject}
+                    onChange={handleInputChange}
+                    placeholder="Project inquiry or role opportunity"
+                    className="w-full min-h-[44px] px-3.5 py-2.5 rounded-md bg-[#F6F4EF] dark:bg-[#111315] border border-[#78808A] dark:border-[#626A75] text-[#141619] dark:text-[#F3F2EE] placeholder-[#525A65] dark:placeholder-[#9AA2AC] text-sm transition-colors"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="contact-message"
+                    className="block text-xs font-mono font-semibold text-[#373D45] dark:text-[#C7CCD1] mb-1.5"
+                  >
+                    Message
+                  </label>
+                  <textarea
+                    id="contact-message"
+                    name="message"
+                    required
+                    rows={4}
+                    value={formData.message}
+                    onChange={handleInputChange}
+                    placeholder="Share project scope, timeline, or questions..."
+                    className="w-full px-3.5 py-2.5 rounded-md bg-[#F6F4EF] dark:bg-[#111315] border border-[#78808A] dark:border-[#626A75] text-[#141619] dark:text-[#F3F2EE] placeholder-[#525A65] dark:placeholder-[#9AA2AC] text-sm transition-colors resize-none"
+                  />
+                </div>
+
+                {/* Built-in Security CAPTCHA */}
+                <div className="p-3.5 rounded-md bg-[#ECE8DF]/60 dark:bg-[#20242A]/70 border border-[#141619]/15 dark:border-[#F3F2EE]/15 space-y-2.5">
+                  <div className="flex items-center justify-between">
+                    <label
+                      htmlFor="contact-captcha"
+                      className="text-xs font-mono font-semibold text-[#373D45] dark:text-[#C7CCD1] flex items-center gap-1.5"
                     >
-                      <span>{statusMessage}</span>
+                      <i className="fas fa-shield-alt text-[#0F6E47] dark:text-[#34D399]" aria-hidden="true"></i>
+                      <span>Security Verification (CAPTCHA)</span>
+                    </label>
+                    <span className="text-[11px] font-mono text-[#525A65] dark:text-[#9AA2AC]">
+                      Case-insensitive
+                    </span>
+                  </div>
+
+                  <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                    <div className="flex items-center gap-2 shrink-0">
+                      <div className="h-[52px] w-[180px] rounded-md overflow-hidden border border-[#78808A] dark:border-[#626A75] bg-[#141619] flex items-center justify-center select-none">
+                        {isLoadingCaptcha || !captchaImage ? (
+                          <span className="text-xs font-mono text-[#9AA2AC]">Loading...</span>
+                        ) : (
+                          <img
+                            src={captchaImage}
+                            alt="Security CAPTCHA challenge"
+                            draggable={false}
+                            className="w-full h-full object-contain"
+                          />
+                        )}
+                      </div>
+                      <button
+                        type="button"
+                        onClick={loadCaptcha}
+                        disabled={isLoadingCaptcha}
+                        title="Refresh CAPTCHA"
+                        aria-label="Refresh CAPTCHA"
+                        className="min-h-[52px] w-[44px] rounded-md bg-[#FFFFFF] hover:bg-[#E2DDD2] dark:bg-[#181B1F] dark:hover:bg-[#272C33] border border-[#78808A] dark:border-[#626A75] text-[#141619] dark:text-[#F3F2EE] flex items-center justify-center transition-colors disabled:opacity-50 shrink-0"
+                      >
+                        <i
+                          className={`fas fa-sync-alt text-xs ${isLoadingCaptcha ? "fa-spin" : ""}`}
+                          aria-hidden="true"
+                        ></i>
+                      </button>
                     </div>
-                  )}
 
-                  <div className="flex gap-3 pt-2">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setStep(1);
-                        setStatusMessage("");
-                      }}
-                      className="w-1/3 min-h-[44px] rounded-md bg-[#ECE8DF] hover:bg-[#E2DDD2] dark:bg-[#20242A] dark:hover:bg-[#272C33] border border-[#78808A] dark:border-[#626A75] text-[#141619] dark:text-[#F3F2EE] text-sm font-semibold transition-colors"
-                    >
-                      Back
-                    </button>
-                    <button
-                      type="submit"
-                      disabled={isLoading}
-                      className="w-2/3 min-h-[44px] rounded-md bg-[#B83B14] hover:bg-[#9D300F] text-[#FFFFFF] dark:bg-[#E85D2F] dark:hover:bg-[#F4784E] dark:text-[#111315] text-sm font-semibold transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
-                    >
-                      {isLoading ? "Verifying..." : "Verify & Deliver Message"}
-                    </button>
+                    <input
+                      id="contact-captcha"
+                      type="text"
+                      name="captchaAnswer"
+                      required
+                      maxLength={5}
+                      autoComplete="off"
+                      spellCheck={false}
+                      value={captchaAnswer}
+                      onChange={(e) => setCaptchaAnswer(e.target.value.toUpperCase())}
+                      placeholder="Enter 5-char code"
+                      className="flex-1 min-h-[52px] px-3.5 py-2.5 rounded-md bg-[#F6F4EF] dark:bg-[#111315] border border-[#78808A] dark:border-[#626A75] text-[#141619] dark:text-[#F3F2EE] placeholder-[#525A65] dark:placeholder-[#9AA2AC] font-mono text-base tracking-[0.25em] uppercase transition-colors"
+                    />
                   </div>
                 </div>
-              )}
+
+                {statusMessage && (
+                  <div
+                    role="status"
+                    aria-live="polite"
+                    className={`p-3 rounded-md text-xs font-mono border flex items-center gap-2 ${
+                      statusType === "error"
+                        ? "bg-rose-50 dark:bg-rose-950/50 border-rose-700/40 text-rose-800 dark:text-rose-200"
+                        : statusType === "success"
+                        ? "bg-[#E6F4ED] dark:bg-[#0F6E47]/25 border-[#0F6E47]/40 text-[#0F6E47] dark:text-[#34D399]"
+                        : "bg-[#ECE8DF] dark:bg-[#20242A] border-[#78808A] text-[#141619] dark:text-[#F3F2EE]"
+                    }`}
+                  >
+                    <i
+                      className={`fas ${
+                        statusType === "error"
+                          ? "fa-exclamation-triangle"
+                          : statusType === "success"
+                          ? "fa-check-circle"
+                          : "fa-info-circle"
+                      }`}
+                      aria-hidden="true"
+                    ></i>
+                    <span>{statusMessage}</span>
+                  </div>
+                )}
+
+                <button
+                  type="submit"
+                  disabled={isLoading || isLoadingCaptcha}
+                  className="w-full min-h-[44px] py-3 rounded-md bg-[#B83B14] hover:bg-[#9D300F] text-[#FFFFFF] dark:bg-[#E85D2F] dark:hover:bg-[#F4784E] dark:text-[#111315] font-semibold text-sm transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+                >
+                  {isLoading ? (
+                    <>
+                      <i className="fas fa-spinner fa-spin text-xs" aria-hidden="true"></i>
+                      <span>Sending Message...</span>
+                    </>
+                  ) : (
+                    <span>Send Message</span>
+                  )}
+                </button>
+              </div>
             </form>
           </div>
         </div>

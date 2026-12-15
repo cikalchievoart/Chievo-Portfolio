@@ -53,9 +53,8 @@ export interface ContactFormData {
   website?: string;
 }
 
-export interface OtpStoreRecord {
-  code: string;
-  data: ContactFormData;
+export interface CaptchaChallenge {
+  image: string;
+  token: string;
   expiresAt: number;
-  attempts: number;
 }

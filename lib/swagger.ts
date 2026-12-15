@@ -8,7 +8,7 @@ export const getApiDocs = async () => {
       info: {
         title: 'Chievo Portfolio OpenAPI Specification',
         version: '1.4.0',
-        description: 'Interactive Edge & Cloudflare D1 REST API documentation. Test all CRUD endpoints, media uploads, visitor telemetry, and contact OTP directly in your browser.',
+        description: 'Interactive Edge & Cloudflare D1 REST API documentation. Test all CRUD endpoints, media uploads, visitor telemetry, and contact CAPTCHA directly in your browser.',
         contact: {
           name: 'Cikal Chievo Arment',
           email: 'cikalchievoart@gmail.com',
@@ -22,7 +22,7 @@ export const getApiDocs = async () => {
         { name: 'Profile', description: 'Hero biography, roles & identity settings' },
         { name: 'Media Uploads', description: 'Cloudflare R2 Bucket & Auto-WebP converter' },
         { name: 'Visitor Telemetry', description: 'Real-time anonymous visitor analytics tracking' },
-        { name: 'Contact & OTP', description: 'Inquiry dispatch & 6-digit OTP verification' },
+        { name: 'Contact & CAPTCHA', description: 'Inquiry dispatch & built-in SVG CAPTCHA verification' },
         { name: 'Authentication', description: 'Admin JWT authentication & session token' },
       ],
       components: {
