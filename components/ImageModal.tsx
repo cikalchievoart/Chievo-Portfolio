@@ -11,8 +11,12 @@ export default function ImageModal({
   onPrev,
   onNext,
 }: ImageModalProps) {
+  const closeBtnRef = React.useRef<HTMLButtonElement | null>(null);
+
   useEffect(() => {
     if (!isOpen) return;
+
+    closeBtnRef.current?.focus();
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
@@ -41,6 +45,7 @@ export default function ImageModal({
       }}
     >
       <button
+        ref={closeBtnRef}
         type="button"
         onClick={onClose}
         className="absolute top-4 right-4 sm:top-6 sm:right-6 min-w-[44px] min-h-[44px] rounded-md bg-[#181B1F] hover:bg-[#272C33] text-[#F3F2EE] border border-[#626A75] flex items-center justify-center transition-colors z-50"

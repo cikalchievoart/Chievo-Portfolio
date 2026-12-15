@@ -145,7 +145,7 @@ export default function Skills({ items }: SkillsProps = {}) {
               Skills &amp; Tooling
             </h2>
             <p className="text-sm sm:text-base text-[#373D45] dark:text-[#C7CCD1] mt-2">
-              Core engineering stack, hardware integration workflows, and production media tools across {list.length} documented competencies.
+              Tools and skills I use across game programming, IT support, and media production ({list.length} total).
             </p>
           </div>
 
@@ -189,7 +189,7 @@ export default function Skills({ items }: SkillsProps = {}) {
         {displayedSkills.length === 0 ? (
           <div className="p-8 rounded-lg bg-[#FFFFFF] dark:bg-[#181B1F] border border-[#141619]/15 dark:border-[#F3F2EE]/15 text-center space-y-4">
             <p className="text-base font-semibold text-[#141619] dark:text-[#F3F2EE]">
-              No competencies matched this domain filter.
+              No skills found under this filter.
             </p>
             <button
               type="button"

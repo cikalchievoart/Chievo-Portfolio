@@ -36,7 +36,7 @@ export default async function Home() {
         Skip to main content
       </a>
       <Header />
-      <main id="main-content">
+      <main id="main-content" tabIndex={-1}>
         <Hero profile={profile} projectCount={projects.length} />
         <Projects items={projects} />
         <Skills items={skills} />

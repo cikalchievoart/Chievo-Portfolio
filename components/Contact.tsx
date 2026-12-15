@@ -64,7 +64,7 @@ export default function Contact() {
     e.preventDefault();
 
     if (!captchaToken || !captchaAnswer.trim()) {
-      setStatusMessage("Please enter the verification code.");
+      setStatusMessage("Please enter the 5 characters shown in the verification image.");
       setStatusType("error");
       return;
     }
@@ -86,20 +86,22 @@ export default function Contact() {
       const data = await res.json();
 
       if (data.success) {
-        setStatusMessage("Message delivered. I will respond promptly.");
+        setStatusMessage("Message sent. Thanks for reaching out, I'll reply soon.");
         setStatusType("success");
         setFormData({ name: "", email: "", subject: "", message: "", website: "" });
         await loadCaptcha(activeTheme);
       } else {
         setStatusMessage(
-          data.error || "Failed to send message. Please try again."
+          data.error || "Could not send your message. Please check your entries and try again."
         );
         setStatusType("error");
         await loadCaptcha(activeTheme);
       }
     } catch (err) {
       console.error("Contact form error:", err);
-      setStatusMessage("Network error. Please try again or email directly.");
+      setStatusMessage(
+        "Connection error. Please try again or email cikalchievo01@gmail.com directly."
+      );
       setStatusType("error");
     } finally {
       setIsLoading(false);
@@ -118,11 +120,11 @@ export default function Contact() {
               Start a Conversation
             </h2>
             <p className="text-sm sm:text-base text-[#373D45] dark:text-[#C7CCD1] mt-2">
-              Available for VR/simulation builds, game programming roles, and IT infrastructure engineering.
+              Open for VR or simulator builds, Unity programming roles, and IT support or systems work.
             </p>
           </div>
           <span className="text-xs font-mono text-[#525A65] dark:text-[#9AA2AC]">
-            Typical reply within 24 hours
+            Usually replies within a day
           </span>
         </div>
 
@@ -133,7 +135,7 @@ export default function Contact() {
               Direct Contact Details
             </h3>
             <p className="text-sm text-[#373D45] dark:text-[#C7CCD1] leading-relaxed mb-5">
-              Send an inquiry through the form or reach out directly via email below.
+              Use the form to send a message, or email me directly.
             </p>
 
             <dl className="divide-y divide-[#141619]/12 dark:divide-[#F3F2EE]/12 border-t border-[#141619]/12 dark:border-[#F3F2EE]/12">
@@ -204,6 +206,7 @@ export default function Contact() {
                       type="text"
                       name="name"
                       required
+                      autoComplete="name"
                       value={formData.name}
                       onChange={handleInputChange}
                       placeholder="Your Name"
@@ -223,6 +226,7 @@ export default function Contact() {
                       type="email"
                       name="email"
                       required
+                      autoComplete="email"
                       value={formData.email}
                       onChange={handleInputChange}
                       placeholder="email@example.com"
@@ -245,7 +249,7 @@ export default function Contact() {
                     required
                     value={formData.subject}
                     onChange={handleInputChange}
-                    placeholder="Project inquiry or role opportunity"
+                    placeholder="What is this about?"
                     className="w-full min-h-[44px] px-3.5 py-2.5 rounded-md bg-[#F6F4EF] dark:bg-[#111315] border border-[#78808A] dark:border-[#626A75] text-[#141619] dark:text-[#F3F2EE] placeholder-[#525A65] dark:placeholder-[#9AA2AC] text-sm transition-colors"
                   />
                 </div>
@@ -264,7 +268,7 @@ export default function Contact() {
                     rows={4}
                     value={formData.message}
                     onChange={handleInputChange}
-                    placeholder="Share project scope, timeline, or questions..."
+                    placeholder="Tell me about your project, timeline, or question..."
                     className="w-full px-3.5 py-2.5 rounded-md bg-[#F6F4EF] dark:bg-[#111315] border border-[#78808A] dark:border-[#626A75] text-[#141619] dark:text-[#F3F2EE] placeholder-[#525A65] dark:placeholder-[#9AA2AC] text-sm transition-colors resize-none"
                   />
                 </div>
@@ -279,7 +283,7 @@ export default function Contact() {
                       Verification Code
                     </label>
                     <span className="text-xs font-mono text-[#525A65] dark:text-[#9AA2AC]">
-                      Case-insensitive
+                      Not case-sensitive
                     </span>
                   </div>
 
@@ -293,7 +297,7 @@ export default function Contact() {
                         ) : (
                           <img
                             src={captchaImage}
-                            alt="Verification code image"
+                            alt="5-character verification code"
                             width={200}
                             height={52}
                             draggable={false}
@@ -305,8 +309,8 @@ export default function Contact() {
                         type="button"
                         onClick={() => loadCaptcha(activeTheme)}
                         disabled={isLoadingCaptcha}
-                        aria-label="Refresh verification code"
-                        title="Refresh code"
+                        aria-label="Get a new verification code"
+                        title="New code"
                         className="min-h-[48px] min-w-[44px] px-3 rounded-md bg-[#F6F4EF] hover:bg-[#ECE8DF] dark:bg-[#111315] dark:hover:bg-[#20242A] border border-[#78808A] dark:border-[#626A75] text-[#141619] dark:text-[#F3F2EE] flex items-center justify-center transition-colors disabled:opacity-50 shrink-0"
                       >
                         <svg
@@ -335,9 +339,11 @@ export default function Contact() {
                       maxLength={5}
                       autoComplete="off"
                       spellCheck={false}
+                      aria-invalid={statusType === "error" && statusMessage.toLowerCase().includes("code") ? true : undefined}
+                      aria-describedby={statusMessage ? "contact-status" : undefined}
                       value={captchaAnswer}
                       onChange={(e) => setCaptchaAnswer(e.target.value.toUpperCase())}
-                      placeholder="Enter 5-char code"
+                      placeholder="Type the 5 characters"
                       className="w-full sm:flex-1 min-h-[48px] px-3.5 py-2.5 rounded-md bg-[#F6F4EF] dark:bg-[#111315] border border-[#78808A] dark:border-[#626A75] text-[#141619] dark:text-[#F3F2EE] font-mono text-base tracking-[0.2em] uppercase placeholder:font-sans placeholder:text-sm placeholder:tracking-normal placeholder:normal-case placeholder-[#525A65] dark:placeholder-[#9AA2AC] transition-colors"
                     />
                   </div>
@@ -345,9 +351,10 @@ export default function Contact() {
 
                 {statusMessage && (
                   <div
-                    role="status"
-                    aria-live="polite"
-                    className={`p-3 rounded-md text-xs font-mono border flex items-center gap-2 ${
+                    id="contact-status"
+                    role={statusType === "error" ? "alert" : "status"}
+                    aria-live={statusType === "error" ? "assertive" : "polite"}
+                    className={`p-3 rounded-md text-xs font-mono border flex items-start gap-2.5 ${
                       statusType === "error"
                         ? "bg-rose-50 dark:bg-rose-950/50 border-rose-700/40 text-rose-800 dark:text-rose-200"
                         : statusType === "success"
@@ -355,6 +362,9 @@ export default function Contact() {
                         : "bg-[#ECE8DF] dark:bg-[#20242A] border-[#78808A] text-[#141619] dark:text-[#F3F2EE]"
                     }`}
                   >
+                    <span className="font-bold shrink-0" aria-hidden="true">
+                      {statusType === "error" ? "!" : statusType === "success" ? "✓" : "i"}
+                    </span>
                     <span>{statusMessage}</span>
                   </div>
                 )}

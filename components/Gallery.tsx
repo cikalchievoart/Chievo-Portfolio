@@ -91,18 +91,18 @@ export default function Gallery({ items }: GalleryProps = {}) {
               Public Exhibitions &amp; Showcase
             </h2>
             <p className="text-sm sm:text-base text-[#373D45] dark:text-[#C7CCD1] mt-2">
-              On-site event photography from VR demos and public exhibitions.
+              Photos from public VR demos and tech exhibitions.
             </p>
           </div>
           <span className="text-xs font-mono text-[#525A65] dark:text-[#9AA2AC]">
-            {list.length} exhibition record{list.length !== 1 ? "s" : ""}
+            {list.length} event{list.length !== 1 ? "s" : ""}
           </span>
         </div>
 
         {list.length === 0 ? (
           <div className="p-8 rounded-lg bg-[#FFFFFF] dark:bg-[#181B1F] border border-[#141619]/15 dark:border-[#F3F2EE]/15 text-center">
             <p className="text-sm text-[#525A65] dark:text-[#9AA2AC]">
-              No exhibition entries published yet.
+              No exhibition photos added yet.
             </p>
           </div>
         ) : (
@@ -121,7 +121,7 @@ export default function Gallery({ items }: GalleryProps = {}) {
                 >
                   <div className="flex items-center justify-between pb-4 mb-5 border-b border-[#141619]/12 dark:border-[#F3F2EE]/12 text-xs font-mono">
                     <span className="text-[#A3320F] dark:text-[#F4784E] font-semibold">
-                      Exhibition Documentation
+                      Event Photos
                     </span>
                     <span className="text-[#525A65] dark:text-[#9AA2AC]">
                       Photo {currentIndex + 1} of {images.length}

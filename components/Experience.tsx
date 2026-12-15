@@ -58,10 +58,10 @@ export default function Experience({ items }: ExperienceProps = {}) {
               Experience &amp; Roles
             </h2>
             <p className="text-sm sm:text-base text-[#373D45] dark:text-[#C7CCD1] mt-3 leading-relaxed">
-              Work history spanning microservices backend development, institutional IT operations, Unity VR game programming, and hardware troubleshooting.
+              Roles across microservices development, IT operations, Unity VR programming, and hardware support.
             </p>
             <p className="text-xs font-mono text-[#525A65] dark:text-[#9AA2AC] mt-4">
-              {list.length} recorded positions
+              {list.length} roles
             </p>
           </div>
 

@@ -108,7 +108,7 @@ export async function POST(request: Request) {
 
     if (isRateLimited(ip)) {
       return Response.json(
-        { success: false, error: "Too many requests. Please try again in 10 minutes." },
+        { success: false, error: "You have sent several messages in a row. Please wait 10 minutes before trying again." },
         { status: 429 }
       );
     }
@@ -117,11 +117,11 @@ export async function POST(request: Request) {
 
     // Honeypot trap
     if (website) {
-      return Response.json({ success: true, message: "Message sent successfully!" });
+      return Response.json({ success: true, message: "Message sent." });
     }
 
     if (!name || !email || !subject || !message) {
-      return Response.json({ success: false, error: "All fields are required." }, { status: 400 });
+      return Response.json({ success: false, error: "Please fill in your name, email, subject, and message." }, { status: 400 });
     }
     if (
       typeof name !== "string" ||
@@ -129,23 +129,23 @@ export async function POST(request: Request) {
       typeof subject !== "string" ||
       typeof message !== "string"
     ) {
-      return Response.json({ success: false, error: "Invalid input format." }, { status: 400 });
+      return Response.json({ success: false, error: "Please check your form entries and try again." }, { status: 400 });
     }
     if (!isValidEmail(email)) {
       return Response.json(
-        { success: false, error: "Please enter a valid email address." },
+        { success: false, error: "Please enter a valid email address (for example, name@example.com)." },
         { status: 400 }
       );
     }
     if (name.length > 100 || subject.length > 200 || message.length > 5000) {
-      return Response.json({ success: false, error: "Input too long." }, { status: 400 });
+      return Response.json({ success: false, error: "Your message or subject is too long. Please shorten it and try again." }, { status: 400 });
     }
 
     // Verify built-in stateless CAPTCHA
     const captchaCheck = verifyCaptchaChallenge(captchaToken, captchaAnswer);
     if (!captchaCheck.valid) {
       return Response.json(
-        { success: false, error: captchaCheck.error || "Invalid CAPTCHA code." },
+        { success: false, error: captchaCheck.error || "That code did not match the image. Try the new code shown." },
         { status: 400 }
       );
     }
@@ -268,11 +268,11 @@ ${safeMessage}
       `,
     });
 
-    return Response.json({ success: true, message: "Message sent successfully!" });
+    return Response.json({ success: true, message: "Message sent." });
   } catch (error) {
     console.error("API error:", error);
     return Response.json(
-      { success: false, error: "Something went wrong. Please try again." },
+      { success: false, error: "Could not send your message right now. Please try again or email cikalchievo01@gmail.com directly." },
       { status: 500 }
     );
   }

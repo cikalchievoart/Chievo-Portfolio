@@ -53,6 +53,7 @@ export default function Projects({ items }: ProjectsProps) {
   const [showAll, setShowAll] = useState<boolean>(false);
   const [sliderIndices, setSliderIndices] = useState<Record<string, number>>({});
   const [activeModalId, setActiveModalId] = useState<string | null>(null);
+  const closeModalBtnRef = React.useRef<HTMLButtonElement | null>(null);
 
   const [imageModalState, setImageModalState] = useState<ImageModalState>({
     isOpen: false,
@@ -63,6 +64,7 @@ export default function Projects({ items }: ProjectsProps) {
 
   useEffect(() => {
     if (!activeModalId) return;
+    closeModalBtnRef.current?.focus();
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setActiveModalId(null);
@@ -298,7 +300,7 @@ export default function Projects({ items }: ProjectsProps) {
               Selected Projects &amp; Systems
             </h2>
             <p className="text-sm sm:text-base text-[#373D45] dark:text-[#C7CCD1] mt-2 max-w-2xl">
-              VR titles, embedded hardware simulators, web platforms, and network installations ordered with Game and XR systems first.
+              VR games, hardware simulators, web apps, and network setups, starting with Game and XR work.
             </p>
           </div>
           <div className="text-xs font-mono text-[#525A65] dark:text-[#9AA2AC]">
@@ -346,10 +348,10 @@ export default function Projects({ items }: ProjectsProps) {
         {displayedProjects.length === 0 ? (
           <div className="p-8 rounded-lg bg-[#FFFFFF] dark:bg-[#181B1F] border border-[#141619]/15 dark:border-[#F3F2EE]/15 text-center space-y-4">
             <p className="text-base font-semibold text-[#141619] dark:text-[#F3F2EE]">
-              No projects matched this category filter.
+              No projects found under this filter.
             </p>
             <p className="text-sm text-[#525A65] dark:text-[#9AA2AC]">
-              Reset the category filter to view all {list.length} portfolio entries.
+              Reset the filter to view all {list.length} projects.
             </p>
             <button
               type="button"
@@ -543,6 +545,7 @@ export default function Projects({ items }: ProjectsProps) {
                 </h3>
               </div>
               <button
+                ref={closeModalBtnRef}
                 type="button"
                 onClick={closeModal}
                 className="min-w-[44px] min-h-[44px] rounded-md bg-[#ECE8DF] hover:bg-[#E2DDD2] dark:bg-[#20242A] dark:hover:bg-[#272C33] text-[#141619] dark:text-[#F3F2EE] border border-[#78808A] dark:border-[#626A75] flex items-center justify-center transition-colors shrink-0"
@@ -575,7 +578,7 @@ export default function Projects({ items }: ProjectsProps) {
               )}
               {(activeProjectModal.modalType === "customText" || !activeProjectModal.embedUrl) && (
                 <div className="flex items-center justify-center h-full p-6 bg-[#ECE8DF] dark:bg-[#20242A] text-[#373D45] dark:text-[#C7CCD1] font-mono text-center text-sm">
-                  {activeProjectModal.customText || "Video documentation link unavailable."}
+                  {activeProjectModal.customText || "No video recording is available for this project yet."}
                 </div>
               )}
             </div>

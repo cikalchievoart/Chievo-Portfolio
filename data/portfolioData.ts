@@ -14,7 +14,7 @@ export const profileData: ProfileData = {
   name: "Cikal Chievo Arment",
   avatarUrl: "/images/profil.png",
   headlineRoles: ["IT & Multimedia Enthusiast"],
-  bio: "Multimedia Engineering Technology graduate specializing in VR game programming, hardware-integrated simulators, and IT Infrastructure Troubleshooting. Fusing physical sensors with interactive software logic.",
+  bio: "Multimedia Engineering Technology graduate who builds Unity VR games, hardware-linked simulators, and reliable IT infrastructure. I connect physical sensors directly to interactive software.",
   location: "Batam, Riau Islands, Indonesia",
   status: "Available for Work · Batam, ID",
   stats: [
@@ -33,7 +33,7 @@ export const projectsData: Project[] = [
       "/images/mahakarya2.png",
       "/images/mahakarya3.png"
     ],
-    fullDescription: "Developed an immersive vocational exhibition VR game using Unity and Oculus. I was responsible for implementing enemy AI (for interactive storytelling), object interaction systems (grabbing, triggering, inspecting), and building modular environments. The game showcases iconic Indonesian landmarks such as Borobudur, Ulun Danu, Mount Merapi, Prambanan, Monas, Kota Tua, Jam Gadang, Toraja, and Honai, each embedded with real vocational student works from SMK and polytechnic institutions. This game was showcased at a national game event and received widespread appreciation for its cultural depth and interactive educational concept.",
+    fullDescription: "Built a VR exhibition game in Unity for Oculus where players tour Indonesian landmarks, including Borobudur, Ulun Danu, Mount Merapi, Prambanan, Monas, Kota Tua, Jam Gadang, Toraja, and Honai, with real SMK and polytechnic student works placed inside each site. I programmed the enemy AI, object grabbing and inspection interactions, and modular scenes for a national game exhibition.",
     tags: ["Game", "Unity", "Virtual Reality", "Educational Game"],
     modalType: "youtube",
     embedUrl: "https://www.youtube.com/embed/jSHufoJGI6M?si=mGTpjsrRfMUCtcXQ"
@@ -46,7 +46,7 @@ export const projectsData: Project[] = [
       "/images/riau2.png",
       "/images/riau3.png"
     ],
-    fullDescription: "Contributed as an environment and gameplay systems developer for a historical VR FPS game built using Unity and Oculus. The game reenacts the 1784 war between the Riau-Lingga Kingdom and Dutch forces. I designed immersive 3D environments representing Malay coastal territories, programmed NPCs onboard enemy ships, and implemented a dynamic difficulty adjustment (DDA) system based on real-time player performance (score-driven scaling). This game was showcased at a national game exhibition and received appreciation for its historical narrative and gameplay innovation.",
+    fullDescription: "Worked on environments and gameplay systems for a historical VR FPS in Unity and Oculus set during the 1784 war between the Riau-Lingga Kingdom and Dutch forces. I built Malay coastal 3D scenes, programmed shipboard enemy NPCs, and added score-based dynamic difficulty adjustment (DDA) for a national game exhibition.",
     tags: ["Game", "Unity", "Virtual Reality", "Educational Game"],
     modalType: "youtube",
     embedUrl: "https://www.youtube.com/embed/ei0mxm1s3yg?si=6IBgRWKWWSsouQ7x"
@@ -59,7 +59,7 @@ export const projectsData: Project[] = [
       "/images/little2.jpg",
       "/images/little3.jpg"
     ],
-    fullDescription: "A side-scrolling adventure game inspired by Space Impact, featuring 3D assets and a magical witch theme. The game includes 15 levels with progressive difficulty and a character selection system. I contributed as a game programmer, developing key mechanics such as level-locking logic, enemy movement and shooting behavior, and integrating a custom Arduino-based joystick controller. The project showcases both gameplay balance and hardware interaction.",
+    fullDescription: "A 3D side-scrolling witch game inspired by Space Impact with 15 progressive levels and character selection. I programmed the level-unlocking flow, enemy movement and shooting patterns, and wired a custom Arduino joystick controller into Unity.",
     tags: ["Game", "Unity", "3D", "Arduino Controller"],
     modalType: "youtube",
     embedUrl: "https://www.youtube.com/embed/Bu-Tcuuw-yU?si=gvdlVxFzqDCSv3oL"
@@ -72,7 +72,7 @@ export const projectsData: Project[] = [
       "/images/sumitomo2.png",
       "/images/sumitomo3.jpg"
     ],
-    fullDescription: "A motorcycle driving simulator developed using Unity, designed to provide a realistic riding experience from public roads to the final destination at PT. XYZ. The simulation features traffic systems, dynamic obstacles, and immersive road environments that reflect real-life driving challenges. I served as the game programmer, responsible for implementing traffic NPC movement and logic, motorcycle engine sound system, player scoring mechanics, and full hardware integration using Arduino sensors attached to a real motorcycle frame. The simulator was used for training and received positive feedback for its realism and functionality.",
+    fullDescription: "A Unity motorcycle training simulator covering the route from public roads to PT. XYZ, complete with traffic, road hazards, and rider scoring. I programmed the traffic NPC logic, engine audio, scoring rules, and connected Arduino sensors mounted on a real motorcycle frame for rider training.",
     tags: ["Simulation", "Unity", "Embedded Systems Integrated", "Arduino Controller"],
     modalType: "gdrive",
     embedUrl: "https://drive.google.com/file/d/1wIdemcbPuNke-AauVveo_epg4kZE0ccP/preview"
@@ -86,7 +86,7 @@ export const projectsData: Project[] = [
       "/images/journal3.png",
       "/images/journal4.png"
     ],
-    fullDescription: "The Journaling Project Monitoring website is a web-based application designed to help students submit weekly journals or logbooks based on the progress of their project work in specific courses. In this project, I contributed as a UI/UX Designer and Front-End Developer, focusing on creating an intuitive user interface, improving user experience, and developing responsive front-end features to support efficient project monitoring and journal submission.",
+    fullDescription: "A web app where students submit weekly course project logbooks and instructors track their progress. I designed the UI/UX and built the responsive front-end pages for writing, reviewing, and monitoring weekly entries.",
     tags: ["Website Application", "Laravel", "PHP", "MySQL", "JavaScript"],
     modalType: "youtube",
     embedUrl: "https://www.youtube.com/embed/kmXJZ1j3f5c?si=TZBpjHOokv22fcfm"
@@ -101,7 +101,7 @@ export const projectsData: Project[] = [
       "/images/health4.png",
       "/images/health5.png"
     ],
-    fullDescription: "StuHealth is a mobile health application designed to help students access health information and healthcare services more easily, with the goal of improving health awareness and supporting students throughout their academic journey through features such as health education, health consultations, and nearby healthcare facility search. In this project, I worked as a Back-End Mobile Developer, responsible for developing the nearby healthcare facility feature, implementing the chat system, and managing database integration using Firebase.",
+    fullDescription: "A mobile health app that helps students read health articles, consult via chat, and locate nearby clinics. I worked on the mobile back-end in Flutter and Firebase, building the nearby clinic finder, consultation chat, and database sync.",
     tags: ["Mobile Application", "Flutter", "Dart", "Firebase"],
     modalType: "youtube",
     embedUrl: "https://www.youtube.com/embed/7gyh-_LQjF0?si=WUuG1E5nLIc-3bOd"
@@ -117,7 +117,7 @@ export const projectsData: Project[] = [
       "/images/smk5.png",
       "/images/smk6.png"
     ],
-    fullDescription: "The Safety Induction Video for SMK Negeri 1 Batam provides guidance on the route from the main entrance gate to the Convention Center building while also explaining the rules and restrictions within the area. This project was created as an introductory video to familiarize visitors with the school environment, especially the Convention Center, in order to assist guests visiting the institution. In this project, I contributed as the Producer and Video Editor, overseeing the production process and editing the video to deliver clear and engaging visual information.",
+    fullDescription: "An orientation video for SMK Negeri 1 Batam that guides visitors from the main gate to the Convention Center and explains campus rules along the route. I produced the shoot and edited the footage in Adobe Premiere Pro.",
     tags: ["Video", "Adobe Premiere Pro", "Videography", "Video Editing"],
     modalType: "youtube",
     embedUrl: "https://www.youtube.com/embed/b8zXtPXopXM?si=fNPENo8PQL2yFut0"
@@ -128,7 +128,7 @@ export const projectsData: Project[] = [
     images: [
       "/images/safety-labkesmas1.png"
     ],
-    fullDescription: "The Safety Induction Video for Balai Laboratorium Kesehatan Masyarakat Batam was created to provide visitors, employees, and internship participants with important information regarding workplace safety procedures, facility areas, and operational guidelines within the laboratory environment. The video aims to improve safety awareness and help audiences better understand the rules, emergency procedures, and proper conduct while carrying out activities inside the institution. In this project, I worked as a Videographer and Video Editor, responsible for capturing visual footage and editing the video into an informative and engaging safety induction presentation.",
+    fullDescription: "A safety induction video for visitors, staff, and interns at Balai Laboratorium Kesehatan Masyarakat Batam covering lab zones, daily rules, and emergency steps. I filmed on site and edited the final video.",
     tags: ["Video", "CapCut Desktop", "Videography", "Video Editing", "Adobe Illustrator"],
     modalType: "gdrive",
     embedUrl: "https://drive.google.com/file/d/1zgbOR-qbHRm0lotWOVWwUbqcm_EL8VDj/preview"
@@ -141,7 +141,7 @@ export const projectsData: Project[] = [
       "/images/reels2.png",
       "/images/reels3.png"
     ],
-    fullDescription: "The Reels Video Production project for Balai Laboratorium Kesehatan Masyarakat Batam focused on creating engaging and informative short-form video content for social media platforms to support public health campaigns, educational outreach, and institutional branding. The videos were designed to deliver health-related information in a creative, concise, and visually appealing format to increase audience engagement and awareness. In this project, I worked as a Videographer and Video Editor, responsible for capturing footage, organizing visual storytelling concepts, and editing the content into dynamic and impactful reels videos.",
+    fullDescription: "Short-form vertical videos for Balai Laboratorium Kesehatan Masyarakat Batam sharing public health tips and lab updates on Instagram. I planned the shot lists, filmed on site, and edited the reels.",
     tags: ["Short Video", "CapCut Desktop", "Adobe Illustrator", "Videography", "Video Editing"],
     linkUrl: "https://www.instagram.com/labkesmas.batam/"
   },
@@ -155,7 +155,7 @@ export const projectsData: Project[] = [
       "/images/sma4.jpeg",
       "/images/sma5.jpeg"
     ],
-    fullDescription: "The Computer Laboratory Installation project at SMA Negeri 18 Batam involved setting up and preparing the computer laboratory infrastructure to support educational and practical learning activities. The project included computer setup, network configuration, and ensuring stable connectivity throughout the laboratory environment. In this project, I worked as a Computer and Network Installation Technician, responsible for computer installation, LAN cable crimping, connecting network devices to switches, and configuring access points to establish a functional and reliable network system.",
+    fullDescription: "Set up the computer lab at SMA Negeri 18 Batam for student coursework and practical exams. I assembled the workstations, crimped LAN cables, patched switches, and configured the wireless access points.",
     tags: ["Computer & Network", "Computer Installation", "Network Installation"],
     modalType: "customText",
     customText: "Documentation coming soon."
@@ -166,7 +166,7 @@ export const projectsData: Project[] = [
     images: [
       "/images/blynk1.png"
     ],
-    fullDescription: "The “Multisensor Room Prototype” project is an Internet of Things (IoT)-based room monitoring and automation system powered by the Espressif Systems ESP32 microcontroller and simulated using the Wokwi platform. The system integrates DHT22, HC-SR04, and LDR sensors to monitor temperature, humidity, object distance, and room light intensity. Developed using C++ programming, the system automatically controls LED indicators and displays monitoring data on a 16x2 LCD based on real-time sensor conditions. The data is also transmitted via Wi-Fi and synchronized with the Blynk IoT cloud platform for remote monitoring through an interactive dashboard.",
+    fullDescription: "A simulated IoT room monitor built with an ESP32 in Wokwi using C++. It reads temperature and humidity (DHT22), distance (HC-SR04), and ambient light (LDR), updates a 16x2 LCD and status LEDs locally, and sends live readings over Wi-Fi to a Blynk dashboard.",
     tags: ["Internet of Things", "ESP32", "Multi-Sensor", "Blynk"],
     modalType: "youtube",
     embedUrl: "https://www.youtube.com/embed/p1W03OU0Eso?si=wABZUao1olCjEQ1p"
@@ -182,7 +182,7 @@ export const galleryData: GalleryItem[] = [
       "/images/background2.jpg",
       "/images/background3.jpg"
     ],
-    description: "Captured moments from the INTI Gamecomm & Animation EXPO 2024 at Jakarta International EXPO, North Jakarta, showcasing VR projects including Game VR Mahakarya and Game VR Battle of Riau with the DigiArs Game Development Team (2024–2025), featuring interactive setups, simulation experiences, and visitor engagement."
+    description: "Photos from INTI Gamecomm & Animation EXPO 2024 at Jakarta International EXPO, where the DigiArs Game Development Team (2024-2025) demoed Game VR Mahakarya and Game VR Battle of Riau to visitors."
   }
 ];
 
@@ -220,9 +220,9 @@ export const experienceData: ExperienceItem[] = [
     duration: "2 mos",
     location: "Batam, Riau Islands, Indonesia",
     details: [
-      "Responsible for building and developing web applications using Microservices architecture, employing gRPC for fast service communication and Apache Kafka for event-driven message queuing.",
-      "Created the mobile application using Flutter and backend Spring Boot.",
-      "Designed and documented robust API endpoints using Swagger UI, while conducting web testing and Quality Assurance (QA) to guarantee overall system reliability."
+      "Build web applications with a microservices architecture using gRPC for service calls and Apache Kafka for event messaging.",
+      "Built the companion mobile app in Flutter backed by Spring Boot services.",
+      "Document API endpoints in Swagger UI and run web QA testing before release."
     ],
     skills: ["Flutter", "Spring Boot", "Microservices", "Apache Kafka", "gRPC", "PostgreSQL", "Swagger UI", "Web Testing", "Quality Assurance (QA)", "Back-End Web Development", "Git"]
   },
@@ -234,9 +234,9 @@ export const experienceData: ExperienceItem[] = [
     duration: "7 mos",
     location: "Batam · On-site",
     details: [
-      "Participant of the Graduate Internship Program Batch 2 organized by the Ministry of Manpower, managing and maintaining computer systems and networks to ensure high operational reliability.",
-      "Managed logistics inventory data for laboratory media, reagents, and consumables utilizing the FIFO method to prevent expirations and maintain stock accuracy.",
-      "Provided IT helpdesk support, hardware troubleshooting, network maintenance, and produced multimedia digital video content for institutional socialization and documentation."
+      "Maintained office PCs and local networks through the Ministry of Manpower Graduate Internship Program (Batch 2).",
+      "Tracked laboratory media, reagents, and consumables inventory using the FIFO method to prevent expired stock.",
+      "Handled daily IT helpdesk tickets, hardware repairs, and edited safety and outreach videos for the lab."
     ],
     skills: ["IT Support", "Technical Support", "Network Administration", "FIFO Inventory", "Hardware Troubleshooting", "Video Editing", "Multimedia Production", "Computer Administration", "System Maintenance", "Logistics Data Management", "Data Processing", "Communication", "Collaboration", "Problem Solving"]
   },
@@ -248,9 +248,9 @@ export const experienceData: ExperienceItem[] = [
     duration: "1 yr",
     location: "Batam, Riau Islands, Indonesia · On-site",
     details: [
-      "Developed and implemented core game mechanics, system logic, player controls, and interactive environments in the Unity engine for casual, simulation, and Virtual Reality (VR) genres.",
-      "Actively involved in the entire game development lifecycle, including visual/audio asset integration, functional testing, and debugging.",
-      "Collaborated with designers and developers to optimize performance and translate design concepts into stable, highly immersive gameplay features."
+      "Built gameplay mechanics, player controls, and interactive Unity scenes for casual, simulation, and VR titles.",
+      "Integrated visual and audio assets, tested builds, and fixed gameplay bugs across the production cycle.",
+      "Worked with designers and other programmers to tune frame rates and turn design specs into playable features."
     ],
     skills: ["Unity", "Game Programming", "C#", "Virtual Reality (VR)", "Game Mechanics", "Debugging", "Performance Optimization", "Gameplay Logic", "3D Mathematics", "Team Collaboration", "Asset Integration"]
   },
@@ -262,9 +262,9 @@ export const experienceData: ExperienceItem[] = [
     duration: "3 mos",
     location: "Batam, Riau Islands, Indonesia",
     details: [
-      "Provided IT Support and helpdesk services for company operations across office and production environments, resolving daily hardware and software issues.",
-      "Monitored and maintained CCTV systems utilizing Raspberry Pi infrastructure and performed LAN network troubleshooting.",
-      "Maintained computer systems and peripherals (PCs, printers) while providing technical assistance for Microsoft Office installations and configurations."
+      "Handled daily IT helpdesk requests across office and production floors, fixing hardware and software issues.",
+      "Monitored Raspberry Pi-based CCTV nodes and troubleshot LAN connectivity issues.",
+      "Serviced desktop PCs and printers, and installed and configured Microsoft Office for staff."
     ],
     skills: ["Computer Hardware Troubleshooting", "Network Troubleshooting", "CCTV Monitoring", "Raspberry Pi", "LAN Networking", "Microsoft Office", "Technical Support", "Helpdesk Services"]
   }

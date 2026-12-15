@@ -139,12 +139,12 @@ export function verifyCaptchaChallenge(
   answer: unknown
 ): CaptchaVerificationResult {
   if (typeof token !== "string" || typeof answer !== "string" || !token || !answer.trim()) {
-    return { valid: false, error: "Please complete the verification code." };
+    return { valid: false, error: "Please enter the 5 characters shown in the image." };
   }
 
   const parts = token.split(".");
   if (parts.length !== 2) {
-    return { valid: false, error: "Invalid verification challenge. Please refresh and try again." };
+    return { valid: false, error: "That verification code is invalid. Please refresh for a new one." };
   }
 
   const [payloadB64, providedSig] = parts;
@@ -152,23 +152,23 @@ export function verifyCaptchaChallenge(
   try {
     parsed = JSON.parse(Buffer.from(payloadB64, "base64url").toString("utf8"));
   } catch {
-    return { valid: false, error: "Invalid verification challenge. Please refresh and try again." };
+    return { valid: false, error: "That verification code is invalid. Please refresh for a new one." };
   }
 
   const { nonce, exp } = parsed;
   if (typeof nonce !== "string" || typeof exp !== "number") {
-    return { valid: false, error: "Invalid verification challenge. Please refresh and try again." };
+    return { valid: false, error: "That verification code is invalid. Please refresh for a new one." };
   }
 
   const now = Date.now();
   pruneExpiredNonces(now);
 
   if (now > exp) {
-    return { valid: false, error: "Verification code expired. Please refresh and try again." };
+    return { valid: false, error: "That code expired. Try the new code shown." };
   }
 
   if (usedNonces.has(nonce)) {
-    return { valid: false, error: "Verification code already used. Please refresh and try again." };
+    return { valid: false, error: "That code was already used. Try the new code shown." };
   }
 
   const normalizedAnswer = answer.trim().toUpperCase();
@@ -181,7 +181,7 @@ export function verifyCaptchaChallenge(
     providedBuf.length !== expectedBuf.length ||
     !crypto.timingSafeEqual(providedBuf, expectedBuf)
   ) {
-    return { valid: false, error: "Incorrect verification code. Please try again." };
+    return { valid: false, error: "That code did not match the image. Try the new code shown." };
   }
 
   usedNonces.set(nonce, exp);
