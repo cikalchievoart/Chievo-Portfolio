@@ -16,7 +16,7 @@
 
   --font-display: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-sans: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-mono: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
   --ease-studio: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -268,7 +268,7 @@ input:disabled,
   color: var(--sw-accent-text) !important;
   border: 1px solid var(--sw-border) !important;
   border-radius: 6px !important;
-  font-family: 'JetBrains Mono', monospace !important;
+  font-family: 'Poppins', sans-serif !important;
   font-size: 11px !important;
   padding: 2px 8px !important;
   top: -3px !important;
@@ -278,7 +278,7 @@ input:disabled,
 .swagger-studio-theme .swagger-ui .info .title small.version-stamp pre {
   color: var(--sw-accent-text) !important;
   background: transparent !important;
-  font-family: 'JetBrains Mono', monospace !important;
+  font-family: 'Poppins', sans-serif !important;
 }
 
 .swagger-studio-theme .swagger-ui .info .description,
@@ -310,7 +310,7 @@ input:disabled,
   border-radius: 6px !important;
   min-height: 44px !important;
   padding: 8px 16px !important;
-  font-family: 'JetBrains Mono', monospace !important;
+  font-family: 'Poppins', sans-serif !important;
   font-size: 12px !important;
   font-weight: 600 !important;
 }
@@ -341,7 +341,7 @@ input:disabled,
 
 .swagger-studio-theme .swagger-ui .opblock-tag small {
   color: var(--sw-text-muted) !important;
-  font-family: 'JetBrains Mono', monospace !important;
+  font-family: 'Poppins', sans-serif !important;
 }
 
 .swagger-studio-theme .swagger-ui .opblock-tag:hover {
@@ -362,7 +362,7 @@ input:disabled,
 }
 
 .swagger-studio-theme .swagger-ui .opblock .opblock-summary-method {
-  font-family: 'JetBrains Mono', monospace !important;
+  font-family: 'Poppins', sans-serif !important;
   font-weight: 700 !important;
   font-size: 11px !important;
   border-radius: 4px !important;
@@ -374,7 +374,7 @@ input:disabled,
 .swagger-studio-theme .swagger-ui .opblock .opblock-summary-path,
 .swagger-studio-theme .swagger-ui .opblock .opblock-summary-path a {
   color: var(--sw-text) !important;
-  font-family: 'JetBrains Mono', monospace !important;
+  font-family: 'Poppins', sans-serif !important;
   font-size: 13px !important;
   font-weight: 600 !important;
 }
@@ -419,13 +419,13 @@ input:disabled,
 
 .swagger-studio-theme .swagger-ui .opblock-section-header h4 {
   color: var(--sw-text) !important;
-  font-family: 'JetBrains Mono', monospace !important;
+  font-family: 'Poppins', sans-serif !important;
   font-size: 12px !important;
 }
 
 .swagger-studio-theme .swagger-ui .tab {
   color: var(--sw-text-muted) !important;
-  font-family: 'JetBrains Mono', monospace !important;
+  font-family: 'Poppins', sans-serif !important;
 }
 
 .swagger-studio-theme .swagger-ui .tab.active {
@@ -436,26 +436,26 @@ input:disabled,
 .swagger-studio-theme .swagger-ui table thead tr td {
   color: var(--sw-text-muted) !important;
   border-bottom: 1px solid var(--sw-border) !important;
-  font-family: 'JetBrains Mono', monospace !important;
+  font-family: 'Poppins', sans-serif !important;
   font-size: 11px !important;
 }
 
 .swagger-studio-theme .swagger-ui .parameter__name {
   color: var(--sw-text) !important;
-  font-family: 'JetBrains Mono', monospace !important;
+  font-family: 'Poppins', sans-serif !important;
   font-weight: 700 !important;
   font-size: 12px !important;
 }
 
 .swagger-studio-theme .swagger-ui .parameter__type {
   color: var(--sw-accent-text) !important;
-  font-family: 'JetBrains Mono', monospace !important;
+  font-family: 'Poppins', sans-serif !important;
   font-size: 11px !important;
 }
 
 .swagger-studio-theme .swagger-ui .parameter__in {
   color: var(--sw-text-muted) !important;
-  font-family: 'JetBrains Mono', monospace !important;
+  font-family: 'Poppins', sans-serif !important;
 }
 
 .swagger-studio-theme .swagger-ui input[type="text"],
@@ -467,13 +467,13 @@ input:disabled,
   border-radius: 6px !important;
   min-height: 44px !important;
   padding: 8px 12px !important;
-  font-family: 'JetBrains Mono', monospace !important;
+  font-family: 'Poppins', sans-serif !important;
   font-size: 12px !important;
 }
 
 .swagger-studio-theme .swagger-ui .response-col_status {
   color: var(--sw-success) !important;
-  font-family: 'JetBrains Mono', monospace !important;
+  font-family: 'Poppins', sans-serif !important;
   font-weight: 700 !important;
   font-size: 12px !important;
 }
@@ -493,7 +493,7 @@ input:disabled,
   color: var(--sw-text) !important;
   border: 1px solid var(--sw-border) !important;
   border-radius: 6px !important;
-  font-family: 'JetBrains Mono', monospace !important;
+  font-family: 'Poppins', sans-serif !important;
   font-size: 12px !important;
 }
 
@@ -520,7 +520,7 @@ input:disabled,
 .swagger-studio-theme .swagger-ui .model,
 .swagger-studio-theme .swagger-ui .property {
   color: var(--sw-text-secondary) !important;
-  font-family: 'JetBrains Mono', monospace !important;
+  font-family: 'Poppins', sans-serif !important;
 }
 
 .swagger-studio-theme .swagger-ui .prop-type {
@@ -532,7 +532,7 @@ input:disabled,
   color: var(--sw-text) !important;
   border: 1px solid var(--sw-border) !important;
   border-radius: 6px !important;
-  font-family: 'JetBrains Mono', monospace !important;
+  font-family: 'Poppins', sans-serif !important;
   font-size: 12px !important;
   min-height: 44px !important;
   padding: 6px 14px !important;
@@ -542,7 +542,7 @@ input:disabled,
   background: var(--sw-accent) !important;
   color: var(--sw-accent-fg) !important;
   font-weight: 700 !important;
-  font-family: 'JetBrains Mono', monospace !important;
+  font-family: 'Poppins', sans-serif !important;
   border: none !important;
   border-radius: 6px !important;
   min-height: 44px !important;
@@ -556,7 +556,7 @@ input:disabled,
   border: 1px solid var(--sw-border) !important;
   border-radius: 6px !important;
   min-height: 44px !important;
-  font-family: 'JetBrains Mono', monospace !important;
+  font-family: 'Poppins', sans-serif !important;
 }
 
 .swagger-studio-theme .swagger-ui .dialog-ux .backdrop-ux {

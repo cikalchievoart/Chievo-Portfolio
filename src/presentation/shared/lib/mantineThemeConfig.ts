@@ -20,7 +20,7 @@ export const studioMantineTheme = createTheme({
     terracotta,
   },
   fontFamily: '"Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
-  fontFamilyMonospace: '"JetBrains Mono", ui-monospace, SFMono-Regular, monospace',
+  fontFamilyMonospace: '"Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
   defaultRadius: 'md',
   focusRing: 'auto',
 });

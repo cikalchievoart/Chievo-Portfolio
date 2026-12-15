@@ -54,7 +54,7 @@ export default function RootLayout({
         />
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
         />
       </head>
       <body className="min-h-[100dvh] font-sans antialiased bg-[#F6F4EF] text-[#141619] dark:bg-[#111315] dark:text-[#F3F2EE] selection:bg-[#B83B14]/20 selection:text-[#141619] dark:selection:bg-[#E85D2F]/30 dark:selection:text-[#F3F2EE] overflow-x-clip">

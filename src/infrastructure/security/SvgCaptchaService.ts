@@ -78,7 +78,7 @@ function buildCaptchaSvg(code: string, theme: CaptchaTheme): string {
     const fontSize = crypto.randomInt(24, 28);
     const color = inkPalette[crypto.randomInt(0, inkPalette.length)];
     chars.push(
-      `<text x="${x}" y="${y}" fill="${color}" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="${fontSize}" font-weight="700" transform="rotate(${rotate} ${x} ${y})">${ch}</text>`
+      `<text x="${x}" y="${y}" fill="${color}" font-family="Poppins, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="${fontSize}" font-weight="700" transform="rotate(${rotate} ${x} ${y})">${ch}</text>`
     );
   }
 
