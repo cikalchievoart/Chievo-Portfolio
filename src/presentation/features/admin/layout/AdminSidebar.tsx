@@ -3,6 +3,7 @@
 import React, { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { ActionIcon, Badge, NavLink } from '@mantine/core';
 import {
   DatabaseIcon,
   UserIcon,
@@ -78,15 +79,18 @@ export default function AdminSidebar({ isOpen, onClose }: AdminSidebarProps) {
               </div>
             </Link>
 
-            <button
+            <ActionIcon
               ref={closeButtonRef}
               type="button"
+              variant="subtle"
+              color="gray"
               onClick={onClose}
               aria-label="Close navigation menu"
-              className="lg:hidden min-w-[44px] min-h-[44px] flex items-center justify-center rounded-md text-[#373D45] dark:text-[#C7CCD1] hover:bg-[#ECE8DF] dark:hover:bg-[#20242A] transition-colors"
+              className="lg:hidden text-[#373D45] dark:text-[#C7CCD1] hover:bg-[#ECE8DF] dark:hover:bg-[#20242A]"
+              styles={{ root: { minWidth: 44, minHeight: 44 } }}
             >
               <XIcon className="w-5 h-5" />
-            </button>
+            </ActionIcon>
           </div>
 
           <nav className="p-3 space-y-6" aria-label="Content sections">
@@ -94,75 +98,90 @@ export default function AdminSidebar({ isOpen, onClose }: AdminSidebarProps) {
               <p className="px-3 mb-2 text-[11px] font-mono uppercase tracking-wider text-[#525A65] dark:text-[#9AA2AC]">
                 Content
               </p>
-              <ul className="space-y-1">
+              <div className="space-y-1">
                 {NAV_ITEMS.map((item) => {
                   const Icon = item.icon;
                   const isActive = pathname === item.href;
 
                   return (
-                    <li key={item.href}>
-                      <Link
-                        href={item.href}
-                        onClick={onClose}
-                        aria-current={isActive ? 'page' : undefined}
-                        className={`flex items-center justify-between min-h-[44px] px-3 rounded-md text-sm font-medium transition-colors ${
-                          isActive
-                            ? 'bg-[#141619] text-[#F6F4EF] dark:bg-[#F3F2EE] dark:text-[#111315]'
-                            : 'text-[#373D45] dark:text-[#C7CCD1] hover:bg-[#ECE8DF] dark:hover:bg-[#20242A] hover:text-[#141619] dark:hover:text-[#F3F2EE]'
-                        }`}
-                      >
-                        <span className="flex items-center gap-3">
-                          <Icon
-                            className={`w-4 h-4 shrink-0 ${
+                    <NavLink
+                      key={item.href}
+                      component={Link}
+                      href={item.href}
+                      onClick={onClose}
+                      active={isActive}
+                      aria-current={isActive ? 'page' : undefined}
+                      label={item.label}
+                      leftSection={
+                        <Icon
+                          className={`w-4 h-4 shrink-0 ${
+                            isActive
+                              ? 'text-[#F4784E] dark:text-[#B83B14]'
+                              : 'text-[#525A65] dark:text-[#9AA2AC]'
+                          }`}
+                        />
+                      }
+                      rightSection={
+                        item.tag ? (
+                          <Badge
+                            size="xs"
+                            radius="sm"
+                            variant="outline"
+                            className={`font-mono text-[10px] ${
                               isActive
-                                ? 'text-[#F4784E] dark:text-[#B83B14]'
-                                : 'text-[#525A65] dark:text-[#9AA2AC]'
-                            }`}
-                          />
-                          <span>{item.label}</span>
-                        </span>
-
-                        {item.tag && (
-                          <span
-                            className={`text-[10px] font-mono uppercase px-1.5 py-0.5 rounded border ${
-                              isActive
-                                ? 'border-[#F6F4EF]/25 text-[#F6F4EF] dark:border-[#111315]/25 dark:text-[#111315]'
+                                ? 'border-[#F6F4EF]/30 text-[#F6F4EF] dark:border-[#111315]/30 dark:text-[#111315]'
                                 : 'border-[#141619]/15 dark:border-[#F3F2EE]/15 text-[#525A65] dark:text-[#9AA2AC]'
                             }`}
                           >
                             {item.tag}
-                          </span>
-                        )}
-                      </Link>
-                    </li>
+                          </Badge>
+                        ) : undefined
+                      }
+                      styles={{
+                        root: {
+                          minHeight: 44,
+                          borderRadius: 'var(--mantine-radius-md)',
+                        },
+                      }}
+                      className={
+                        isActive
+                          ? 'bg-[#141619] text-[#F6F4EF] dark:bg-[#F3F2EE] dark:text-[#111315] font-medium'
+                          : 'text-[#373D45] dark:text-[#C7CCD1] hover:bg-[#ECE8DF] dark:hover:bg-[#20242A] hover:text-[#141619] dark:hover:text-[#F3F2EE] font-medium'
+                      }
+                    />
                   );
                 })}
-              </ul>
+              </div>
             </div>
 
             <div>
               <p className="px-3 mb-2 text-[11px] font-mono uppercase tracking-wider text-[#525A65] dark:text-[#9AA2AC]">
                 Developer
               </p>
-              <ul className="space-y-1">
-                <li>
-                  <Link
-                    href="/api-doc"
-                    onClick={onClose}
-                    className={`flex items-center justify-between min-h-[44px] px-3 rounded-md text-sm font-medium transition-colors ${
-                      pathname === '/api-doc'
-                        ? 'bg-[#141619] text-[#F6F4EF] dark:bg-[#F3F2EE] dark:text-[#111315]'
-                        : 'text-[#373D45] dark:text-[#C7CCD1] hover:bg-[#ECE8DF] dark:hover:bg-[#20242A] hover:text-[#141619] dark:hover:text-[#F3F2EE]'
-                    }`}
-                  >
-                    <span className="flex items-center gap-3">
-                      <CodeIcon className="w-4 h-4 shrink-0 text-[#525A65] dark:text-[#9AA2AC]" />
-                      <span>API Docs</span>
-                    </span>
-                    <ArrowUpRightIcon className="w-3.5 h-3.5 text-[#525A65] dark:text-[#9AA2AC]" />
-                  </Link>
-                </li>
-              </ul>
+              <NavLink
+                component={Link}
+                href="/api-doc"
+                onClick={onClose}
+                active={pathname === '/api-doc'}
+                label="API Docs"
+                leftSection={
+                  <CodeIcon className="w-4 h-4 shrink-0 text-[#525A65] dark:text-[#9AA2AC]" />
+                }
+                rightSection={
+                  <ArrowUpRightIcon className="w-3.5 h-3.5 text-[#525A65] dark:text-[#9AA2AC]" />
+                }
+                styles={{
+                  root: {
+                    minHeight: 44,
+                    borderRadius: 'var(--mantine-radius-md)',
+                  },
+                }}
+                className={
+                  pathname === '/api-doc'
+                    ? 'bg-[#141619] text-[#F6F4EF] dark:bg-[#F3F2EE] dark:text-[#111315] font-medium'
+                    : 'text-[#373D45] dark:text-[#C7CCD1] hover:bg-[#ECE8DF] dark:hover:bg-[#20242A] hover:text-[#141619] dark:hover:text-[#F3F2EE] font-medium'
+                }
+              />
             </div>
           </nav>
         </div>

@@ -1,6 +1,16 @@
 'use client';
 
 import React, { useState, useId } from 'react';
+import {
+  Button,
+  Group,
+  Loader,
+  Paper,
+  Select,
+  SimpleGrid,
+  Textarea,
+  TextInput,
+} from '@mantine/core';
 import type { Project, ProjectModalType } from '@domain/entities/Project';
 import AppTable, { AppTableColumn } from '@presentation/shared/ui/AppTable';
 import AppModal from '@presentation/shared/ui/AppModal';
@@ -181,11 +191,16 @@ export default function AdminProjectsView() {
       )}
 
       {loading ? (
-        <div className="h-64 flex items-center justify-center rounded-lg bg-[#FFFFFF] dark:bg-[#181B1F] border border-[#141619]/15 dark:border-[#F3F2EE]/15">
+        <Paper
+          withBorder
+          radius="md"
+          className="h-64 flex flex-col items-center justify-center gap-3 bg-[#FFFFFF] dark:bg-[#181B1F] border-[#141619]/15 dark:border-[#F3F2EE]/15"
+        >
+          <Loader size="sm" color="terracotta" />
           <p className="text-xs font-mono text-[#525A65] dark:text-[#9AA2AC]">
             Loading projects...
           </p>
-        </div>
+        </Paper>
       ) : (
         <AppTable
           title="Projects Matrix"
@@ -206,58 +221,56 @@ export default function AdminProjectsView() {
         subtitle="Configure case study details and upload preview media to Cloudflare R2."
       >
         <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="space-y-1.5">
-            <label
-              htmlFor={titleId}
-              className="block text-xs font-semibold uppercase tracking-wider text-[#373D45] dark:text-[#C7CCD1]"
-            >
-              Project Title
-            </label>
-            <input
-              id={titleId}
-              type="text"
-              required
-              value={formData.title}
-              onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-              placeholder="e.g. Mahakarya XR - Virtual Reality Simulator"
-              className="w-full min-h-[44px] px-3.5 py-2 rounded-md bg-[#F6F4EF] dark:bg-[#111315] border border-[#141619]/20 dark:border-[#F3F2EE]/20 text-sm text-[#141619] dark:text-[#F3F2EE] focus:border-[#B83B14] dark:focus:border-[#E85D2F] transition-colors"
-            />
-          </div>
+          <TextInput
+            id={titleId}
+            label="Project Title"
+            required
+            value={formData.title}
+            onChange={(e) => setFormData({ ...formData, title: e.currentTarget.value })}
+            placeholder="e.g. Mahakarya XR - Virtual Reality Simulator"
+            styles={{ input: { minHeight: 44 } }}
+            classNames={{
+              label:
+                'text-xs font-semibold uppercase tracking-wider text-[#373D45] dark:text-[#C7CCD1] mb-1.5',
+              input:
+                'bg-[#F6F4EF] dark:bg-[#111315] border-[#141619]/20 dark:border-[#F3F2EE]/20 text-sm text-[#141619] dark:text-[#F3F2EE]',
+            }}
+          />
 
-          <div className="space-y-1.5">
-            <label
-              htmlFor={descId}
-              className="block text-xs font-semibold uppercase tracking-wider text-[#373D45] dark:text-[#C7CCD1]"
-            >
-              Description
-            </label>
-            <textarea
-              id={descId}
-              rows={3}
-              required
-              value={formData.fullDescription}
-              onChange={(e) => setFormData({ ...formData, fullDescription: e.target.value })}
-              placeholder="Project overview, architecture, and impact..."
-              className="w-full px-3.5 py-2.5 rounded-md bg-[#F6F4EF] dark:bg-[#111315] border border-[#141619]/20 dark:border-[#F3F2EE]/20 text-sm text-[#141619] dark:text-[#F3F2EE] focus:border-[#B83B14] dark:focus:border-[#E85D2F] transition-colors"
-            />
-          </div>
+          <Textarea
+            id={descId}
+            label="Description"
+            rows={3}
+            autosize
+            minRows={3}
+            required
+            value={formData.fullDescription}
+            onChange={(e) =>
+              setFormData({ ...formData, fullDescription: e.currentTarget.value })
+            }
+            placeholder="Project overview, architecture, and impact..."
+            classNames={{
+              label:
+                'text-xs font-semibold uppercase tracking-wider text-[#373D45] dark:text-[#C7CCD1] mb-1.5',
+              input:
+                'bg-[#F6F4EF] dark:bg-[#111315] border-[#141619]/20 dark:border-[#F3F2EE]/20 text-sm text-[#141619] dark:text-[#F3F2EE]',
+            }}
+          />
 
-          <div className="space-y-1.5">
-            <label
-              htmlFor={tagsId}
-              className="block text-xs font-semibold uppercase tracking-wider text-[#373D45] dark:text-[#C7CCD1]"
-            >
-              Tags (Comma separated)
-            </label>
-            <input
-              id={tagsId}
-              type="text"
-              value={formData.tags}
-              onChange={(e) => setFormData({ ...formData, tags: e.target.value })}
-              placeholder="Unity, C#, VR, Next.js"
-              className="w-full min-h-[44px] px-3.5 py-2 rounded-md bg-[#F6F4EF] dark:bg-[#111315] border border-[#141619]/20 dark:border-[#F3F2EE]/20 text-sm font-mono text-[#141619] dark:text-[#F3F2EE] focus:border-[#B83B14] dark:focus:border-[#E85D2F] transition-colors"
-            />
-          </div>
+          <TextInput
+            id={tagsId}
+            label="Tags (Comma separated)"
+            value={formData.tags}
+            onChange={(e) => setFormData({ ...formData, tags: e.currentTarget.value })}
+            placeholder="Unity, C#, VR, Next.js"
+            styles={{ input: { minHeight: 44 } }}
+            classNames={{
+              label:
+                'text-xs font-semibold uppercase tracking-wider text-[#373D45] dark:text-[#C7CCD1] mb-1.5',
+              input:
+                'bg-[#F6F4EF] dark:bg-[#111315] border-[#141619]/20 dark:border-[#F3F2EE]/20 text-sm font-mono text-[#141619] dark:text-[#F3F2EE]',
+            }}
+          />
 
           <AdminMultiImageUploader
             label="Project Media Slides"
@@ -266,82 +279,86 @@ export default function AdminProjectsView() {
             helperText="The first image is used as the primary project card thumbnail."
           />
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="space-y-1.5">
-              <label
-                htmlFor={linkUrlId}
-                className="block text-xs font-semibold uppercase tracking-wider text-[#373D45] dark:text-[#C7CCD1]"
-              >
-                External Link URL
-              </label>
-              <input
-                id={linkUrlId}
-                type="text"
-                value={formData.linkUrl}
-                onChange={(e) => setFormData({ ...formData, linkUrl: e.target.value })}
-                placeholder="https://github.com/..."
-                className="w-full min-h-[44px] px-3.5 py-2 rounded-md bg-[#F6F4EF] dark:bg-[#111315] border border-[#141619]/20 dark:border-[#F3F2EE]/20 text-xs font-mono text-[#141619] dark:text-[#F3F2EE] focus:border-[#B83B14] dark:focus:border-[#E85D2F] transition-colors"
-              />
-            </div>
+          <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md">
+            <TextInput
+              id={linkUrlId}
+              label="External Link URL"
+              value={formData.linkUrl}
+              onChange={(e) => setFormData({ ...formData, linkUrl: e.currentTarget.value })}
+              placeholder="https://github.com/..."
+              styles={{ input: { minHeight: 44 } }}
+              classNames={{
+                label:
+                  'text-xs font-semibold uppercase tracking-wider text-[#373D45] dark:text-[#C7CCD1] mb-1.5',
+                input:
+                  'bg-[#F6F4EF] dark:bg-[#111315] border-[#141619]/20 dark:border-[#F3F2EE]/20 text-xs font-mono text-[#141619] dark:text-[#F3F2EE]',
+              }}
+            />
 
-            <div className="space-y-1.5">
-              <label
-                htmlFor={embedUrlId}
-                className="block text-xs font-semibold uppercase tracking-wider text-[#373D45] dark:text-[#C7CCD1]"
-              >
-                Embed URL (YouTube / Drive)
-              </label>
-              <input
-                id={embedUrlId}
-                type="text"
-                value={formData.embedUrl}
-                onChange={(e) => setFormData({ ...formData, embedUrl: e.target.value })}
-                placeholder="https://www.youtube.com/embed/..."
-                className="w-full min-h-[44px] px-3.5 py-2 rounded-md bg-[#F6F4EF] dark:bg-[#111315] border border-[#141619]/20 dark:border-[#F3F2EE]/20 text-xs font-mono text-[#141619] dark:text-[#F3F2EE] focus:border-[#B83B14] dark:focus:border-[#E85D2F] transition-colors"
-              />
-            </div>
-          </div>
+            <TextInput
+              id={embedUrlId}
+              label="Embed URL (YouTube / Drive)"
+              value={formData.embedUrl}
+              onChange={(e) => setFormData({ ...formData, embedUrl: e.currentTarget.value })}
+              placeholder="https://www.youtube.com/embed/..."
+              styles={{ input: { minHeight: 44 } }}
+              classNames={{
+                label:
+                  'text-xs font-semibold uppercase tracking-wider text-[#373D45] dark:text-[#C7CCD1] mb-1.5',
+                input:
+                  'bg-[#F6F4EF] dark:bg-[#111315] border-[#141619]/20 dark:border-[#F3F2EE]/20 text-xs font-mono text-[#141619] dark:text-[#F3F2EE]',
+              }}
+            />
+          </SimpleGrid>
 
-          <div className="space-y-1.5">
-            <label
-              htmlFor={modalTypeId}
-              className="block text-xs font-semibold uppercase tracking-wider text-[#373D45] dark:text-[#C7CCD1]"
-            >
-              Detail Modal Format
-            </label>
-            <select
-              id={modalTypeId}
-              value={formData.modalType}
-              onChange={(e) =>
-                setFormData({
-                  ...formData,
-                  modalType: e.target.value as ProjectModalType,
-                })
-              }
-              className="w-full min-h-[44px] px-3.5 py-2 rounded-md bg-[#F6F4EF] dark:bg-[#111315] border border-[#141619]/20 dark:border-[#F3F2EE]/20 text-sm text-[#141619] dark:text-[#F3F2EE] focus:border-[#B83B14] dark:focus:border-[#E85D2F] transition-colors"
-            >
-              <option value="youtube">YouTube Embed</option>
-              <option value="gdrive">Google Drive Embed</option>
-              <option value="customText">Rich Details View</option>
-            </select>
-          </div>
+          <Select
+            id={modalTypeId}
+            label="Detail Modal Format"
+            allowDeselect={false}
+            value={formData.modalType}
+            onChange={(val) =>
+              setFormData({
+                ...formData,
+                modalType: (val || 'youtube') as ProjectModalType,
+              })
+            }
+            data={[
+              { value: 'youtube', label: 'YouTube Embed' },
+              { value: 'gdrive', label: 'Google Drive Embed' },
+              { value: 'customText', label: 'Rich Details View' },
+            ]}
+            styles={{ input: { minHeight: 44 } }}
+            classNames={{
+              label:
+                'text-xs font-semibold uppercase tracking-wider text-[#373D45] dark:text-[#C7CCD1] mb-1.5',
+              input:
+                'bg-[#F6F4EF] dark:bg-[#111315] border-[#141619]/20 dark:border-[#F3F2EE]/20 text-sm text-[#141619] dark:text-[#F3F2EE]',
+            }}
+          />
 
-          <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#141619]/12 dark:border-[#F3F2EE]/12">
-            <button
+          <Group
+            justify="flex-end"
+            gap="sm"
+            className="pt-4 border-t border-[#141619]/12 dark:border-[#F3F2EE]/12"
+          >
+            <Button
               type="button"
+              variant="default"
               onClick={() => setIsModalOpen(false)}
-              className="min-h-[44px] px-4 rounded-md border border-[#141619]/15 dark:border-[#F3F2EE]/15 bg-[#F6F4EF] dark:bg-[#20242A] hover:bg-[#ECE8DF] dark:hover:bg-[#20242A]/80 text-sm font-medium text-[#373D45] dark:text-[#C7CCD1] transition-colors"
+              styles={{ root: { minHeight: 44 } }}
+              className="border-[#141619]/15 dark:border-[#F3F2EE]/15 bg-[#F6F4EF] dark:bg-[#20242A] hover:bg-[#ECE8DF] text-[#373D45] dark:text-[#C7CCD1]"
             >
               Cancel
-            </button>
-            <button
+            </Button>
+            <Button
               type="submit"
-              disabled={saving}
-              className="min-h-[44px] px-5 rounded-md bg-[#B83B14] hover:bg-[#9D300F] dark:bg-[#E85D2F] dark:hover:bg-[#F4784E] text-[#FFFFFF] dark:text-[#111315] text-sm font-semibold transition-colors disabled:opacity-60"
+              loading={saving}
+              styles={{ root: { minHeight: 44 } }}
+              className="bg-[#B83B14] hover:bg-[#9D300F] dark:bg-[#E85D2F] dark:hover:bg-[#F4784E] text-[#FFFFFF] dark:text-[#111315] font-semibold"
             >
               {saving ? 'Saving...' : editingProject ? 'Update Project' : 'Publish Project'}
-            </button>
-          </div>
+            </Button>
+          </Group>
         </form>
       </AppModal>
 

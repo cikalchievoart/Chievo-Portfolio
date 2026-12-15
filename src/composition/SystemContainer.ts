@@ -19,6 +19,10 @@ import {
 import { ApiDocController } from '@presentation/http/controllers/ApiDocController';
 import { SystemController } from '@presentation/http/controllers/SystemController';
 
+export function createApiDocController() {
+  return new ApiDocController(() => getApiDocs() as Promise<Record<string, unknown>>);
+}
+
 export function createSystemContainer(d1Binding?: unknown) {
   const db = getDrizzleClient(d1Binding);
   const cacheRevalidator = new NextCacheRevalidator();
@@ -47,6 +51,6 @@ export function createSystemContainer(d1Binding?: unknown) {
     seedUseCase,
     revalidateUseCase,
     systemController: new SystemController(seedUseCase, revalidateUseCase),
-    apiDocController: new ApiDocController(() => getApiDocs() as Promise<Record<string, unknown>>),
+    apiDocController: createApiDocController(),
   };
 }

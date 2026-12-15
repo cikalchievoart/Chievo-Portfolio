@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { useTheme } from 'next-themes';
+import { PiSun, PiDesktop, PiMoon } from 'react-icons/pi';
 
 interface AppThemeToggleProps {
   variant?: 'segmented' | 'dropdown' | 'expanded';
@@ -33,9 +34,9 @@ export default function AppThemeToggle({
   }
 
   const themes = [
-    { id: 'light', label: 'Light', icon: 'fa-sun' },
-    { id: 'system', label: 'System', icon: 'fa-laptop' },
-    { id: 'dark', label: 'Dark', icon: 'fa-moon' },
+    { id: 'light', label: 'Light', Icon: PiSun },
+    { id: 'system', label: 'System', Icon: PiDesktop },
+    { id: 'dark', label: 'Dark', Icon: PiMoon },
   ] as const;
 
   if (variant === 'expanded') {
@@ -49,6 +50,7 @@ export default function AppThemeToggle({
         >
           {themes.map((t) => {
             const isActive = theme === t.id;
+            const Icon = t.Icon;
             return (
               <button
                 key={t.id}
@@ -63,7 +65,7 @@ export default function AppThemeToggle({
                 }`}
                 title={`Switch to ${t.label} theme`}
               >
-                <i className={`fas ${t.icon} text-xs`} aria-hidden="true"></i>
+                <Icon size={14} aria-hidden="true" />
                 <span>{t.label}</span>
               </button>
             );
@@ -81,6 +83,7 @@ export default function AppThemeToggle({
     >
       {themes.map((t) => {
         const isActive = theme === t.id;
+        const Icon = t.Icon;
         return (
           <button
             key={t.id}
@@ -96,7 +99,7 @@ export default function AppThemeToggle({
                 : 'text-[#373D45] dark:text-[#C7CCD1] hover:text-[#141619] dark:hover:text-[#F3F2EE] hover:bg-[#E2DDD2] dark:hover:bg-[#272C33]'
             }`}
           >
-            <i className={`fas ${t.icon} text-xs`} aria-hidden="true"></i>
+            <Icon size={15} aria-hidden="true" />
           </button>
         );
       })}

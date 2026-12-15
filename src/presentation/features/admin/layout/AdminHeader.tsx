@@ -3,6 +3,8 @@
 import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+import { ActionIcon, Button } from '@mantine/core';
+import { PiList } from 'react-icons/pi';
 import AppThemeToggle from '@presentation/shared/ui/AppThemeToggle';
 import { ArrowRightIcon } from '@presentation/shared/ui/AppIcons';
 
@@ -39,29 +41,18 @@ export default function AdminHeader({ onMenuClick, isMenuOpen }: AdminHeaderProp
   return (
     <header className="h-16 sticky top-0 z-30 bg-[#FFFFFF] dark:bg-[#181B1F] border-b border-[#141619]/15 dark:border-[#F3F2EE]/15 px-4 sm:px-6 flex items-center justify-between gap-3">
       <div className="flex items-center gap-3 min-w-0">
-        <button
+        <ActionIcon
           type="button"
+          variant="default"
           onClick={onMenuClick}
           aria-label="Open navigation menu"
           aria-expanded={isMenuOpen}
           aria-controls="admin-sidebar"
-          className="lg:hidden min-w-[44px] min-h-[44px] flex items-center justify-center rounded-md border border-[#141619]/15 dark:border-[#F3F2EE]/15 bg-[#F6F4EF] dark:bg-[#20242A] text-[#141619] dark:text-[#F3F2EE] hover:bg-[#ECE8DF] dark:hover:bg-[#20242A]/80 transition-colors"
+          className="lg:hidden border-[#141619]/15 dark:border-[#F3F2EE]/15 bg-[#F6F4EF] dark:bg-[#20242A] text-[#141619] dark:text-[#F3F2EE] hover:bg-[#ECE8DF]"
+          styles={{ root: { minWidth: 44, minHeight: 44 } }}
         >
-          <svg
-            className="w-5 h-5"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <line x1="3" y1="6" x2="21" y2="6" />
-            <line x1="3" y1="12" x2="21" y2="12" />
-            <line x1="3" y1="18" x2="21" y2="18" />
-          </svg>
-        </button>
+          <PiList size={20} aria-hidden="true" />
+        </ActionIcon>
 
         <div className="hidden sm:flex items-center gap-2.5 text-xs font-mono text-[#525A65] dark:text-[#9AA2AC]">
           <span className="text-[#141619] dark:text-[#F3F2EE] font-medium">Admin Studio</span>
@@ -91,14 +82,17 @@ export default function AdminHeader({ onMenuClick, isMenuOpen }: AdminHeaderProp
           </div>
         </div>
 
-        <button
+        <Button
           type="button"
+          variant="light"
+          color="red"
           onClick={handleLogout}
-          className="inline-flex items-center gap-2 min-h-[44px] px-3.5 rounded-md border border-[#B91C1C]/25 dark:border-[#FCA5A5]/25 bg-[#FEE2E2]/60 dark:bg-[#7F1D1D]/30 hover:bg-[#FEE2E2] dark:hover:bg-[#7F1D1D]/50 text-[#991B1B] dark:text-[#FCA5A5] text-xs font-semibold transition-colors"
+          rightSection={<ArrowRightIcon className="w-3.5 h-3.5" />}
+          styles={{ root: { minHeight: 44 } }}
+          className="border border-[#B91C1C]/25 dark:border-[#FCA5A5]/25 bg-[#FEE2E2]/60 dark:bg-[#7F1D1D]/30 hover:bg-[#FEE2E2] text-[#991B1B] dark:text-[#FCA5A5] text-xs font-semibold"
         >
-          <span>Logout</span>
-          <ArrowRightIcon className="w-3.5 h-3.5" />
-        </button>
+          Logout
+        </Button>
       </div>
     </header>
   );

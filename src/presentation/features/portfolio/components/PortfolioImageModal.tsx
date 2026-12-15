@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect } from 'react';
+import { PiX, PiCaretLeft, PiCaretRight } from 'react-icons/pi';
 
 export interface PortfolioImageModalProps {
   isOpen: boolean;
@@ -59,7 +60,7 @@ export default function PortfolioImageModal({
         className="absolute top-4 right-4 sm:top-6 sm:right-6 min-w-[44px] min-h-[44px] rounded-md bg-[#181B1F] hover:bg-[#272C33] text-[#F3F2EE] border border-[#626A75] flex items-center justify-center transition-colors z-50"
         aria-label="Close image preview"
       >
-        <i className="fas fa-times text-base" aria-hidden="true"></i>
+        <PiX size={18} aria-hidden="true" />
       </button>
 
       <div className="relative max-w-5xl w-full max-h-[85vh] flex flex-col items-center justify-center">
@@ -79,7 +80,7 @@ export default function PortfolioImageModal({
                 className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] rounded-md bg-[#141619]/90 hover:bg-[#141619] text-[#FFFFFF] border border-[#626A75] flex items-center justify-center disabled:opacity-30 transition-opacity"
                 aria-label="Previous image"
               >
-                <i className="fas fa-chevron-left text-sm" aria-hidden="true"></i>
+                <PiCaretLeft size={18} aria-hidden="true" />
               </button>
               <button
                 type="button"
@@ -88,7 +89,7 @@ export default function PortfolioImageModal({
                 className="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] rounded-md bg-[#141619]/90 hover:bg-[#141619] text-[#FFFFFF] border border-[#626A75] flex items-center justify-center disabled:opacity-30 transition-opacity"
                 aria-label="Next image"
               >
-                <i className="fas fa-chevron-right text-sm" aria-hidden="true"></i>
+                <PiCaretRight size={18} aria-hidden="true" />
               </button>
             </>
           )}

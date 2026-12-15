@@ -1,5 +1,5 @@
-import { createSystemContainer } from '@composition/SystemContainer';
+import { createApiDocController } from '@composition/SystemContainer';
 
 export async function GET() {
-  return createSystemContainer().apiDocController.getSpec();
+  return createApiDocController().getSpec();
 }

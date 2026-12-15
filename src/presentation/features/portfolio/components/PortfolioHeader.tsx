@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import { PiList, PiX } from 'react-icons/pi';
 import AppThemeToggle from '@presentation/shared/ui/AppThemeToggle';
 
 interface NavItem {
@@ -156,10 +157,7 @@ export default function PortfolioHeader() {
             aria-label={isMobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             className="lg:hidden min-w-[44px] min-h-[44px] rounded-md bg-[#ECE8DF] dark:bg-[#20242A] border border-[#78808A] dark:border-[#626A75] flex items-center justify-center text-[#141619] dark:text-[#F3F2EE] hover:bg-[#E2DDD2] dark:hover:bg-[#272C33] transition-colors"
           >
-            <i
-              className={`fas ${isMobileOpen ? 'fa-times' : 'fa-bars'} text-sm`}
-              aria-hidden="true"
-            ></i>
+            {isMobileOpen ? <PiX size={18} aria-hidden="true" /> : <PiList size={18} aria-hidden="true" />}
           </button>
         </div>
       </div>
@@ -189,7 +187,7 @@ export default function PortfolioHeader() {
                   className="min-w-[44px] min-h-[44px] rounded-md bg-[#ECE8DF] dark:bg-[#20242A] border border-[#78808A] dark:border-[#626A75] flex items-center justify-center text-[#141619] dark:text-[#F3F2EE]"
                   aria-label="Close navigation menu"
                 >
-                  <i className="fas fa-times text-sm" aria-hidden="true"></i>
+                  <PiX size={18} aria-hidden="true" />
                 </button>
               </div>
 

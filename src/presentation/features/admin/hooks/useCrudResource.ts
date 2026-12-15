@@ -1,6 +1,8 @@
 'use client';
 
-import { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
+import { notifications } from '@mantine/notifications';
+import { CheckCircleIcon, AlertTriangleIcon } from '@presentation/shared/ui/AppIcons';
 import { adminApiService } from '../services/adminApiService';
 
 export interface CrudStatusMessage {
@@ -39,11 +41,24 @@ export function useCrudResource<T>(endpoint: string) {
 
       if (res.success) {
         setStatusMessage({ type: 'success', text: successText });
+        notifications.show({
+          title: isEdit ? 'Updated' : 'Created',
+          message: successText,
+          color: 'teal',
+          icon: React.createElement(CheckCircleIcon, { className: 'w-4 h-4' }),
+        });
         await fetchItems();
         return true;
       }
 
-      setStatusMessage({ type: 'error', text: res.error || 'Failed to save changes.' });
+      const errorText = res.error || 'Failed to save changes.';
+      setStatusMessage({ type: 'error', text: errorText });
+      notifications.show({
+        title: 'Save Failed',
+        message: errorText,
+        color: 'red',
+        icon: React.createElement(AlertTriangleIcon, { className: 'w-4 h-4' }),
+      });
       return false;
     },
     [endpoint, fetchItems]
@@ -57,11 +72,24 @@ export function useCrudResource<T>(endpoint: string) {
 
       if (res.success) {
         setStatusMessage({ type: 'success', text: successText });
+        notifications.show({
+          title: 'Deleted',
+          message: successText,
+          color: 'teal',
+          icon: React.createElement(CheckCircleIcon, { className: 'w-4 h-4' }),
+        });
         await fetchItems();
         return true;
       }
 
-      setStatusMessage({ type: 'error', text: res.error || 'Failed to delete item.' });
+      const errorText = res.error || 'Failed to delete item.';
+      setStatusMessage({ type: 'error', text: errorText });
+      notifications.show({
+        title: 'Delete Failed',
+        message: errorText,
+        color: 'red',
+        icon: React.createElement(AlertTriangleIcon, { className: 'w-4 h-4' }),
+      });
       return false;
     },
     [endpoint, fetchItems]

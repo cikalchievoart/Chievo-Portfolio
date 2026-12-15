@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import { PiCaretLeft, PiCaretRight } from 'react-icons/pi';
 import type { GalleryItem } from '@domain/entities/GalleryItem';
 import PortfolioImageModal from './PortfolioImageModal';
 
@@ -160,7 +161,7 @@ export default function PortfolioGallerySection({ items }: PortfolioGallerySecti
                           className="absolute left-3 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] rounded-md bg-[#141619]/85 hover:bg-[#141619] text-[#FFFFFF] flex items-center justify-center disabled:opacity-30 transition-opacity border border-white/20"
                           aria-label={`Previous photo for ${item.title}`}
                         >
-                          <i className="fas fa-chevron-left text-xs" aria-hidden="true"></i>
+                          <PiCaretLeft size={16} aria-hidden="true" />
                         </button>
                         <button
                           type="button"
@@ -169,7 +170,7 @@ export default function PortfolioGallerySection({ items }: PortfolioGallerySecti
                           className="absolute right-3 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] rounded-md bg-[#141619]/85 hover:bg-[#141619] text-[#FFFFFF] flex items-center justify-center disabled:opacity-30 transition-opacity border border-white/20"
                           aria-label={`Next photo for ${item.title}`}
                         >
-                          <i className="fas fa-chevron-right text-xs" aria-hidden="true"></i>
+                          <PiCaretRight size={16} aria-hidden="true" />
                         </button>
                       </>
                     )}

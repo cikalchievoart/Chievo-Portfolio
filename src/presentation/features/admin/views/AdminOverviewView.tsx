@@ -2,6 +2,8 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
+import { Button, Paper, SimpleGrid } from '@mantine/core';
+import { notifications } from '@mantine/notifications';
 import type { Project } from '@domain/entities/Project';
 import type { Experience } from '@domain/entities/Experience';
 import type { GalleryItem } from '@domain/entities/GalleryItem';
@@ -19,6 +21,8 @@ import {
   PaletteIcon,
   ZapIcon,
   ArrowUpRightIcon,
+  CheckCircleIcon,
+  AlertTriangleIcon,
 } from '@presentation/shared/ui/AppIcons';
 
 interface OverviewCounts {
@@ -83,15 +87,23 @@ export default function AdminOverviewView() {
 
     const res = await adminApiService.seedDatabase();
     if (res.success) {
-      setSeedResult({
-        type: 'success',
-        text: 'Database synchronized with default portfolio data.',
+      const msg = 'Database synchronized with default portfolio data.';
+      setSeedResult({ type: 'success', text: msg });
+      notifications.show({
+        title: 'Seed Synchronized',
+        message: msg,
+        color: 'teal',
+        icon: <CheckCircleIcon className="w-4 h-4" />,
       });
       await loadOverview();
     } else {
-      setSeedResult({
-        type: 'error',
-        text: res.error || 'Failed to sync database.',
+      const errMsg = res.error || 'Failed to sync database.';
+      setSeedResult({ type: 'error', text: errMsg });
+      notifications.show({
+        title: 'Sync Failed',
+        message: errMsg,
+        color: 'red',
+        icon: <AlertTriangleIcon className="w-4 h-4" />,
       });
     }
 
@@ -164,20 +176,22 @@ export default function AdminOverviewView() {
           </p>
         </div>
 
-        <button
+        <Button
           type="button"
+          variant="default"
           onClick={() => setIsSeedModalOpen(true)}
-          disabled={seeding}
-          className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-md bg-[#FFFFFF] dark:bg-[#181B1F] hover:bg-[#ECE8DF] dark:hover:bg-[#20242A] border border-[#141619]/15 dark:border-[#F3F2EE]/15 text-xs font-semibold text-[#141619] dark:text-[#F3F2EE] transition-colors shrink-0 disabled:opacity-50"
+          loading={seeding}
+          leftSection={<DatabaseIcon className="w-4 h-4 text-[#B83B14] dark:text-[#E85D2F]" />}
+          styles={{ root: { minHeight: 44 } }}
+          className="bg-[#FFFFFF] dark:bg-[#181B1F] hover:bg-[#ECE8DF] dark:hover:bg-[#20242A] border-[#141619]/15 dark:border-[#F3F2EE]/15 text-xs font-semibold text-[#141619] dark:text-[#F3F2EE] shrink-0"
         >
-          <DatabaseIcon className="w-4 h-4 text-[#B83B14] dark:text-[#E85D2F]" />
-          <span>{seeding ? 'Syncing...' : 'Sync Default Seed'}</span>
-        </button>
+          {seeding ? 'Syncing...' : 'Sync Default Seed'}
+        </Button>
       </div>
 
       {seedResult && <AppStatusBanner type={seedResult.type} text={seedResult.text} />}
 
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <SimpleGrid cols={{ base: 2, lg: 4 }} spacing="md">
         {statCards.map((card) => {
           const Icon = card.icon;
           return (
@@ -199,12 +213,16 @@ export default function AdminOverviewView() {
             </Link>
           );
         })}
-      </div>
+      </SimpleGrid>
 
       <AdminAnalyticsChart />
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="rounded-lg bg-[#FFFFFF] dark:bg-[#181B1F] border border-[#141619]/15 dark:border-[#F3F2EE]/15 p-6 flex flex-col justify-between gap-5">
+        <Paper
+          withBorder
+          radius="md"
+          className="bg-[#FFFFFF] dark:bg-[#181B1F] border-[#141619]/15 dark:border-[#F3F2EE]/15 p-6 flex flex-col justify-between gap-5"
+        >
           <div className="space-y-4">
             <div className="flex items-center gap-3.5">
               <img
@@ -233,13 +251,17 @@ export default function AdminOverviewView() {
             <span>Edit Profile &amp; Bio</span>
             <ArrowUpRightIcon className="w-3.5 h-3.5" />
           </Link>
-        </div>
+        </Paper>
 
-        <div className="lg:col-span-2 rounded-lg bg-[#FFFFFF] dark:bg-[#181B1F] border border-[#141619]/15 dark:border-[#F3F2EE]/15 p-6">
+        <Paper
+          withBorder
+          radius="md"
+          className="lg:col-span-2 bg-[#FFFFFF] dark:bg-[#181B1F] border-[#141619]/15 dark:border-[#F3F2EE]/15 p-6"
+        >
           <h2 className="text-sm font-mono uppercase tracking-wider text-[#525A65] dark:text-[#9AA2AC] mb-4">
             Quick Actions
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="sm">
             {quickActions.map((action) => (
               <Link
                 key={action.href}
@@ -257,8 +279,8 @@ export default function AdminOverviewView() {
                 <ArrowUpRightIcon className="w-4 h-4 text-[#525A65] dark:text-[#9AA2AC] group-hover:text-[#B83B14] dark:group-hover:text-[#E85D2F] shrink-0 mt-0.5" />
               </Link>
             ))}
-          </div>
-        </div>
+          </SimpleGrid>
+        </Paper>
       </div>
 
       <AppConfirmDialog

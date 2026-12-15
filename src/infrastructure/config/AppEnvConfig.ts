@@ -2,6 +2,7 @@ export interface AppEnv {
   nodeEnv: string;
   isProduction: boolean;
   databaseUrl: string;
+  databaseAuthToken: string | undefined;
   jwtSecret: string;
   captchaSecret: string;
   adminEmail: string;
@@ -24,7 +25,10 @@ export function getAppEnv(): AppEnv {
   return {
     nodeEnv,
     isProduction,
-    databaseUrl: process.env.DATABASE_URL || 'file:local.db',
+    databaseUrl:
+      process.env.DATABASE_URL || process.env.TURSO_DATABASE_URL || 'file:local.db',
+    databaseAuthToken:
+      process.env.DATABASE_AUTH_TOKEN || process.env.TURSO_AUTH_TOKEN || undefined,
     jwtSecret,
     captchaSecret,
     adminEmail: process.env.ADMIN_EMAIL || 'admin@chievo.com',

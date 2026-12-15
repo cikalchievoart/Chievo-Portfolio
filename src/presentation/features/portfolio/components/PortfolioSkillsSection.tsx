@@ -1,7 +1,9 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import { PiCaretDown } from 'react-icons/pi';
 import type { Skill } from '@domain/entities/Skill';
+import AppSkillIcon from '@presentation/shared/ui/AppSkillIcon';
 
 interface SkillCategory {
   id: string;
@@ -219,10 +221,11 @@ export default function PortfolioSkillsSection({ items }: PortfolioSkillsSection
                       key={`${group.key}-${skill.name}`}
                       className="px-5 py-4 flex items-start gap-3 border-t border-[#141619]/10 dark:border-[#F3F2EE]/10 sm:border-r sm:border-[#141619]/10 dark:sm:border-[#F3F2EE]/10 lg:[&:nth-child(3n)]:border-r-0 sm:max-lg:[&:nth-child(2n)]:border-r-0"
                     >
-                      <i
-                        className={`${skill.icon} w-5 text-center text-sm text-[#A3320F] dark:text-[#F4784E] mt-0.5 shrink-0`}
-                        aria-hidden="true"
-                      ></i>
+                      <AppSkillIcon
+                        icon={skill.icon}
+                        size={18}
+                        className="text-[#A3320F] dark:text-[#F4784E] mt-0.5 shrink-0"
+                      />
                       <div className="min-w-0">
                         <div className="text-sm font-semibold text-[#141619] dark:text-[#F3F2EE] truncate">
                           {skill.name}
@@ -249,8 +252,9 @@ export default function PortfolioSkillsSection({ items }: PortfolioSkillsSection
               <span>
                 {showAll ? 'Show Fewer Skills' : `Show All ${filteredSkills.length} Skills`}
               </span>
-              <i
-                className={`fa-solid fa-chevron-down text-xs transition-transform duration-200 ${
+              <PiCaretDown
+                size={15}
+                className={`transition-transform duration-200 ${
                   showAll ? 'rotate-180' : 'rotate-0'
                 }`}
                 aria-hidden="true"

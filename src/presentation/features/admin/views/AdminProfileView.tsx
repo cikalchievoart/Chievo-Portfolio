@@ -1,9 +1,12 @@
 'use client';
 
 import React, { useState, useEffect, useId } from 'react';
+import { Button, Loader, Paper, SimpleGrid, Textarea, TextInput } from '@mantine/core';
+import { notifications } from '@mantine/notifications';
 import type { Profile } from '@domain/entities/Profile';
 import AdminR2Uploader from '@presentation/features/admin/components/AdminR2Uploader';
 import AppStatusBanner from '@presentation/shared/ui/AppStatusBanner';
+import { AlertTriangleIcon, CheckCircleIcon } from '@presentation/shared/ui/AppIcons';
 import { adminApiService } from '@presentation/features/admin/services/adminApiService';
 import { formatMediaUrl } from '@presentation/shared/lib/mediaUrlUtil';
 
@@ -84,16 +87,31 @@ export default function AdminProfileView() {
     const res = await adminApiService.save<Profile>('/api/profile', payload, true);
     if (res.success) {
       setProfile({ ...profile, ...payload });
-      setStatusMessage({ type: 'success', text: 'Profile updated in Cloudflare D1.' });
+      const msg = 'Profile updated in Cloudflare D1.';
+      setStatusMessage({ type: 'success', text: msg });
+      notifications.show({
+        title: 'Profile Saved',
+        message: msg,
+        color: 'teal',
+        icon: <CheckCircleIcon className="w-4 h-4" />,
+      });
     } else {
-      setStatusMessage({ type: 'error', text: res.error || 'Failed to update profile.' });
+      const errMsg = res.error || 'Failed to update profile.';
+      setStatusMessage({ type: 'error', text: errMsg });
+      notifications.show({
+        title: 'Save Failed',
+        message: errMsg,
+        color: 'red',
+        icon: <AlertTriangleIcon className="w-4 h-4" />,
+      });
     }
     setSaving(false);
   };
 
   if (loading) {
     return (
-      <div className="h-64 flex items-center justify-center">
+      <div className="h-64 flex flex-col items-center justify-center gap-3">
+        <Loader size="sm" color="terracotta" />
         <p className="text-xs font-mono text-[#525A65] dark:text-[#9AA2AC]">
           Loading profile data...
         </p>
@@ -117,96 +135,91 @@ export default function AdminProfileView() {
       )}
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
-        <form
+        <Paper
+          component="form"
           onSubmit={handleSubmit}
-          className="lg:col-span-2 rounded-lg bg-[#FFFFFF] dark:bg-[#181B1F] border border-[#141619]/15 dark:border-[#F3F2EE]/15 p-5 sm:p-6 space-y-5"
+          withBorder
+          radius="md"
+          className="lg:col-span-2 bg-[#FFFFFF] dark:bg-[#181B1F] border-[#141619]/15 dark:border-[#F3F2EE]/15 p-5 sm:p-6 space-y-5"
         >
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="space-y-1.5">
-              <label
-                htmlFor={nameId}
-                className="block text-xs font-semibold uppercase tracking-wider text-[#373D45] dark:text-[#C7CCD1]"
-              >
-                Full Name
-              </label>
-              <input
-                id={nameId}
-                type="text"
-                required
-                value={formData.name}
-                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                className="w-full min-h-[44px] px-3.5 py-2 rounded-md bg-[#F6F4EF] dark:bg-[#111315] border border-[#141619]/20 dark:border-[#F3F2EE]/20 text-sm text-[#141619] dark:text-[#F3F2EE] focus:border-[#B83B14] dark:focus:border-[#E85D2F] transition-colors"
-              />
-            </div>
-
-            <div className="space-y-1.5">
-              <label
-                htmlFor={locationId}
-                className="block text-xs font-semibold uppercase tracking-wider text-[#373D45] dark:text-[#C7CCD1]"
-              >
-                Location
-              </label>
-              <input
-                id={locationId}
-                type="text"
-                value={formData.location}
-                onChange={(e) => setFormData({ ...formData, location: e.target.value })}
-                className="w-full min-h-[44px] px-3.5 py-2 rounded-md bg-[#F6F4EF] dark:bg-[#111315] border border-[#141619]/20 dark:border-[#F3F2EE]/20 text-sm text-[#141619] dark:text-[#F3F2EE] focus:border-[#B83B14] dark:focus:border-[#E85D2F] transition-colors"
-              />
-            </div>
-          </div>
-
-          <div className="space-y-1.5">
-            <label
-              htmlFor={rolesId}
-              className="block text-xs font-semibold uppercase tracking-wider text-[#373D45] dark:text-[#C7CCD1]"
-            >
-              Headline Roles (Comma separated)
-            </label>
-            <input
-              id={rolesId}
-              type="text"
+          <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md">
+            <TextInput
+              id={nameId}
+              label="Full Name"
               required
-              value={formData.headlineRoles}
-              onChange={(e) => setFormData({ ...formData, headlineRoles: e.target.value })}
-              placeholder="GAME PROGRAMMER, IT PROGRAMMER, IT OFFICER"
-              className="w-full min-h-[44px] px-3.5 py-2 rounded-md bg-[#F6F4EF] dark:bg-[#111315] border border-[#141619]/20 dark:border-[#F3F2EE]/20 text-sm font-mono text-[#141619] dark:text-[#F3F2EE] placeholder-[#525A65] dark:placeholder-[#9AA2AC] focus:border-[#B83B14] dark:focus:border-[#E85D2F] transition-colors"
+              value={formData.name}
+              onChange={(e) => setFormData({ ...formData, name: e.currentTarget.value })}
+              styles={{ input: { minHeight: 44 } }}
+              classNames={{
+                label:
+                  'text-xs font-semibold uppercase tracking-wider text-[#373D45] dark:text-[#C7CCD1] mb-1.5',
+                input:
+                  'bg-[#F6F4EF] dark:bg-[#111315] border-[#141619]/20 dark:border-[#F3F2EE]/20 text-sm text-[#141619] dark:text-[#F3F2EE]',
+              }}
             />
-          </div>
 
-          <div className="space-y-1.5">
-            <label
-              htmlFor={bioId}
-              className="block text-xs font-semibold uppercase tracking-wider text-[#373D45] dark:text-[#C7CCD1]"
-            >
-              Hero Biography
-            </label>
-            <textarea
-              id={bioId}
-              rows={4}
-              required
-              value={formData.bio}
-              onChange={(e) => setFormData({ ...formData, bio: e.target.value })}
-              className="w-full px-3.5 py-2.5 rounded-md bg-[#F6F4EF] dark:bg-[#111315] border border-[#141619]/20 dark:border-[#F3F2EE]/20 text-sm text-[#141619] dark:text-[#F3F2EE] leading-relaxed focus:border-[#B83B14] dark:focus:border-[#E85D2F] transition-colors"
+            <TextInput
+              id={locationId}
+              label="Location"
+              value={formData.location}
+              onChange={(e) => setFormData({ ...formData, location: e.currentTarget.value })}
+              styles={{ input: { minHeight: 44 } }}
+              classNames={{
+                label:
+                  'text-xs font-semibold uppercase tracking-wider text-[#373D45] dark:text-[#C7CCD1] mb-1.5',
+                input:
+                  'bg-[#F6F4EF] dark:bg-[#111315] border-[#141619]/20 dark:border-[#F3F2EE]/20 text-sm text-[#141619] dark:text-[#F3F2EE]',
+              }}
             />
-          </div>
+          </SimpleGrid>
 
-          <div className="space-y-1.5">
-            <label
-              htmlFor={statusId}
-              className="block text-xs font-semibold uppercase tracking-wider text-[#373D45] dark:text-[#C7CCD1]"
-            >
-              Availability Status Badge
-            </label>
-            <input
-              id={statusId}
-              type="text"
-              value={formData.status}
-              onChange={(e) => setFormData({ ...formData, status: e.target.value })}
-              placeholder="Available for Work · Batam, ID"
-              className="w-full min-h-[44px] px-3.5 py-2 rounded-md bg-[#F6F4EF] dark:bg-[#111315] border border-[#141619]/20 dark:border-[#F3F2EE]/20 text-sm text-[#141619] dark:text-[#F3F2EE] placeholder-[#525A65] dark:placeholder-[#9AA2AC] focus:border-[#B83B14] dark:focus:border-[#E85D2F] transition-colors"
-            />
-          </div>
+          <TextInput
+            id={rolesId}
+            label="Headline Roles (Comma separated)"
+            required
+            value={formData.headlineRoles}
+            onChange={(e) => setFormData({ ...formData, headlineRoles: e.currentTarget.value })}
+            placeholder="GAME PROGRAMMER, IT PROGRAMMER, IT OFFICER"
+            styles={{ input: { minHeight: 44 } }}
+            classNames={{
+              label:
+                'text-xs font-semibold uppercase tracking-wider text-[#373D45] dark:text-[#C7CCD1] mb-1.5',
+              input:
+                'bg-[#F6F4EF] dark:bg-[#111315] border-[#141619]/20 dark:border-[#F3F2EE]/20 text-sm font-mono text-[#141619] dark:text-[#F3F2EE] placeholder:text-[#525A65] dark:placeholder:text-[#9AA2AC]',
+            }}
+          />
+
+          <Textarea
+            id={bioId}
+            label="Hero Biography"
+            rows={4}
+            autosize
+            minRows={4}
+            required
+            value={formData.bio}
+            onChange={(e) => setFormData({ ...formData, bio: e.currentTarget.value })}
+            classNames={{
+              label:
+                'text-xs font-semibold uppercase tracking-wider text-[#373D45] dark:text-[#C7CCD1] mb-1.5',
+              input:
+                'bg-[#F6F4EF] dark:bg-[#111315] border-[#141619]/20 dark:border-[#F3F2EE]/20 text-sm text-[#141619] dark:text-[#F3F2EE] leading-relaxed',
+            }}
+          />
+
+          <TextInput
+            id={statusId}
+            label="Availability Status Badge"
+            value={formData.status}
+            onChange={(e) => setFormData({ ...formData, status: e.currentTarget.value })}
+            placeholder="Available for Work · Batam, ID"
+            styles={{ input: { minHeight: 44 } }}
+            classNames={{
+              label:
+                'text-xs font-semibold uppercase tracking-wider text-[#373D45] dark:text-[#C7CCD1] mb-1.5',
+              input:
+                'bg-[#F6F4EF] dark:bg-[#111315] border-[#141619]/20 dark:border-[#F3F2EE]/20 text-sm text-[#141619] dark:text-[#F3F2EE] placeholder:text-[#525A65] dark:placeholder:text-[#9AA2AC]',
+            }}
+          />
 
           <AdminR2Uploader
             label="Portrait Photo (R2)"
@@ -216,17 +229,24 @@ export default function AdminProfileView() {
           />
 
           <div className="pt-2">
-            <button
+            <Button
               type="submit"
-              disabled={saving}
-              className="w-full min-h-[44px] px-4 rounded-md bg-[#B83B14] hover:bg-[#9D300F] dark:bg-[#E85D2F] dark:hover:bg-[#F4784E] text-[#FFFFFF] dark:text-[#111315] text-sm font-semibold transition-colors disabled:opacity-60"
+              fullWidth
+              loading={saving}
+              styles={{ root: { minHeight: 44 } }}
+              className="bg-[#B83B14] hover:bg-[#9D300F] dark:bg-[#E85D2F] dark:hover:bg-[#F4784E] text-[#FFFFFF] dark:text-[#111315] text-sm font-semibold"
             >
               {saving ? 'Saving to D1...' : 'Save Profile Changes'}
-            </button>
+            </Button>
           </div>
-        </form>
+        </Paper>
 
-        <aside className="rounded-lg bg-[#FFFFFF] dark:bg-[#181B1F] border border-[#141619]/15 dark:border-[#F3F2EE]/15 p-6 space-y-5">
+        <Paper
+          component="aside"
+          withBorder
+          radius="md"
+          className="bg-[#FFFFFF] dark:bg-[#181B1F] border-[#141619]/15 dark:border-[#F3F2EE]/15 p-6 space-y-5"
+        >
           <p className="text-xs font-mono uppercase tracking-wider text-[#525A65] dark:text-[#9AA2AC]">
             Live Preview
           </p>
@@ -253,7 +273,7 @@ export default function AdminProfileView() {
               {formData.bio}
             </p>
           </div>
-        </aside>
+        </Paper>
       </div>
     </div>
   );

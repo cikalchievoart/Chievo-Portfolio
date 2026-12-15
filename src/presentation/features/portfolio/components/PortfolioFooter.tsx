@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import { PiGithubLogo, PiLinkedinLogo, PiInstagramLogo, PiArrowUp } from 'react-icons/pi';
 
 export default function PortfolioFooter() {
   const [timeString, setTimeString] = useState<string>('');
@@ -56,7 +57,7 @@ export default function PortfolioFooter() {
               className="min-w-[44px] min-h-[44px] rounded-md bg-[#FFFFFF] dark:bg-[#181B1F] hover:bg-[#E2DDD2] dark:hover:bg-[#20242A] border border-[#78808A] dark:border-[#626A75] text-[#141619] dark:text-[#F3F2EE] flex items-center justify-center transition-colors"
               aria-label="GitHub Profile"
             >
-              <i className="fab fa-github text-base" aria-hidden="true"></i>
+              <PiGithubLogo size={18} aria-hidden="true" />
             </a>
             <a
               href="https://www.linkedin.com/in/cikal-chievo-arment/"
@@ -65,7 +66,7 @@ export default function PortfolioFooter() {
               className="min-w-[44px] min-h-[44px] rounded-md bg-[#FFFFFF] dark:bg-[#181B1F] hover:bg-[#E2DDD2] dark:hover:bg-[#20242A] border border-[#78808A] dark:border-[#626A75] text-[#141619] dark:text-[#F3F2EE] flex items-center justify-center transition-colors"
               aria-label="LinkedIn Profile"
             >
-              <i className="fab fa-linkedin text-base" aria-hidden="true"></i>
+              <PiLinkedinLogo size={18} aria-hidden="true" />
             </a>
             <a
               href="https://www.instagram.com/cikalchievo.art/"
@@ -74,7 +75,7 @@ export default function PortfolioFooter() {
               className="min-w-[44px] min-h-[44px] rounded-md bg-[#FFFFFF] dark:bg-[#181B1F] hover:bg-[#E2DDD2] dark:hover:bg-[#20242A] border border-[#78808A] dark:border-[#626A75] text-[#141619] dark:text-[#F3F2EE] flex items-center justify-center transition-colors"
               aria-label="Instagram Profile"
             >
-              <i className="fab fa-instagram text-base" aria-hidden="true"></i>
+              <PiInstagramLogo size={18} aria-hidden="true" />
             </a>
             <button
               type="button"
@@ -83,7 +84,7 @@ export default function PortfolioFooter() {
               title="Back to top"
               aria-label="Scroll back to top"
             >
-              <i className="fas fa-arrow-up text-xs" aria-hidden="true"></i>
+              <PiArrowUp size={15} aria-hidden="true" />
             </button>
           </div>
         </div>

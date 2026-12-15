@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { PiCaretLeft, PiCaretRight, PiPlayFill } from 'react-icons/pi';
 import type { Project } from '@domain/entities/Project';
 
 interface PortfolioProjectCardProps {
@@ -62,7 +63,7 @@ export default function PortfolioProjectCard({
             aria-label={`Previous image for ${project.title}`}
             className="absolute left-2 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] rounded-md bg-[#141619]/85 hover:bg-[#141619] text-[#FFFFFF] flex items-center justify-center disabled:opacity-30 transition-opacity border border-white/20"
           >
-            <i className="fas fa-chevron-left text-xs" aria-hidden="true"></i>
+            <PiCaretLeft size={16} aria-hidden="true" />
           </button>
           <button
             type="button"
@@ -71,7 +72,7 @@ export default function PortfolioProjectCard({
             aria-label={`Next image for ${project.title}`}
             className="absolute right-2 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] rounded-md bg-[#141619]/85 hover:bg-[#141619] text-[#FFFFFF] flex items-center justify-center disabled:opacity-30 transition-opacity border border-white/20"
           >
-            <i className="fas fa-chevron-right text-xs" aria-hidden="true"></i>
+            <PiCaretRight size={16} aria-hidden="true" />
           </button>
           <div className="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-[#141619]/90 text-[#F6F4EF] text-xs font-mono pointer-events-none">
             {sliderIndex + 1} / {images.length}
@@ -133,7 +134,7 @@ export default function PortfolioProjectCard({
                   onClick={() => onOpenDocModal(project.id)}
                   className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-md bg-[#B83B14] hover:bg-[#9D300F] text-[#FFFFFF] dark:bg-[#E85D2F] dark:hover:bg-[#F4784E] dark:text-[#111315] text-sm font-semibold transition-colors"
                 >
-                  <i className="fas fa-play text-xs" aria-hidden="true"></i>
+                  <PiPlayFill size={13} aria-hidden="true" />
                   <span>Watch Documentation</span>
                 </button>
               )}
@@ -195,10 +196,11 @@ export default function PortfolioProjectCard({
             onClick={() => onOpenDocModal(project.id)}
             className="w-full inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-md bg-[#ECE8DF] hover:bg-[#E2DDD2] dark:bg-[#20242A] dark:hover:bg-[#272C33] text-[#141619] dark:text-[#F3F2EE] border border-[#78808A] dark:border-[#626A75] text-sm font-semibold transition-colors"
           >
-            <i
-              className="fas fa-play text-xs text-[#A3320F] dark:text-[#F4784E]"
+            <PiPlayFill
+              size={13}
+              className="text-[#A3320F] dark:text-[#F4784E]"
               aria-hidden="true"
-            ></i>
+            />
             <span>Watch Documentation</span>
           </button>
         )}

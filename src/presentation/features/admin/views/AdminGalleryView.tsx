@@ -1,6 +1,16 @@
 'use client';
 
 import React, { useState, useId } from 'react';
+import {
+  Button,
+  Group,
+  Loader,
+  Paper,
+  Select,
+  SimpleGrid,
+  Textarea,
+  TextInput,
+} from '@mantine/core';
 import type { GalleryItem } from '@domain/entities/GalleryItem';
 import AppTable, { AppTableColumn } from '@presentation/shared/ui/AppTable';
 import AppModal from '@presentation/shared/ui/AppModal';
@@ -162,11 +172,16 @@ export default function AdminGalleryView() {
       )}
 
       {loading ? (
-        <div className="h-64 flex items-center justify-center rounded-lg bg-[#FFFFFF] dark:bg-[#181B1F] border border-[#141619]/15 dark:border-[#F3F2EE]/15">
+        <Paper
+          withBorder
+          radius="md"
+          className="h-64 flex flex-col items-center justify-center gap-3 bg-[#FFFFFF] dark:bg-[#181B1F] border-[#141619]/15 dark:border-[#F3F2EE]/15"
+        >
+          <Loader size="sm" color="terracotta" />
           <p className="text-xs font-mono text-[#525A65] dark:text-[#9AA2AC]">
             Loading gallery...
           </p>
-        </div>
+        </Paper>
       ) : (
         <AppTable
           title="Gallery Showcase"
@@ -189,82 +204,82 @@ export default function AdminGalleryView() {
         subtitle="Upload multiple visual assets to Cloudflare R2."
       >
         <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="space-y-1.5">
-            <label
-              htmlFor={titleId}
-              className="block text-xs font-semibold uppercase tracking-wider text-[#373D45] dark:text-[#C7CCD1]"
-            >
-              Title
-            </label>
-            <input
-              id={titleId}
-              type="text"
-              required
-              value={formData.title}
-              onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-              placeholder="e.g. Showcase Expo VR Experience 2025"
-              className="w-full min-h-[44px] px-3.5 py-2 rounded-md bg-[#F6F4EF] dark:bg-[#111315] border border-[#141619]/20 dark:border-[#F3F2EE]/20 text-sm text-[#141619] dark:text-[#F3F2EE] focus:border-[#B83B14] dark:focus:border-[#E85D2F] transition-colors"
+          <TextInput
+            id={titleId}
+            label="Title"
+            required
+            value={formData.title}
+            onChange={(e) => setFormData({ ...formData, title: e.currentTarget.value })}
+            placeholder="e.g. Showcase Expo VR Experience 2025"
+            styles={{ input: { minHeight: 44 } }}
+            classNames={{
+              label:
+                'text-xs font-semibold uppercase tracking-wider text-[#373D45] dark:text-[#C7CCD1] mb-1.5',
+              input:
+                'bg-[#F6F4EF] dark:bg-[#111315] border-[#141619]/20 dark:border-[#F3F2EE]/20 text-sm text-[#141619] dark:text-[#F3F2EE]',
+            }}
+          />
+
+          <Textarea
+            id={descId}
+            label="Description"
+            rows={2}
+            autosize
+            minRows={2}
+            value={formData.description}
+            onChange={(e) => setFormData({ ...formData, description: e.currentTarget.value })}
+            placeholder="Caption and context for this showcase..."
+            classNames={{
+              label:
+                'text-xs font-semibold uppercase tracking-wider text-[#373D45] dark:text-[#C7CCD1] mb-1.5',
+              input:
+                'bg-[#F6F4EF] dark:bg-[#111315] border-[#141619]/20 dark:border-[#F3F2EE]/20 text-sm text-[#141619] dark:text-[#F3F2EE]',
+            }}
+          />
+
+          <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md">
+            <Select
+              id={categoryId}
+              label="Category"
+              allowDeselect={false}
+              value={formData.category}
+              onChange={(val) => setFormData({ ...formData, category: val || 'Exhibition' })}
+              data={[
+                { value: 'Exhibition', label: 'Exhibition' },
+                { value: 'Photography', label: 'Photography' },
+                { value: 'Design', label: 'Design' },
+                { value: 'VR/AR', label: 'VR / AR' },
+              ]}
+              styles={{ input: { minHeight: 44 } }}
+              classNames={{
+                label:
+                  'text-xs font-semibold uppercase tracking-wider text-[#373D45] dark:text-[#C7CCD1] mb-1.5',
+                input:
+                  'bg-[#F6F4EF] dark:bg-[#111315] border-[#141619]/20 dark:border-[#F3F2EE]/20 text-sm text-[#141619] dark:text-[#F3F2EE]',
+              }}
             />
-          </div>
 
-          <div className="space-y-1.5">
-            <label
-              htmlFor={descId}
-              className="block text-xs font-semibold uppercase tracking-wider text-[#373D45] dark:text-[#C7CCD1]"
-            >
-              Description
-            </label>
-            <textarea
-              id={descId}
-              rows={2}
-              value={formData.description}
-              onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-              placeholder="Caption and context for this showcase..."
-              className="w-full px-3.5 py-2.5 rounded-md bg-[#F6F4EF] dark:bg-[#111315] border border-[#141619]/20 dark:border-[#F3F2EE]/20 text-sm text-[#141619] dark:text-[#F3F2EE] focus:border-[#B83B14] dark:focus:border-[#E85D2F] transition-colors"
+            <Select
+              id={aspectRatioId}
+              label="Aspect Ratio"
+              allowDeselect={false}
+              value={formData.aspectRatio}
+              onChange={(val) => setFormData({ ...formData, aspectRatio: val || '16/9' })}
+              data={[
+                { value: '16/9', label: '16:9 (Landscape Standard)' },
+                { value: '21/9', label: '21:9 (Cinematic Ultra-Wide)' },
+                { value: '4/3', label: '4:3 (Classic Capture)' },
+                { value: '1/1', label: '1:1 (Square)' },
+              ]}
+              styles={{ input: { minHeight: 44 } }}
+              classNames={{
+                label:
+                  'text-xs font-semibold uppercase tracking-wider text-[#373D45] dark:text-[#C7CCD1] mb-1.5',
+                input:
+                  'bg-[#F6F4EF] dark:bg-[#111315] border-[#141619]/20 dark:border-[#F3F2EE]/20 text-sm text-[#141619] dark:text-[#F3F2EE]',
+              }}
             />
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="space-y-1.5">
-              <label
-                htmlFor={categoryId}
-                className="block text-xs font-semibold uppercase tracking-wider text-[#373D45] dark:text-[#C7CCD1]"
-              >
-                Category
-              </label>
-              <select
-                id={categoryId}
-                value={formData.category}
-                onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                className="w-full min-h-[44px] px-3.5 py-2 rounded-md bg-[#F6F4EF] dark:bg-[#111315] border border-[#141619]/20 dark:border-[#F3F2EE]/20 text-sm text-[#141619] dark:text-[#F3F2EE] focus:border-[#B83B14] dark:focus:border-[#E85D2F] transition-colors"
-              >
-                <option value="Exhibition">Exhibition</option>
-                <option value="Photography">Photography</option>
-                <option value="Design">Design</option>
-                <option value="VR/AR">VR / AR</option>
-              </select>
-            </div>
-
-            <div className="space-y-1.5">
-              <label
-                htmlFor={aspectRatioId}
-                className="block text-xs font-semibold uppercase tracking-wider text-[#373D45] dark:text-[#C7CCD1]"
-              >
-                Aspect Ratio
-              </label>
-              <select
-                id={aspectRatioId}
-                value={formData.aspectRatio}
-                onChange={(e) => setFormData({ ...formData, aspectRatio: e.target.value })}
-                className="w-full min-h-[44px] px-3.5 py-2 rounded-md bg-[#F6F4EF] dark:bg-[#111315] border border-[#141619]/20 dark:border-[#F3F2EE]/20 text-sm text-[#141619] dark:text-[#F3F2EE] focus:border-[#B83B14] dark:focus:border-[#E85D2F] transition-colors"
-              >
-                <option value="16/9">16:9 (Landscape Standard)</option>
-                <option value="21/9">21:9 (Cinematic Ultra-Wide)</option>
-                <option value="4/3">4:3 (Classic Capture)</option>
-                <option value="1/1">1:1 (Square)</option>
-              </select>
-            </div>
-          </div>
+          </SimpleGrid>
 
           <AdminMultiImageUploader
             label="Gallery Photos"
@@ -273,22 +288,29 @@ export default function AdminGalleryView() {
             helperText="The first photo will serve as the cover image in the portfolio gallery."
           />
 
-          <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#141619]/12 dark:border-[#F3F2EE]/12">
-            <button
+          <Group
+            justify="flex-end"
+            gap="sm"
+            className="pt-4 border-t border-[#141619]/12 dark:border-[#F3F2EE]/12"
+          >
+            <Button
               type="button"
+              variant="default"
               onClick={() => setIsModalOpen(false)}
-              className="min-h-[44px] px-4 rounded-md border border-[#141619]/15 dark:border-[#F3F2EE]/15 bg-[#F6F4EF] dark:bg-[#20242A] hover:bg-[#ECE8DF] dark:hover:bg-[#20242A]/80 text-sm font-medium text-[#373D45] dark:text-[#C7CCD1] transition-colors"
+              styles={{ root: { minHeight: 44 } }}
+              className="border-[#141619]/15 dark:border-[#F3F2EE]/15 bg-[#F6F4EF] dark:bg-[#20242A] hover:bg-[#ECE8DF] text-[#373D45] dark:text-[#C7CCD1]"
             >
               Cancel
-            </button>
-            <button
+            </Button>
+            <Button
               type="submit"
-              disabled={saving}
-              className="min-h-[44px] px-5 rounded-md bg-[#B83B14] hover:bg-[#9D300F] dark:bg-[#E85D2F] dark:hover:bg-[#F4784E] text-[#FFFFFF] dark:text-[#111315] text-sm font-semibold transition-colors disabled:opacity-60"
+              loading={saving}
+              styles={{ root: { minHeight: 44 } }}
+              className="bg-[#B83B14] hover:bg-[#9D300F] dark:bg-[#E85D2F] dark:hover:bg-[#F4784E] text-[#FFFFFF] dark:text-[#111315] font-semibold"
             >
               {saving ? 'Saving...' : editingItem ? 'Update Item' : 'Publish Item'}
-            </button>
-          </div>
+            </Button>
+          </Group>
         </form>
       </AppModal>
 

@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect } from 'react';
+import { PiX } from 'react-icons/pi';
 import type { Project } from '@domain/entities/Project';
 
 interface PortfolioProjectModalProps {
@@ -59,7 +60,7 @@ export default function PortfolioProjectModal({
             className="min-w-[44px] min-h-[44px] rounded-md bg-[#ECE8DF] hover:bg-[#E2DDD2] dark:bg-[#20242A] dark:hover:bg-[#272C33] text-[#141619] dark:text-[#F3F2EE] border border-[#78808A] dark:border-[#626A75] flex items-center justify-center transition-colors shrink-0"
             aria-label="Close documentation modal"
           >
-            <i className="fas fa-times text-sm" aria-hidden="true"></i>
+            <PiX size={18} aria-hidden="true" />
           </button>
         </div>
 

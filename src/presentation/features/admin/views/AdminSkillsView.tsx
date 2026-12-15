@@ -1,11 +1,13 @@
 'use client';
 
-import React, { useState, useId } from 'react';
+import React, { useState, useId, useMemo } from 'react';
+import { Button, Group, Loader, Paper, Select, TextInput } from '@mantine/core';
 import type { Skill } from '@domain/entities/Skill';
 import AppTable, { AppTableColumn } from '@presentation/shared/ui/AppTable';
 import AppModal from '@presentation/shared/ui/AppModal';
 import AppConfirmDialog from '@presentation/shared/ui/AppConfirmDialog';
 import AppStatusBanner from '@presentation/shared/ui/AppStatusBanner';
+import AppSkillIcon, { SKILL_ICON_PRESETS } from '@presentation/shared/ui/AppSkillIcon';
 import { useCrudResource } from '@presentation/features/admin/hooks/useCrudResource';
 
 export default function AdminSkillsView() {
@@ -27,7 +29,7 @@ export default function AdminSkillsView() {
     id: '',
     name: '',
     category: 'Game Dev & XR',
-    icon: 'fa-solid fa-code',
+    icon: 'pi:code',
     proficiency: 85,
   });
 
@@ -35,13 +37,22 @@ export default function AdminSkillsView() {
   const categoryId = useId();
   const iconId = useId();
 
+  const iconOptions = useMemo(() => {
+    const exists = SKILL_ICON_PRESETS.some((item) => item.value === formData.icon);
+    if (exists || !formData.icon) return SKILL_ICON_PRESETS;
+    return [
+      { value: formData.icon, label: `Current (${formData.icon})` },
+      ...SKILL_ICON_PRESETS,
+    ];
+  }, [formData.icon]);
+
   const columns: AppTableColumn<Skill>[] = [
     {
       header: 'Skill',
       accessor: (s) => (
         <div className="flex items-center gap-3">
           <div className="w-9 h-9 rounded-md bg-[#ECE8DF] dark:bg-[#20242A] border border-[#141619]/12 dark:border-[#F3F2EE]/12 flex items-center justify-center text-[#A3320F] dark:text-[#F4784E] shrink-0">
-            <i className={`${s.icon || 'fa-solid fa-code'} text-sm`} aria-hidden="true"></i>
+            <AppSkillIcon icon={s.icon} size={18} />
           </div>
           <span className="font-semibold text-[#141619] dark:text-[#F3F2EE]">{s.name}</span>
         </div>
@@ -56,7 +67,7 @@ export default function AdminSkillsView() {
       ),
     },
     {
-      header: 'Icon Class',
+      header: 'Icon Key',
       accessor: (s) => (
         <span className="text-xs font-mono text-[#525A65] dark:text-[#9AA2AC]">{s.icon}</span>
       ),
@@ -69,7 +80,7 @@ export default function AdminSkillsView() {
       id: '',
       name: '',
       category: 'Game Dev & XR',
-      icon: 'fa-solid fa-code',
+      icon: 'pi:code',
       proficiency: 85,
     });
     setIsModalOpen(true);
@@ -81,7 +92,7 @@ export default function AdminSkillsView() {
       id: s.id || s.name,
       name: s.name,
       category: s.category || s.desc || 'Game Dev & XR',
-      icon: s.icon || 'fa-solid fa-code',
+      icon: s.icon || 'pi:code',
       proficiency: s.proficiency || 85,
     });
     setIsModalOpen(true);
@@ -129,15 +140,20 @@ export default function AdminSkillsView() {
       )}
 
       {loading ? (
-        <div className="h-64 flex items-center justify-center rounded-lg bg-[#FFFFFF] dark:bg-[#181B1F] border border-[#141619]/15 dark:border-[#F3F2EE]/15">
+        <Paper
+          withBorder
+          radius="md"
+          className="h-64 flex flex-col items-center justify-center gap-3 bg-[#FFFFFF] dark:bg-[#181B1F] border-[#141619]/15 dark:border-[#F3F2EE]/15"
+        >
+          <Loader size="sm" color="terracotta" />
           <p className="text-xs font-mono text-[#525A65] dark:text-[#9AA2AC]">
             Loading skills...
           </p>
-        </div>
+        </Paper>
       ) : (
         <AppTable
           title="Skills Matrix"
-          subtitle="Manage technical skills, domains, and icon identifiers."
+          subtitle="Manage technical skills, domains, and Phosphor icon identifiers."
           data={skills}
           columns={columns}
           searchField="name"
@@ -158,81 +174,93 @@ export default function AdminSkillsView() {
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
         title={editingSkill ? `Edit: ${editingSkill.name}` : 'Add New Skill'}
-        subtitle="Update skill proficiency and icon metadata in Cloudflare D1."
+        subtitle="Update skill metadata and Phosphor icon preset in Cloudflare D1."
       >
         <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="space-y-1.5">
-            <label
-              htmlFor={nameId}
-              className="block text-xs font-semibold uppercase tracking-wider text-[#373D45] dark:text-[#C7CCD1]"
-            >
-              Skill Name
-            </label>
-            <input
-              id={nameId}
-              type="text"
-              required
-              value={formData.name}
-              onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-              placeholder="e.g. Unity 3D, React.js, Network Infrastructure"
-              className="w-full min-h-[44px] px-3.5 py-2 rounded-md bg-[#F6F4EF] dark:bg-[#111315] border border-[#141619]/20 dark:border-[#F3F2EE]/20 text-sm text-[#141619] dark:text-[#F3F2EE] focus:border-[#B83B14] dark:focus:border-[#E85D2F] transition-colors"
-            />
-          </div>
+          <TextInput
+            id={nameId}
+            label="Skill Name"
+            required
+            value={formData.name}
+            onChange={(e) => setFormData({ ...formData, name: e.currentTarget.value })}
+            placeholder="e.g. Unity 3D, React.js, Network Infrastructure"
+            styles={{ input: { minHeight: 44 } }}
+            classNames={{
+              label:
+                'text-xs font-semibold uppercase tracking-wider text-[#373D45] dark:text-[#C7CCD1] mb-1.5',
+              input:
+                'bg-[#F6F4EF] dark:bg-[#111315] border-[#141619]/20 dark:border-[#F3F2EE]/20 text-sm text-[#141619] dark:text-[#F3F2EE]',
+            }}
+          />
 
-          <div className="space-y-1.5">
-            <label
-              htmlFor={categoryId}
-              className="block text-xs font-semibold uppercase tracking-wider text-[#373D45] dark:text-[#C7CCD1]"
-            >
-              Domain Category
-            </label>
-            <select
-              id={categoryId}
-              value={formData.category}
-              onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-              className="w-full min-h-[44px] px-3.5 py-2 rounded-md bg-[#F6F4EF] dark:bg-[#111315] border border-[#141619]/20 dark:border-[#F3F2EE]/20 text-sm text-[#141619] dark:text-[#F3F2EE] focus:border-[#B83B14] dark:focus:border-[#E85D2F] transition-colors"
-            >
-              <option value="Game Dev & XR">Game Dev &amp; XR</option>
-              <option value="IT & Systems">IT &amp; Systems</option>
-              <option value="Multimedia & Design">Multimedia &amp; Design</option>
-              <option value="Professional & Team">Professional &amp; Team</option>
-            </select>
-          </div>
+          <Select
+            id={categoryId}
+            label="Domain Category"
+            allowDeselect={false}
+            value={formData.category}
+            onChange={(val) => setFormData({ ...formData, category: val || 'Game Dev & XR' })}
+            data={[
+              'Game Dev & XR',
+              'IT & Systems',
+              'Multimedia & Design',
+              'Professional & Team',
+            ]}
+            styles={{ input: { minHeight: 44 } }}
+            classNames={{
+              label:
+                'text-xs font-semibold uppercase tracking-wider text-[#373D45] dark:text-[#C7CCD1] mb-1.5',
+              input:
+                'bg-[#F6F4EF] dark:bg-[#111315] border-[#141619]/20 dark:border-[#F3F2EE]/20 text-sm text-[#141619] dark:text-[#F3F2EE]',
+            }}
+          />
 
-          <div className="space-y-1.5">
-            <label
-              htmlFor={iconId}
-              className="block text-xs font-semibold uppercase tracking-wider text-[#373D45] dark:text-[#C7CCD1]"
-            >
-              FontAwesome Icon Class
-            </label>
-            <input
-              id={iconId}
-              type="text"
-              required
-              value={formData.icon}
-              onChange={(e) => setFormData({ ...formData, icon: e.target.value })}
-              placeholder="fa-solid fa-code or fa-brands fa-unity"
-              className="w-full min-h-[44px] px-3.5 py-2 rounded-md bg-[#F6F4EF] dark:bg-[#111315] border border-[#141619]/20 dark:border-[#F3F2EE]/20 text-xs font-mono text-[#141619] dark:text-[#F3F2EE] focus:border-[#B83B14] dark:focus:border-[#E85D2F] transition-colors"
-            />
-          </div>
+          <Select
+            id={iconId}
+            label="Phosphor Icon (react-icons/pi)"
+            searchable
+            allowDeselect={false}
+            value={formData.icon}
+            onChange={(val) => setFormData({ ...formData, icon: val || 'pi:code' })}
+            data={iconOptions}
+            leftSection={
+              <AppSkillIcon
+                icon={formData.icon}
+                size={18}
+                className="text-[#A3320F] dark:text-[#F4784E]"
+              />
+            }
+            styles={{ input: { minHeight: 44 } }}
+            classNames={{
+              label:
+                'text-xs font-semibold uppercase tracking-wider text-[#373D45] dark:text-[#C7CCD1] mb-1.5',
+              input:
+                'bg-[#F6F4EF] dark:bg-[#111315] border-[#141619]/20 dark:border-[#F3F2EE]/20 text-sm font-mono text-[#141619] dark:text-[#F3F2EE]',
+            }}
+          />
 
-          <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#141619]/12 dark:border-[#F3F2EE]/12">
-            <button
+          <Group
+            justify="flex-end"
+            gap="sm"
+            className="pt-4 border-t border-[#141619]/12 dark:border-[#F3F2EE]/12"
+          >
+            <Button
               type="button"
+              variant="default"
               onClick={() => setIsModalOpen(false)}
-              className="min-h-[44px] px-4 rounded-md border border-[#141619]/15 dark:border-[#F3F2EE]/15 bg-[#F6F4EF] dark:bg-[#20242A] hover:bg-[#ECE8DF] dark:hover:bg-[#20242A]/80 text-sm font-medium text-[#373D45] dark:text-[#C7CCD1] transition-colors"
+              styles={{ root: { minHeight: 44 } }}
+              className="border-[#141619]/15 dark:border-[#F3F2EE]/15 bg-[#F6F4EF] dark:bg-[#20242A] hover:bg-[#ECE8DF] text-[#373D45] dark:text-[#C7CCD1]"
             >
               Cancel
-            </button>
-            <button
+            </Button>
+            <Button
               type="submit"
-              disabled={saving}
-              className="min-h-[44px] px-5 rounded-md bg-[#B83B14] hover:bg-[#9D300F] dark:bg-[#E85D2F] dark:hover:bg-[#F4784E] text-[#FFFFFF] dark:text-[#111315] text-sm font-semibold transition-colors disabled:opacity-60"
+              loading={saving}
+              styles={{ root: { minHeight: 44 } }}
+              className="bg-[#B83B14] hover:bg-[#9D300F] dark:bg-[#E85D2F] dark:hover:bg-[#F4784E] text-[#FFFFFF] dark:text-[#111315] font-semibold"
             >
               {saving ? 'Saving...' : editingSkill ? 'Update Skill' : 'Add Skill'}
-            </button>
-          </div>
+            </Button>
+          </Group>
         </form>
       </AppModal>
 

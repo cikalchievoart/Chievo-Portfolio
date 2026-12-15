@@ -1,4 +1,7 @@
+@layer theme, base, mantine, components, utilities;
 @import "tailwindcss";
+@import "@mantine/core/styles.layer.css";
+@import "@mantine/notifications/styles.layer.css";
 @source "../src/**/*.{js,jsx,ts,tsx}";
 @source "../app/**/*.{js,jsx,ts,tsx}";
 

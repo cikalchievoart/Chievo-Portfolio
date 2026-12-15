@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+import { Alert, Badge, Button, Paper, PasswordInput, TextInput } from '@mantine/core';
 import AppThemeToggle from '@presentation/shared/ui/AppThemeToggle';
 import {
   ArrowRightIcon,
@@ -15,7 +16,6 @@ export default function AdminLoginView() {
   const router = useRouter();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
@@ -60,11 +60,21 @@ export default function AdminLoginView() {
       </div>
 
       <main className="w-full max-w-md mx-auto my-8">
-        <div className="rounded-lg bg-[#FFFFFF] dark:bg-[#181B1F] border border-[#141619]/15 dark:border-[#F3F2EE]/15 p-6 sm:p-8 shadow-sm">
+        <Paper
+          withBorder
+          radius="md"
+          shadow="sm"
+          className="bg-[#FFFFFF] dark:bg-[#181B1F] border-[#141619]/15 dark:border-[#F3F2EE]/15 p-6 sm:p-8"
+        >
           <div className="mb-7 space-y-2">
-            <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-[#ECE8DF] dark:bg-[#20242A] text-[11px] font-mono uppercase tracking-wider text-[#A3320F] dark:text-[#F4784E]">
-              <span>Portfolio Admin</span>
-            </div>
+            <Badge
+              variant="light"
+              color="terracotta"
+              radius="sm"
+              className="font-mono text-[11px] uppercase tracking-wider bg-[#ECE8DF] dark:bg-[#20242A] text-[#A3320F] dark:text-[#F4784E]"
+            >
+              Portfolio Admin
+            </Badge>
             <h1 className="text-2xl font-bold tracking-tight text-[#141619] dark:text-[#F3F2EE]">
               Sign in to Dashboard
             </h1>
@@ -74,82 +84,77 @@ export default function AdminLoginView() {
           </div>
 
           {error && (
-            <div
+            <Alert
               role="alert"
-              className="mb-6 flex items-start gap-2.5 p-3.5 rounded-md border border-[#B91C1C]/30 bg-[#FEE2E2]/70 dark:bg-[#7F1D1D]/30 text-[#991B1B] dark:text-[#FCA5A5] text-sm"
+              variant="light"
+              color="red"
+              radius="md"
+              icon={<AlertTriangleIcon className="w-4 h-4 shrink-0" />}
+              className="mb-6 border border-[#B91C1C]/30 bg-[#FEE2E2]/70 dark:bg-[#7F1D1D]/30 text-[#991B1B] dark:text-[#FCA5A5]"
             >
-              <AlertTriangleIcon className="w-4 h-4 shrink-0 mt-0.5" />
-              <span>{error}</span>
-            </div>
+              {error}
+            </Alert>
           )}
 
           <form onSubmit={handleSubmit} className="space-y-5">
-            <div className="space-y-1.5">
-              <label
-                htmlFor="admin-email"
-                className="block text-xs font-semibold uppercase tracking-wider text-[#373D45] dark:text-[#C7CCD1]"
-              >
-                Email Address
-              </label>
-              <input
-                id="admin-email"
-                type="email"
-                name="email"
-                autoComplete="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="admin@cikalchievo.my.id"
-                className="w-full min-h-[44px] px-3.5 py-2.5 rounded-md bg-[#F6F4EF] dark:bg-[#111315] border border-[#141619]/20 dark:border-[#F3F2EE]/20 text-sm text-[#141619] dark:text-[#F3F2EE] placeholder-[#525A65] dark:placeholder-[#9AA2AC] focus:border-[#B83B14] dark:focus:border-[#E85D2F] transition-colors"
-              />
-            </div>
+            <TextInput
+              id="admin-email"
+              label="Email Address"
+              type="email"
+              name="email"
+              autoComplete="email"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.currentTarget.value)}
+              placeholder="admin@cikalchievo.my.id"
+              styles={{ input: { minHeight: 44 } }}
+              classNames={{
+                label:
+                  'text-xs font-semibold uppercase tracking-wider text-[#373D45] dark:text-[#C7CCD1] mb-1.5',
+                input:
+                  'bg-[#F6F4EF] dark:bg-[#111315] border-[#141619]/20 dark:border-[#F3F2EE]/20 text-sm text-[#141619] dark:text-[#F3F2EE] placeholder:text-[#525A65] dark:placeholder:text-[#9AA2AC]',
+              }}
+            />
 
-            <div className="space-y-1.5">
-              <label
-                htmlFor="admin-password"
-                className="block text-xs font-semibold uppercase tracking-wider text-[#373D45] dark:text-[#C7CCD1]"
-              >
-                Password
-              </label>
-              <div className="relative">
-                <input
-                  id="admin-password"
-                  type={showPassword ? 'text' : 'password'}
-                  name="password"
-                  autoComplete="current-password"
-                  required
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Enter your password"
-                  className="w-full min-h-[44px] pl-3.5 pr-12 py-2.5 rounded-md bg-[#F6F4EF] dark:bg-[#111315] border border-[#141619]/20 dark:border-[#F3F2EE]/20 text-sm text-[#141619] dark:text-[#F3F2EE] placeholder-[#525A65] dark:placeholder-[#9AA2AC] focus:border-[#B83B14] dark:focus:border-[#E85D2F] transition-colors"
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword((prev) => !prev)}
-                  aria-label={showPassword ? 'Hide password' : 'Show password'}
-                  className="absolute right-0 top-0 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-r-md text-[#525A65] dark:text-[#9AA2AC] hover:text-[#141619] dark:hover:text-[#F3F2EE] transition-colors"
-                >
-                  {showPassword ? <EyeOffIcon className="w-4 h-4" /> : <EyeIcon className="w-4 h-4" />}
-                </button>
-              </div>
-            </div>
+            <PasswordInput
+              id="admin-password"
+              label="Password"
+              name="password"
+              autoComplete="current-password"
+              required
+              value={password}
+              onChange={(e) => setPassword(e.currentTarget.value)}
+              placeholder="Enter your password"
+              visibilityToggleIcon={({ reveal }) =>
+                reveal ? <EyeOffIcon className="w-4 h-4" /> : <EyeIcon className="w-4 h-4" />
+              }
+              visibilityToggleButtonProps={{
+                'aria-label': 'Toggle password visibility',
+                style: { minWidth: 44, minHeight: 44 },
+              }}
+              styles={{ input: { minHeight: 44 } }}
+              classNames={{
+                label:
+                  'text-xs font-semibold uppercase tracking-wider text-[#373D45] dark:text-[#C7CCD1] mb-1.5',
+                input:
+                  'bg-[#F6F4EF] dark:bg-[#111315] border-[#141619]/20 dark:border-[#F3F2EE]/20 text-sm text-[#141619] dark:text-[#F3F2EE]',
+                innerInput:
+                  'text-[#141619] dark:text-[#F3F2EE] placeholder:text-[#525A65] dark:placeholder:text-[#9AA2AC]',
+              }}
+            />
 
-            <button
+            <Button
               type="submit"
-              disabled={loading}
-              className="w-full min-h-[44px] px-4 py-2.5 rounded-md bg-[#B83B14] hover:bg-[#9D300F] dark:bg-[#E85D2F] dark:hover:bg-[#F4784E] text-[#FFFFFF] dark:text-[#111315] text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors disabled:opacity-60"
+              fullWidth
+              loading={loading}
+              rightSection={!loading ? <ArrowRightIcon className="w-4 h-4" /> : undefined}
+              styles={{ root: { minHeight: 44 } }}
+              className="bg-[#B83B14] hover:bg-[#9D300F] dark:bg-[#E85D2F] dark:hover:bg-[#F4784E] text-[#FFFFFF] dark:text-[#111315] text-sm font-semibold"
             >
-              {loading ? (
-                <span>Signing in...</span>
-              ) : (
-                <>
-                  <span>Sign in</span>
-                  <ArrowRightIcon className="w-4 h-4" />
-                </>
-              )}
-            </button>
+              {loading ? 'Signing in...' : 'Sign in'}
+            </Button>
           </form>
-        </div>
+        </Paper>
       </main>
 
       <footer className="w-full max-w-5xl mx-auto text-center text-xs font-mono text-[#525A65] dark:text-[#9AA2AC]">

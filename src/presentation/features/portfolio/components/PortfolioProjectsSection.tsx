@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import { PiCaretDown } from 'react-icons/pi';
 import type { Project } from '@domain/entities/Project';
 import { ProjectOrderingDomainService } from '@domain/services/ProjectOrderingDomainService';
 import PortfolioImageModal from './PortfolioImageModal';
@@ -277,8 +278,9 @@ export default function PortfolioProjectsSection({ items }: PortfolioProjectsSec
               <span>
                 {showAll ? 'Show Fewer Projects' : `Show All ${filteredProjects.length} Projects`}
               </span>
-              <i
-                className={`fa-solid fa-chevron-down text-xs transition-transform duration-200 ${
+              <PiCaretDown
+                size={15}
+                className={`transition-transform duration-200 ${
                   showAll ? 'rotate-180' : 'rotate-0'
                 }`}
                 aria-hidden="true"
