@@ -1,5 +1,4 @@
-import { NextResponse } from 'next/server';
-import { revalidateTag } from 'next/cache';
+import { createSystemContainer } from '@composition/SystemContainer';
 
 /**
  * @swagger
@@ -15,22 +14,5 @@ import { revalidateTag } from 'next/cache';
  *         description: Tag revalidated successfully
  */
 export async function POST(request: Request) {
-  try {
-    const { searchParams } = new URL(request.url);
-    const tag = searchParams.get('tag');
-
-    if (!tag) {
-      return NextResponse.json({ error: 'Missing tag parameter' }, { status: 400 });
-    }
-
-    revalidateTag(tag);
-
-    return NextResponse.json({
-      revalidated: true,
-      tag,
-      now: Date.now(),
-    });
-  } catch (err) {
-    return NextResponse.json({ error: 'Revalidation failed' }, { status: 500 });
-  }
+  return createSystemContainer().systemController.revalidate(request);
 }

@@ -1,9 +1,9 @@
-import { getApiDocs } from '@/lib/swagger';
-import SwaggerViewer from '@/components/SwaggerViewer';
-import ThemeToggle from '@/components/ThemeToggle';
+import { getApiDocs } from '@infrastructure/openapi/SwaggerSpecBuilder';
+import ApiDocsSwaggerViewer from '@presentation/features/api-docs/components/ApiDocsSwaggerViewer';
+import AppThemeToggle from '@presentation/shared/ui/AppThemeToggle';
 import Link from 'next/link';
 import { Metadata } from 'next';
-import { ArrowRightIcon } from '@/components/ui/icons';
+import { ArrowRightIcon } from '@presentation/shared/ui/AppIcons';
 
 export const metadata: Metadata = {
   title: 'API Documentation | Chievo Portfolio',
@@ -30,7 +30,7 @@ export default async function ApiDocPage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            <ThemeToggle variant="segmented" />
+            <AppThemeToggle variant="segmented" />
             <Link
               href="/admin/dashboard"
               className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-md bg-[#FFFFFF] dark:bg-[#181B1F] hover:bg-[#ECE8DF] dark:hover:bg-[#20242A] border border-[#141619]/15 dark:border-[#F3F2EE]/15 text-xs font-semibold text-[#141619] dark:text-[#F3F2EE] transition-colors"
@@ -48,7 +48,7 @@ export default async function ApiDocPage() {
         </header>
 
         <section>
-          <SwaggerViewer spec={spec} />
+          <ApiDocsSwaggerViewer spec={spec} />
         </section>
       </div>
     </main>

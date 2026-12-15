@@ -1,8 +1,5 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { getDb } from '@/db';
-import * as schema from '@/db/schema';
-import { eq, desc, asc } from 'drizzle-orm';
-import { projectsData } from '@/data/portfolioData';
+import { NextRequest } from 'next/server';
+import { createPortfolioContainer } from '@composition/PortfolioContainer';
 
 /**
  * @swagger
@@ -170,174 +167,18 @@ import { projectsData } from '@/data/portfolioData';
  *         description: Project ID required
  */
 
-function isGameProject(p: any): boolean {
-  const title = (p.title || '').toLowerCase();
-  const tags = (Array.isArray(p.tags) ? p.tags : []).map((t: string) => t.toLowerCase());
-  return (
-    title.startsWith('game') ||
-    title.includes('vr') ||
-    title.includes('simulator') ||
-    tags.some((t: string) => t.includes('game') || t.includes('virtual reality') || t.includes('unity') || t.includes('simulation'))
-  );
-}
-
-function parseImages(imgField: any, singleUrl?: string, defaultFallback: string[] = []): string[] {
-  if (Array.isArray(imgField) && imgField.length > 0) return imgField;
-  if (typeof imgField === 'string' && imgField.trim()) {
-    try {
-      const parsed = JSON.parse(imgField);
-      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-    } catch {
-      if (imgField.includes(',')) {
-        return imgField.split(',').map((s) => s.trim()).filter(Boolean);
-      }
-      return [imgField.trim()];
-    }
-  }
-  if (defaultFallback && defaultFallback.length > 0) return defaultFallback;
-  if (singleUrl) return [singleUrl];
-  return ['/images/mahakarya1.png'];
-}
-
 export async function GET() {
-  try {
-    const db = getDb();
-    const rows = await db.select().from(schema.projects).orderBy(asc(schema.projects.order));
-
-    if (rows && rows.length > 0) {
-      const data = rows.map((r) => {
-        const staticMatch = projectsData.find((p) => p.id === r.id || p.title.toLowerCase() === r.title.toLowerCase());
-        const resolvedImages = parseImages(r.images, r.imageUrl, staticMatch?.images);
-
-        return {
-          id: r.id,
-          title: r.title,
-          fullDescription: r.description,
-          tags: Array.isArray(r.techStack) ? r.techStack : JSON.parse((r.techStack as any) || '[]'),
-          images: resolvedImages,
-          linkUrl: r.demoUrl || r.githubUrl || staticMatch?.linkUrl || undefined,
-          embedUrl: r.demoUrl || staticMatch?.embedUrl || undefined,
-          modalType: (staticMatch?.modalType || 'youtube') as any,
-          featured: r.featured,
-          order: r.order,
-        };
-      }).sort((a, b) => {
-        const aGame = isGameProject(a);
-        const bGame = isGameProject(b);
-        if (aGame && !bGame) return -1;
-        if (!aGame && bGame) return 1;
-        return (a.order ?? 0) - (b.order ?? 0);
-      });
-
-      return NextResponse.json({ success: true, data });
-    }
-
-    // Default static fallback if database is not yet seeded
-    const fallbackSorted = [...projectsData].sort((a, b) => {
-      const aGame = isGameProject(a);
-      const bGame = isGameProject(b);
-      if (aGame && !bGame) return -1;
-      if (!aGame && bGame) return 1;
-      return 0;
-    });
-    return NextResponse.json({ success: true, data: fallbackSorted });
-  } catch (error) {
-    console.error('Projects GET error:', error);
-    return NextResponse.json({ success: true, data: projectsData });
-  }
+  return createPortfolioContainer().projectController.list();
 }
 
 export async function POST(req: NextRequest) {
-  try {
-    const db = getDb();
-    const body = await req.json();
-
-    const id = body.id || crypto.randomUUID();
-    const title = body.title || 'Untitled Project';
-    const slug = (body.title || 'project').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') + '-' + Date.now().toString(36);
-    const description = body.fullDescription || body.description || '';
-    const techStack = Array.isArray(body.tags) ? body.tags : (body.tags ? body.tags.split(',').map((t: string) => t.trim()) : ['General']);
-    const imagesList = Array.isArray(body.images) && body.images.length > 0
-      ? body.images
-      : (body.imageUrl ? [body.imageUrl] : ['/images/mahakarya1.png']);
-    const imageUrl = imagesList[0];
-    const demoUrl = body.linkUrl || body.embedUrl || null;
-
-    await db.insert(schema.projects).values({
-      id,
-      title,
-      slug,
-      description,
-      details: description,
-      techStack,
-      imageUrl,
-      images: imagesList,
-      demoUrl,
-      githubUrl: null,
-      featured: Boolean(body.featured),
-      order: body.order || 0,
-    });
-
-    return NextResponse.json({ success: true, message: 'Project created in D1', id }, { status: 201 });
-  } catch (error) {
-    console.error('Projects POST error:', error);
-    return NextResponse.json({ error: error instanceof Error ? error.message : 'Failed to create project' }, { status: 500 });
-  }
+  return createPortfolioContainer().projectController.create(req);
 }
 
 export async function PUT(req: NextRequest) {
-  try {
-    const db = getDb();
-    const body = await req.json();
-    const { id, title, fullDescription, description, tags, imageUrl, images, linkUrl, embedUrl, featured, order } = body;
-
-    if (!id) {
-      return NextResponse.json({ error: 'Project ID is required for update' }, { status: 400 });
-    }
-
-    const techStack = Array.isArray(tags) ? tags : (tags ? tags.split(',').map((t: string) => t.trim()) : undefined);
-    const imagesList = Array.isArray(images) && images.length > 0
-      ? images
-      : (imageUrl ? [imageUrl] : undefined);
-    const coverUrl = imagesList ? imagesList[0] : imageUrl;
-
-    await db.update(schema.projects)
-      .set({
-        title: title || undefined,
-        description: fullDescription || description || undefined,
-        details: fullDescription || description || undefined,
-        techStack: techStack || undefined,
-        imageUrl: coverUrl || undefined,
-        images: imagesList || undefined,
-        demoUrl: linkUrl || embedUrl || undefined,
-        featured: typeof featured === 'boolean' ? featured : undefined,
-        order: typeof order === 'number' ? order : undefined,
-        updatedAt: new Date().toISOString(),
-      })
-      .where(eq(schema.projects.id, id));
-
-    return NextResponse.json({ success: true, message: 'Project updated successfully in D1' });
-  } catch (error) {
-    console.error('Projects PUT error:', error);
-    return NextResponse.json({ error: error instanceof Error ? error.message : 'Failed to update project' }, { status: 500 });
-  }
+  return createPortfolioContainer().projectController.update(req);
 }
 
 export async function DELETE(req: NextRequest) {
-  try {
-    const db = getDb();
-    const { searchParams } = new URL(req.url);
-    const id = searchParams.get('id');
-
-    if (!id) {
-      return NextResponse.json({ error: 'Project ID is required' }, { status: 400 });
-    }
-
-    await db.delete(schema.projects).where(eq(schema.projects.id, id));
-
-    return NextResponse.json({ success: true, message: 'Project deleted from D1' });
-  } catch (error) {
-    console.error('Projects DELETE error:', error);
-    return NextResponse.json({ error: error instanceof Error ? error.message : 'Failed to delete project' }, { status: 500 });
-  }
+  return createPortfolioContainer().projectController.remove(req);
 }

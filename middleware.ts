@@ -1,40 +1,44 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
-import { verifyJWTToken } from '@/lib/auth';
+import { JoseTokenService } from '@infrastructure/security/JoseTokenService';
+import { HttpAuthContext } from '@presentation/http/HttpAuthContext';
+
+const tokenService = new JoseTokenService();
+
+const PROTECTED_API_PREFIXES = [
+  '/api/projects',
+  '/api/gallery',
+  '/api/skills',
+  '/api/experience',
+  '/api/profile',
+  '/api/upload',
+  '/api/db/seed',
+  '/api/revalidate',
+];
 
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  // 1. Guard /admin/dashboard protected pages
   if (pathname.startsWith('/admin/dashboard')) {
     const token = request.cookies.get('jwt_token')?.value;
 
     if (!token) {
-      const loginUrl = new URL('/admin/login', request.url);
-      return NextResponse.redirect(loginUrl);
+      return NextResponse.redirect(new URL('/admin/login', request.url));
     }
 
-    const payload = await verifyJWTToken(token);
+    const payload = await tokenService.verify(token);
     if (!payload) {
-      const loginUrl = new URL('/admin/login', request.url);
-      return NextResponse.redirect(loginUrl);
+      return NextResponse.redirect(new URL('/admin/login', request.url));
     }
   }
 
-  // 2. Guard protected API mutations (POST, PUT, DELETE)
-  const isProtectedApi = ['/api/projects', '/api/gallery', '/api/skills', '/api/experience', '/api/upload', '/api/db/seed'].some(route => 
+  const isProtectedApi = PROTECTED_API_PREFIXES.some((route) =>
     pathname.startsWith(route)
   );
-
   const isMutation = ['POST', 'PUT', 'DELETE'].includes(request.method);
 
   if (isProtectedApi && isMutation) {
-    const authHeader = request.headers.get('authorization');
-    const cookieToken = request.cookies.get('jwt_token')?.value;
-    
-    const token = authHeader?.startsWith('Bearer ') 
-      ? authHeader.substring(7) 
-      : cookieToken;
+    const token = HttpAuthContext.extractTokenFromRequest(request);
 
     if (!token) {
       return NextResponse.json(
@@ -43,7 +47,7 @@ export async function middleware(request: NextRequest) {
       );
     }
 
-    const payload = await verifyJWTToken(token);
+    const payload = await tokenService.verify(token);
     if (!payload) {
       return NextResponse.json(
         { error: 'Unauthorized: Invalid or expired token' },
@@ -56,5 +60,19 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/admin/dashboard/:path*', '/api/projects/:path*', '/api/gallery/:path*', '/api/skills/:path*', '/api/experience/:path*', '/api/upload/:path*', '/api/upload', '/api/db/seed/:path*', '/api/db/seed'],
+  matcher: [
+    '/admin/dashboard/:path*',
+    '/api/projects/:path*',
+    '/api/gallery/:path*',
+    '/api/skills/:path*',
+    '/api/experience/:path*',
+    '/api/profile/:path*',
+    '/api/profile',
+    '/api/upload/:path*',
+    '/api/upload',
+    '/api/db/seed/:path*',
+    '/api/db/seed',
+    '/api/revalidate/:path*',
+    '/api/revalidate',
+  ],
 };

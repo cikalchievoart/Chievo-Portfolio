@@ -6,6 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "arch:check": "node scripts/check-architecture-boundaries.mjs",
     "db:generate": "drizzle-kit generate",
     "db:push": "drizzle-kit push"
   },
@@ -34,8 +38,10 @@
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.4",
     "@types/swagger-ui-react": "^5.18.0",
+    "@vitejs/plugin-react": "^6.3.1",
     "drizzle-kit": "^0.31.10",
     "typescript": "5.8.2",
+    "vitest": "^5.1.2",
     "wrangler": "^4.123.0"
   }
 }

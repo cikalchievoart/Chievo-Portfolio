@@ -39,8 +39,7 @@ npm-debug.log*
 /.docs/**
 AGENTS.md
 CHANGELOG.md
-design.md
-DESIGN.md
+/DESIGN.md
 progress.md
 skill-locks.json
 

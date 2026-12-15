@@ -1,8 +1,5 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { getDb } from '@/db';
-import * as schema from '@/db/schema';
-import { eq, asc } from 'drizzle-orm';
-import { experienceData } from '@/data/portfolioData';
+import { NextRequest } from 'next/server';
+import { createPortfolioContainer } from '@composition/PortfolioContainer';
 
 /**
  * @swagger
@@ -160,119 +157,17 @@ import { experienceData } from '@/data/portfolioData';
  */
 
 export async function GET() {
-  try {
-    const db = getDb();
-    const rows = await db.select().from(schema.experiences).orderBy(asc(schema.experiences.order));
-
-    if (rows && rows.length > 0) {
-      const data = rows.map((r) => ({
-        id: r.id,
-        company: r.company,
-        role: r.role,
-        type: 'Full-time',
-        period: r.period,
-        duration: '1 yr',
-        location: r.description.includes('·') ? r.description.split('·')[1].trim() : 'Batam, ID',
-        details: Array.isArray(r.achievements) ? r.achievements : JSON.parse((r.achievements as any) || '[]'),
-        skills: ['Unity 3D', 'C#'],
-      }));
-      return NextResponse.json({ success: true, data });
-    }
-
-    return NextResponse.json({ success: true, data: experienceData });
-  } catch (error) {
-    console.error('Experience GET error:', error);
-    return NextResponse.json({ success: true, data: experienceData });
-  }
+  return createPortfolioContainer().experienceController.list();
 }
 
 export async function POST(req: NextRequest) {
-  try {
-    const db = getDb();
-    const body = await req.json();
-
-    const id = body.id || crypto.randomUUID();
-    const role = body.role || 'Software Engineer';
-    const company = body.company || 'Tech Studio';
-    const period = body.period || '2025 - Present';
-    const description = body.description || `${body.type || 'Full-time'} · ${body.location || 'Batam, ID'}`;
-    const achievements = Array.isArray(body.details)
-      ? body.details
-      : Array.isArray(body.achievements)
-      ? body.achievements
-      : (body.details ? String(body.details).split('\n').map((d: string) => d.trim()).filter(Boolean) : []);
-
-    if (!role || !company || !period) {
-      return NextResponse.json({ error: 'Role, company, and period are required' }, { status: 400 });
-    }
-
-    await db.insert(schema.experiences).values({
-      id,
-      role,
-      company,
-      period,
-      description,
-      achievements,
-      order: typeof body.order === 'number' ? body.order : 0,
-    });
-
-    return NextResponse.json({ success: true, message: 'Experience created in D1', id }, { status: 201 });
-  } catch (error) {
-    console.error('Experience POST error:', error);
-    return NextResponse.json({ error: error instanceof Error ? error.message : 'Failed to create experience' }, { status: 500 });
-  }
+  return createPortfolioContainer().experienceController.create(req);
 }
 
 export async function PUT(req: NextRequest) {
-  try {
-    const db = getDb();
-    const body = await req.json();
-
-    if (!body.id) {
-      return NextResponse.json({ error: 'Experience ID is required' }, { status: 400 });
-    }
-
-    const description = body.description || `${body.type || 'Full-time'} · ${body.location || 'Batam, ID'}`;
-    const achievements = Array.isArray(body.details)
-      ? body.details
-      : Array.isArray(body.achievements)
-      ? body.achievements
-      : (body.details ? String(body.details).split('\n').map((d: string) => d.trim()).filter(Boolean) : []);
-
-    await db
-      .update(schema.experiences)
-      .set({
-        role: body.role || undefined,
-        company: body.company || undefined,
-        period: body.period || undefined,
-        description,
-        achievements,
-        order: typeof body.order === 'number' ? body.order : undefined,
-      })
-      .where(eq(schema.experiences.id, body.id));
-
-    return NextResponse.json({ success: true, message: 'Experience updated in D1' });
-  } catch (error) {
-    console.error('Experience PUT error:', error);
-    return NextResponse.json({ error: error instanceof Error ? error.message : 'Failed to update experience' }, { status: 500 });
-  }
+  return createPortfolioContainer().experienceController.update(req);
 }
 
 export async function DELETE(req: NextRequest) {
-  try {
-    const db = getDb();
-    const { searchParams } = new URL(req.url);
-    const id = searchParams.get('id');
-
-    if (!id) {
-      return NextResponse.json({ error: 'Experience ID is required' }, { status: 400 });
-    }
-
-    await db.delete(schema.experiences).where(eq(schema.experiences.id, id));
-
-    return NextResponse.json({ success: true, message: 'Experience deleted from D1' });
-  } catch (error) {
-    console.error('Experience DELETE error:', error);
-    return NextResponse.json({ error: error instanceof Error ? error.message : 'Failed to delete experience' }, { status: 500 });
-  }
+  return createPortfolioContainer().experienceController.remove(req);
 }

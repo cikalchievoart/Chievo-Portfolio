@@ -1,31 +1,19 @@
 import React from "react";
-import Header from "@/components/Header";
-import Hero from "@/components/Hero";
-import Projects from "@/components/Projects";
-import Skills from "@/components/Skills";
-import Experience from "@/components/Experience";
-import Gallery from "@/components/Gallery";
-import Contact from "@/components/Contact";
-import Footer from "@/components/Footer";
-import {
-  getDynamicProjects,
-  getDynamicGallery,
-  getDynamicSkills,
-  getDynamicExperiences,
-  getDynamicProfile,
-} from "@/lib/data-fetcher";
+import PortfolioHeader from "@presentation/features/portfolio/components/PortfolioHeader";
+import PortfolioHero from "@presentation/features/portfolio/components/PortfolioHero";
+import PortfolioProjectsSection from "@presentation/features/portfolio/components/PortfolioProjectsSection";
+import PortfolioSkillsSection from "@presentation/features/portfolio/components/PortfolioSkillsSection";
+import PortfolioExperienceSection from "@presentation/features/portfolio/components/PortfolioExperienceSection";
+import PortfolioGallerySection from "@presentation/features/portfolio/components/PortfolioGallerySection";
+import PortfolioContactSection from "@presentation/features/portfolio/components/PortfolioContactSection";
+import PortfolioFooter from "@presentation/features/portfolio/components/PortfolioFooter";
+import { createPortfolioContainer } from "@composition/PortfolioContainer";
 
-// Next.js ISR: Revalidate page periodically & on revalidateTag triggers
 export const revalidate = 60;
 
 export default async function Home() {
-  const [projects, gallery, skills, experiences, profile] = await Promise.all([
-    getDynamicProjects(),
-    getDynamicGallery(),
-    getDynamicSkills(),
-    getDynamicExperiences(),
-    getDynamicProfile(),
-  ]);
+  const { projects, gallery, skills, experiences, profile } =
+    await createPortfolioContainer().overviewUseCase.execute();
 
   return (
     <>
@@ -35,16 +23,16 @@ export default async function Home() {
       >
         Skip to main content
       </a>
-      <Header />
+      <PortfolioHeader />
       <main id="main-content" tabIndex={-1}>
-        <Hero profile={profile} projectCount={projects.length} />
-        <Projects items={projects} />
-        <Skills items={skills} />
-        <Experience items={experiences} />
-        <Gallery items={gallery} />
-        <Contact />
+        <PortfolioHero profile={profile} projectCount={projects.length} />
+        <PortfolioProjectsSection items={projects} />
+        <PortfolioSkillsSection items={skills} />
+        <PortfolioExperienceSection items={experiences} />
+        <PortfolioGallerySection items={gallery} />
+        <PortfolioContactSection />
       </main>
-      <Footer />
+      <PortfolioFooter />
     </>
   );
 }

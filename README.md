@@ -1,18 +1,18 @@
 <div align="center">
 
-# Cikal Chievo Arment — Personal Portfolio & Edge Studio CMS
+# Cikal Chievo Arment — Personal Portfolio & Studio CMS
 
-**Interactive Web Portfolio, Edge CMS & Engineering Showcase**  
-*Fusing Physical Sensors, VR Game Logic, Cloudflare Edge Infrastructure, and Modern Web Systems*
+**Interactive Web Portfolio, Admin CMS & Engineering Showcase**  
+*Built with Next.js 15 App Router, Clean Architecture, Drizzle ORM, Cloudflare D1/R2, and Vitest*
 
-[![Next.js](https://img.shields.io/badge/Next.js-15.3-black?style=for-the-badge&logo=next.js&logoColor=white)](https://nextjs.org/)
+[![Next.js](https://img.shields.io/badge/Next.js-15-black?style=for-the-badge&logo=next.js&logoColor=white)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19.1-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4.3-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
+[![Drizzle ORM](https://img.shields.io/badge/Drizzle_ORM-0.45-C5F74F?style=for-the-badge&logo=drizzle&logoColor=black)](https://orm.drizzle.team/)
+[![Vitest](https://img.shields.io/badge/Vitest-5.1-6E9F18?style=for-the-badge&logo=vitest&logoColor=white)](https://vitest.dev/)
 [![Cloudflare D1](https://img.shields.io/badge/Cloudflare_D1-SQLite_Edge-F38020?style=for-the-badge&logo=cloudflare&logoColor=white)](https://developers.cloudflare.com/d1/)
 [![Cloudflare R2](https://img.shields.io/badge/Cloudflare_R2-Object_Storage-F38020?style=for-the-badge&logo=cloudflare&logoColor=white)](https://developers.cloudflare.com/r2/)
-[![Drizzle ORM](https://img.shields.io/badge/Drizzle_ORM-0.45-C5F74F?style=for-the-badge&logo=drizzle&logoColor=black)](https://orm.drizzle.team/)
-[![Swagger OpenAPI](https://img.shields.io/badge/OpenAPI_3.0-Swagger_UI-85EA2D?style=for-the-badge&logo=swagger&logoColor=black)](https://swagger.io/)
 
 </div>
 
@@ -20,65 +20,82 @@
 
 ## Overview
 
-This repository houses the official personal portfolio and edge-powered content management system (CMS) of **Cikal Chievo Arment** — a Multimedia Engineering Technology graduate, VR Game Programmer, and IT Systems Engineer based in Batam, Indonesia.
+This repository contains the personal portfolio, content management dashboard, and REST API of **Cikal Chievo Arment** — an IT & Multimedia Engineer, VR Game Programmer, and Systems Technician based in Batam, Indonesia.
 
-Built with **Next.js 15 (App Router)**, **React 19**, and **strict TypeScript**, the application combines a **Precision Dark-Tech / Swiss Kinetic** aesthetic with high-performance interactive elements, an anti-spam **CAPTCHA-protected email contact terminal**, an **anti-AI-slop double-bezel Admin CMS**, **real-time visitor analytics graphics**, and **Cloudflare D1 / R2 edge persistence**.
+The codebase follows a **Clean Architecture** layout under `src/` with strict dependency boundaries enforced automatically by `npm run arch:check`, thin Next.js App Router entrypoints under `app/`, hybrid **Cloudflare D1 / LibSQL** persistence via Drizzle ORM, **Cloudflare R2** media storage, an **HMAC-signed SVG CAPTCHA** contact flow, and **OpenAPI 3.0** documentation.
 
 ---
 
 ## Key Features
 
-### 1. Public Portfolio Experience
-- **Floating Dynamic Island Header (`Header.tsx`)**: Detached glassmorphic pill navbar with backdrop blur, active section scrollspy, mobile drawer, and quick theme toggle.
-- **Tactile Kinetic Hero (`Hero.tsx` & `InteractiveTitle.tsx`)**: Cursor-reactive particle network canvas with proximity spring physics, rotating headline roles, double-bezel profile avatar, and magnetic CTA.
-- **Asymmetric Bento Projects Showcase (`Projects.tsx`)**: High-density interactive project catalog with spotlight cursor-hover effects, image carousels, category filtering, and high-definition video modal.
-- **Dynamic Skills Matrix (`Skills.tsx`)**: Filterable catalog of 22+ technical disciplines (Game Dev, IT Systems, Multimedia, Professional Leadership).
-- **Mission Timeline & Milestones (`Experience.tsx`)**: Vertical glowing circuit rail tracking education, certifications, and career experience.
-- **Exhibition Gallery (`Gallery.tsx` & `ImageModal.tsx`)**: Expo showcases (INTI Gamecomm, Polibatam Expo) with keyboard-navigable fullscreen lightbox viewer (`ESC`, `←`, `→`).
-- **CAPTCHA-Protected Contact Terminal (`Contact.tsx`, `/api/captcha` & `/api/contact`)**: In-memory IP rate limiting, bot-trapping honeypot, stateless HMAC-signed SVG CAPTCHA verification, and Nodemailer dispatch.
-- **Dual Theme Engine (`ThemeToggle.tsx` & `ThemeProvider.tsx`)**: Seamless Dark / Light / System preferences powered by `next-themes` with zero hydration flash.
+### 1. Public Portfolio (`/`)
+- **Responsive Navigation (`PortfolioHeader.tsx`)**: Desktop section navigation and accessible mobile drawer with quick Light / Dark / System theme switching (`AppThemeToggle.tsx`).
+- **Hero & Identity (`PortfolioHero.tsx`, `PortfolioInteractiveTitle.tsx`)**: Rotating role headline, portrait showcase, summary metrics, and direct navigation to projects and contact.
+- **Projects Catalog (`PortfolioProjectsSection.tsx`, `PortfolioProjectCard.tsx`, `PortfolioProjectModal.tsx`)**: Filterable showcase with multi-image slide carousels, fullscreen lightbox (`PortfolioImageModal.tsx`), and YouTube/Drive/text detail modals.
+- **Skills Matrix (`PortfolioSkillsSection.tsx`)**: Domain-filtered skill cards covering Game Dev & XR, IT & Systems, Multimedia & Design, and Professional & Team.
+- **Experience & Exhibition Gallery (`PortfolioExperienceSection.tsx`, `PortfolioGallerySection.tsx`)**: Career timeline entries and multi-photo event showcases with keyboard-accessible lightbox controls.
+- **CAPTCHA Contact Form (`PortfolioContactSection.tsx`, `PortfolioCaptchaField.tsx`)**: IP rate limiting, honeypot field, single-use HMAC-SHA256 SVG CAPTCHA (`/api/captcha`), and styled HTML SMTP email delivery (`/api/contact`).
 
-### 2. Studio Operations Center & Admin CMS (`/admin/dashboard`)
-- **Anti-AI-Slop Double-Bezel Design**: Linear-inspired hardware aesthetic utilizing `shadcn/ui` and `21st.dev` design principles with razor-sharp SVG vector iconography.
-- **100% Real Visitor Analytics & Telemetry Graphics (`AnalyticsChart.tsx`)**:
-  - Live background telemetry tracker (`AnalyticsTracker.tsx` & `/api/analytics/track`).
-  - Strict 100% real database querying with zero mockups/fallbacks (`/api/analytics/stats`).
-  - Interactive SVG smooth area chart with spline curves, gradient fills, and hover tooltips.
-  - Telemetry breakdown cards: Device distribution (Desktop / Mobile / Tablet), Traffic Referrers, and Geographic Origin.
-  - Auto-refreshing 30-second live polling with manual refresh control.
-- **Profile & About Studio (`/admin/dashboard/profile`)**: Live split-screen Markdown and bio preview editor with one-click Cloudflare D1 synchronization.
-- **Projects CRUD Manager (`/admin/dashboard/projects`)**: Full create, read, update, and delete manager with category filters and multi-image uploads.
-- **Work Experience Manager (`/admin/dashboard/experience`)**: Add and edit career milestones and achievements.
-- **Exhibition Gallery Curator (`/admin/dashboard/gallery`)**: Manage high-resolution project captures and artwork.
-- **Skills Matrix Editor (`/admin/dashboard/skills`)**: Manage proficiency levels, icons, and categories.
-- **Cloudflare R2 Object Uploader (`R2Uploader.tsx`)**: Drag-and-drop media uploader with direct bucket streaming.
-- **Automated Database Seeder (`/api/db/seed`)**: One-click database population button syncing all static portfolio assets into Cloudflare D1.
+### 2. Admin CMS Dashboard (`/admin/dashboard`)
+- **JWT Session Protection (`middleware.ts`, `AdminLoginView.tsx`)**: Edge-safe JWT verification (`JoseTokenService`) protecting `/admin/dashboard/**` and mutating `/api/**` routes.
+- **Live Overview & Telemetry (`AdminOverviewView.tsx`, `AdminAnalyticsChart.tsx`)**: Live database entity counts fetched from REST endpoints, 7-day visitor analytics chart, referrer/device/country breakdown, and one-click database seed sync (`/api/db/seed`).
+- **Full Content Managers**:
+  - Profile & Bio editor with live preview (`AdminProfileView.tsx`)
+  - Projects CRUD with multi-image uploader (`AdminProjectsView.tsx`)
+  - Work Experience timeline CRUD (`AdminExperienceView.tsx`)
+  - Gallery albums CRUD (`AdminGalleryView.tsx`)
+  - Skills Matrix CRUD (`AdminSkillsView.tsx`)
+- **Direct Media Upload (`AdminR2Uploader.tsx`, `AdminMultiImageUploader.tsx`)**: Client-side WebP conversion (`imageConverterUtil.ts`) and upload to Cloudflare R2 (`/api/upload`).
 
-### 3. Developer Engine & API Architecture
-- **Interactive OpenAPI 3.0 Documentation (`/api-doc`)**: Swagger UI rendered with custom Cyber-Editorial dark theme, live request execution, and JWT token authorization.
-- **JWT Bearer Security & Route Guard (`middleware.ts`)**: Edge middleware intercepting protected dashboard views and mutating REST routes.
+### 3. OpenAPI 3.0 Documentation (`/api-doc`)
+- Interactive Swagger UI (`ApiDocsSwaggerViewer.tsx`) generated dynamically from JSDoc `@swagger` annotations across `app/api/**/route.ts` via `SwaggerSpecBuilder.ts` (11 API tag groups, 27 documented operations).
+
+---
+
+## Architecture & Uniform Naming
+
+All application code under `src/` is structured into explicit Clean Architecture layers:
+
+```text
+app/ (Next.js Thin Entrypoints) ──► src/presentation/ ──► src/composition/ ──► src/application/ ──► src/domain/
+                                                                   │                                    ▲
+                                                                   └───────► src/infrastructure/ ───────┘
+```
+
+### Enforced Naming Standard (`npm run arch:check`)
+
+| Layer | Folder | Convention | Example |
+| :--- | :--- | :--- | :--- |
+| **Domain Entities** | `src/domain/entities/` | PascalCase without `Entity` suffix | `Project.ts`, `Profile.ts` |
+| **Value Objects** | `src/domain/value-objects/` | `*ValueObject.ts` | `EmailAddressValueObject.ts` |
+| **Domain Services** | `src/domain/services/` | `*DomainService.ts` | `AnalyticsAggregatorDomainService.ts` |
+| **Domain Errors** | `src/domain/errors/` | `*Error.ts` | `ValidationError.ts` |
+| **Domain Ports** | `src/domain/ports/` | `*Repository.ts` / `*Port.ts` | `ProjectRepository.ts`, `CaptchaPort.ts` |
+| **Application DTOs** | `src/application/dto/` | `*Dto.ts` | `ProjectDto.ts` |
+| **Use Cases** | `src/application/use-cases/**/` | `*UseCase.ts` | `ProjectUseCase.ts`, `AuthUseCase.ts` |
+| **Drizzle Mappers & Repos** | `src/infrastructure/database/drizzle/` | `*Mapper.ts` / `Drizzle*Repository.ts` | `ProjectMapper.ts`, `DrizzleProjectRepository.ts` |
+| **Composition Containers** | `src/composition/` | `*Container.ts` | `PortfolioContainer.ts` |
+| **HTTP Controllers** | `src/presentation/http/controllers/` | `*Controller.ts` | `ProjectController.ts`, `AuthController.ts` |
+| **Shared UI** | `src/presentation/shared/ui/` | `App*.tsx` | `AppTable.tsx`, `AppModal.tsx`, `AppBadge.tsx` |
+| **Portfolio UI** | `src/presentation/features/portfolio/components/` | `Portfolio*.tsx` | `PortfolioHero.tsx`, `PortfolioHeader.tsx` |
+| **Admin Views** | `src/presentation/features/admin/views/` | `Admin*View.tsx` | `AdminOverviewView.tsx`, `AdminProjectsView.tsx` |
+
+Additional architectural records and plans live in:
+- [docs/plan.md](docs/plan.md) — Clean Architecture migration blueprint & uniform naming specification
+- [docs/adr/0001-clean-architecture-and-uniform-naming.md](docs/adr/0001-clean-architecture-and-uniform-naming.md) — Architecture Decision Record
+- [docs/PRD.md](docs/PRD.md) & [docs/design.md](docs/design.md) — Product specification & visual design tokens
 
 ---
 
 ## Technology Stack
 
-| Category | Technology | Version | Purpose & Key Role |
-| :--- | :--- | :--- | :--- |
-| **Frontend Framework** | [Next.js](https://nextjs.org/) | `15.3.2` | App Router architecture, hybrid rendering, and Server Actions |
-| | [React](https://react.dev/) | `19.1.0` | Component UI engine and custom hooks |
-| | [TypeScript](https://www.typescriptlang.org/) | `5.8.2` | Strict static typing and interface schemas |
-| **Styling & Aesthetics** | [Tailwind CSS](https://tailwindcss.com/) | `4.3.0` | Utility engine with `@tailwindcss/postcss` integration |
-| | [next-themes](https://github.com/pacocoursey/next-themes) | `0.4.6` | Dark, Light, and System dual-theming across site and CMS |
-| | **Typography** | Google Fonts | `JetBrains Mono` (Terminal HUD mono) & `Plus Jakarta Sans` (Sans UI) |
-| | **Vector Icons** | Custom SVG System | Dedicated icon primitives (`components/ui/icons.tsx`) adhering to `shadcn/ui` |
-| **Database & Storage** | [Cloudflare D1](https://developers.cloudflare.com/d1/) | Serverless | Edge SQLite database engine |
-| | [Cloudflare R2](https://developers.cloudflare.com/r2/) | S3 API | Zero-egress object storage for portfolio media assets |
-| | [Drizzle ORM](https://orm.drizzle.team/) | `0.45.1` | TypeScript-first ORM and schema declarations |
-| **Authentication & Docs** | [jose](https://github.com/panva/jose) | `6.2.2` | JWT generation and verification in Edge runtime |
-| | [bcryptjs](https://github.com/dcodeIO/bcrypt.js) | `3.0.3` | Password hashing for admin credentials |
-| | [Swagger UI](https://swagger.io/) / [next-swagger-doc](https://github.com/jellydn/next-swagger-doc) | `5.32.13` | OpenAPI 3.0 documentation suite at `/api-doc` |
-| **Security & Email** | [Nodemailer](https://nodemailer.com/) | `6.10.1` | Automated SMTP email delivery with Gmail App Password integration |
-| | **CAPTCHA Engine** | Built-in Stateless SVG | HMAC-SHA256 signed 5-character SVG CAPTCHA (5-min TTL, single-use nonce) |
+| Category | Technology | Purpose |
+| :--- | :--- | :--- |
+| **Framework & Language** | Next.js 15 (App Router), React 19, TypeScript 5.8 | SSR/ISR rendering, route handlers, strict static typing |
+| **Styling & UI** | Tailwind CSS v4, `next-themes`, JetBrains Mono & Poppins | Light/Dark editorial studio palette and custom SVG icon set (`AppIcons.tsx`) |
+| **Database & Storage** | Drizzle ORM, Cloudflare D1 / LibSQL (`@libsql/client`), Cloudflare R2 | Hybrid edge/local SQLite persistence and S3-compatible media storage |
+| **Security & Email** | `jose`, `bcryptjs`, Nodemailer, HMAC-SHA256 SVG CAPTCHA | Edge JWT verification, password hashing, SMTP inquiry dispatch |
+| **API Docs & Testing** | `next-swagger-doc`, `swagger-ui-react`, Vitest | OpenAPI 3.0 spec generation, domain/use-case unit tests, controller integration tests |
 
 ---
 
@@ -88,78 +105,38 @@ Built with **Next.js 15 (App Router)**, **React 19**, and **strict TypeScript**,
 Chievo-Portfolio/
 ├── app/
 │   ├── admin/
-│   │   ├── dashboard/
-│   │   │   ├── experience/page.tsx # Experience timeline manager
-│   │   │   ├── gallery/page.tsx    # Exhibition gallery curator
-│   │   │   ├── profile/page.tsx    # Hero & About Me live preview editor
-│   │   │   ├── projects/page.tsx   # Projects CRUD manager
-│   │   │   ├── skills/page.tsx     # Skills matrix editor
-│   │   │   ├── layout.tsx          # Dual-themed CMS master shell
-│   │   │   └── page.tsx            # Overview HUD with analytics graphics & D1 sync
-│   │   └── login/page.tsx          # Double-bezel JWT login terminal
-│   ├── api/
-│   │   ├── analytics/
-│   │   │   ├── stats/route.ts      # Strictly real 100% database query metrics
-│   │   │   └── track/route.ts      # Non-blocking page view telemetry ingest
-│   │   ├── auth/
-│   │   │   ├── login/route.ts      # JWT issue endpoint
-│   │   │   └── me/route.ts         # User session validator
-│   │   ├── captcha/route.ts        # Stateless SVG CAPTCHA challenge generator
-│   │   ├── contact/route.ts        # CAPTCHA-verified email dispatch & rate limiter
-│   │   ├── db/seed/route.ts        # Automated D1 database seeder
-│   │   ├── doc/route.ts            # OpenAPI 3.0 JSON spec generator
-│   │   ├── gallery/route.ts        # Gallery REST CRUD endpoint
-│   │   ├── projects/route.ts       # Projects REST CRUD endpoint
-│   │   ├── revalidate/route.ts     # Next.js ISR tag invalidation endpoint
-│   │   ├── skills/route.ts         # Skills REST CRUD endpoint
-│   │   └── upload/route.ts         # Cloudflare R2 direct stream uploader
-│   ├── api-doc/
-│   │   └── page.tsx                # Cyber-Editorial Swagger UI viewer
-│   ├── globals.css                 # Tailwind CSS v4, custom tokens, and dark theme
-│   ├── layout.tsx                  # Root layout with ThemeProvider and AnalyticsTracker
-│   └── page.tsx                    # Main landing page assembling sections
-├── components/
-│   ├── admin/
-│   │   ├── AdminHeader.tsx         # CMS header with live clock & ThemeToggle
-│   │   ├── AdminSidebar.tsx        # Dynamic navigation sidebar with D1 status
-│   │   ├── AnalyticsChart.tsx      # SVG smooth area chart with hover tooltips
-│   │   ├── DataTable.tsx           # Dual-theme double-bezel data table
-│   │   ├── ModalForm.tsx           # Accessible modal dialog with ESC dismiss
-│   │   └── R2Uploader.tsx          # Drag-and-drop Cloudflare R2 media uploader
-│   ├── ui/
-│   │   └── icons.tsx               # Dedicated precision SVG vector icon library
-│   ├── AnalyticsTracker.tsx        # Client telemetry beacon for public visits
-│   ├── Contact.tsx                 # Contact form with built-in SVG CAPTCHA
-│   ├── Experience.tsx              # Mission timeline & experience cards
-│   ├── Footer.tsx                  # Footer & social links
-│   ├── Gallery.tsx                 # Exhibition gallery carousel
-│   ├── Header.tsx                  # Floating navbar & mobile drawer
-│   ├── Hero.tsx                    # Kinetic hero & particle canvas
-│   ├── ImageModal.tsx              # Fullscreen image lightbox modal
-│   ├── InteractiveTitle.tsx        # Dynamic rotating title headline animator
-│   ├── Projects.tsx                # Bento project cards & video modal
-│   ├── Skills.tsx                  # Dynamic filterable skills matrix
-│   ├── SwaggerViewer.tsx           # OpenAPI Swagger UI component
-│   ├── ThemeProvider.tsx           # next-themes wrapper
-│   └── ThemeToggle.tsx             # Dual-theme toggle button
-├── data/
-│   └── portfolioData.ts            # Centralized typed data store
-├── db/
-│   ├── index.ts                    # Cloudflare D1 / SQLite database connection
-│   └── schema.ts                   # Drizzle ORM database schema definitions
-├── lib/
-│   ├── auth.ts                     # jose JWT token helpers
-│   ├── media.ts                    # Media URL normalization utility
-│   ├── password.ts                 # bcryptjs password hashing utility
-│   └── swagger.ts                  # OpenAPI document generator configuration
-├── types/
-│   └── portfolio.ts                # TypeScript interfaces & types
-├── middleware.ts                   # Next.js Edge route guard middleware
-├── AGENTS.md                       # AI engineering rules & startup workflow
-├── CHANGELOG.md                    # Keep a Changelog historical log
-├── feature_list.json               # Feature state tracking & dependency graph
-├── progress.md                     # Session continuity & progress tracking
-└── README.md                       # Project documentation (this file)
+│   │   ├── dashboard/                  # Thin page & layout wrappers -> AdminShell & Admin*View
+│   │   └── login/page.tsx              # Thin wrapper -> AdminLoginView
+│   ├── api/                            # Thin Next.js Route Handlers (@swagger + *Controller)
+│   │   ├── analytics/{stats,track}/route.ts
+│   │   ├── auth/{login,me}/route.ts
+│   │   ├── db/seed/route.ts
+│   │   └── {captcha,contact,doc,experience,gallery,profile,projects,revalidate,skills,upload}/route.ts
+│   ├── api-doc/page.tsx                # Thin Swagger documentation page
+│   ├── globals.css                     # Tailwind CSS v4 (@source ../src & ../app) and theme tokens
+│   ├── layout.tsx                      # Root layout (AppThemeProvider & PortfolioAnalyticsTracker)
+│   └── page.tsx                        # Main SSR/ISR portfolio entrypoint
+├── src/
+│   ├── domain/                         # Entities, value objects, domain services, errors, ports
+│   ├── application/                    # DTOs and framework-agnostic use cases
+│   ├── infrastructure/                 # Drizzle schema/mappers/repos, R2, Nodemailer, Jose, Bcrypt, CAPTCHA, OpenAPI
+│   ├── composition/                    # Dependency wiring containers (*Container.ts)
+│   └── presentation/
+│       ├── http/                       # *Controller.ts, HttpResponse.ts, HttpAuthContext.ts
+│       ├── shared/                     # App* shared UI components & presentation utilities
+│       └── features/                   # portfolio/, admin/ (layout, components, hooks, services, views), api-docs/
+├── drizzle/                            # SQL migrations generated from DrizzleSchema.ts
+├── docs/                               # PRD, design spec, migration plan, audits, ADR
+├── scripts/
+│   └── check-architecture-boundaries.mjs
+├── tests/
+│   ├── unit/{domain,application}/      # Pure domain & use-case unit tests (Vitest)
+│   └── integration/controllers/        # Controller HTTP status & contract tests
+├── drizzle.config.ts
+├── middleware.ts                       # Edge JWT guard for dashboard & mutating API routes
+├── next.config.mjs
+├── tsconfig.json                       # Path aliases (@domain/*, @application/*, @infrastructure/*, @composition/*, @presentation/*)
+└── vitest.config.ts
 ```
 
 ---
@@ -167,22 +144,18 @@ Chievo-Portfolio/
 ## Getting Started
 
 ### Prerequisites
-- **Node.js**: `v18.18.0` or higher
-- **npm** (v9+) or **pnpm** / **yarn**
+- **Node.js**: `v18.18.0` or higher (recommended `v20+` / `v22`)
+- **npm** (or `pnpm` / `yarn`)
 
-### 1. Clone Repository
+### 1. Clone & Install
 ```bash
 git clone https://github.com/cikalchievoart/Chievo-Portfolio.git
 cd Chievo-Portfolio
-```
-
-### 2. Install Dependencies
-```bash
 npm install
 ```
 
-### 3. Environment Configuration
-Create a `.env.local` file in the project root:
+### 2. Environment Configuration
+Create a `.env.local` file in the repository root:
 
 ```env
 # Email Contact Terminal (Gmail SMTP)
@@ -194,7 +167,10 @@ JWT_SECRET="your-super-secret-jwt-token-key-minimum-32-chars"
 ADMIN_EMAIL="admin@chievo.com"
 ADMIN_PASSWORD="YourSecureAdminPassword123!"
 
-# Cloudflare D1 & Cloudflare R2 Credentials (Optional in local SQLite mode)
+# Local LibSQL / SQLite fallback (optional; defaults to file:local.db)
+TURSO_DATABASE_URL="file:local.db"
+
+# Cloudflare D1 & R2 Credentials (for Cloudflare production / remote mode)
 CLOUDFLARE_ACCOUNT_ID="your-cloudflare-account-id"
 CLOUDFLARE_DATABASE_ID="your-cloudflare-d1-database-id"
 CLOUDFLARE_D1_TOKEN="your-cloudflare-d1-api-token"
@@ -204,25 +180,38 @@ R2_BUCKET_NAME="chievo-portfolio-media"
 R2_PUBLIC_DOMAIN="https://media.chievo.com"
 ```
 
-### 4. Run Development Server
+### 3. Run Development Server
 ```bash
 npm run dev
 ```
 
-- Public Website: [http://localhost:3000](http://localhost:3000)
-- Admin CMS Dashboard: [http://localhost:3000/admin/dashboard](http://localhost:3000/admin/dashboard)
-- OpenAPI 3.0 Documentation: [http://localhost:3000/api-doc](http://localhost:3000/api-doc)
+- Public Portfolio: `http://localhost:3000`
+- Admin CMS Dashboard: `http://localhost:3000/admin/dashboard`
+- OpenAPI 3.0 Documentation: `http://localhost:3000/api-doc`
 
 ---
 
-## Production Build & Verification
+## Scripts & Verification
 
 ```bash
-# Verify TypeScript types and build production bundle
+# Check Clean Architecture dependency boundaries and uniform file naming in src/
+npm run arch:check
+
+# Run strict TypeScript typechecking
+npm run typecheck
+
+# Run unit & controller integration tests (Vitest)
+npm run test
+
+# Build optimized production bundle
 npm run build
 
 # Start production server
 npm run start
+
+# Drizzle schema migration commands
+npm run db:generate
+npm run db:push
 ```
 
 ---

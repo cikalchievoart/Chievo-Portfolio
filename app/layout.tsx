@@ -1,7 +1,7 @@
 import React from "react";
 import type { Metadata, Viewport } from "next";
-import { ThemeProvider } from "../components/ThemeProvider";
-import AnalyticsTracker from "../components/AnalyticsTracker";
+import { AppThemeProvider } from "@presentation/shared/ui/AppThemeProvider";
+import PortfolioAnalyticsTracker from "@presentation/features/portfolio/components/PortfolioAnalyticsTracker";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -60,15 +60,15 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-[100dvh] font-sans antialiased bg-[#F6F4EF] text-[#141619] dark:bg-[#111315] dark:text-[#F3F2EE] selection:bg-[#B83B14]/20 selection:text-[#141619] dark:selection:bg-[#E85D2F]/30 dark:selection:text-[#F3F2EE] overflow-x-clip">
-        <ThemeProvider
+        <AppThemeProvider
           attribute="class"
           defaultTheme="system"
           enableSystem
           disableTransitionOnChange={false}
         >
-          <AnalyticsTracker />
+          <PortfolioAnalyticsTracker />
           {children}
-        </ThemeProvider>
+        </AppThemeProvider>
       </body>
     </html>
   );

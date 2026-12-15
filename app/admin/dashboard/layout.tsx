@@ -1,5 +1,5 @@
 import React from 'react';
-import AdminShell from '@/components/admin/AdminShell';
+import AdminShell from '@presentation/features/admin/layout/AdminShell';
 
 export default function AdminDashboardLayout({
   children,

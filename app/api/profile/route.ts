@@ -1,7 +1,5 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { getDb } from '@/db';
-import * as schema from '@/db/schema';
-import { profileData } from '@/data/portfolioData';
+import { NextRequest } from 'next/server';
+import { createPortfolioContainer } from '@composition/PortfolioContainer';
 
 /**
  * @swagger
@@ -82,49 +80,9 @@ import { profileData } from '@/data/portfolioData';
  */
 
 export async function GET() {
-  try {
-    const db = getDb();
-    const rows = await db.select().from(schema.users).limit(1);
-
-    if (rows && rows.length > 0) {
-      const u = rows[0];
-      return NextResponse.json({
-        success: true,
-        data: {
-          name: profileData.name,
-          email: u.email,
-          bio: profileData.bio,
-          avatarUrl: profileData.avatarUrl,
-          headlineRoles: profileData.headlineRoles,
-          status: profileData.status,
-        },
-      });
-    }
-
-    return NextResponse.json({ success: true, data: profileData });
-  } catch (error) {
-    console.error('Profile GET error:', error);
-    return NextResponse.json({ success: true, data: profileData });
-  }
+  return createPortfolioContainer().profileController.show();
 }
 
 export async function PUT(req: NextRequest) {
-  try {
-    const db = getDb();
-    const body = await req.json();
-
-    const usersList = await db.select().from(schema.users).limit(1);
-    if (usersList.length === 0) {
-      await db.insert(schema.users).values({
-        email: body.email || 'admin@chievo.com',
-        passwordHash: '$2a$10$wN9aC0G7.p1G2/u51aP6z.3b3FwB3FpP.F.9kQ2E3.K8',
-        role: 'admin',
-      });
-    }
-
-    return NextResponse.json({ success: true, message: 'Profile updated in D1' });
-  } catch (error) {
-    console.error('Profile PUT error:', error);
-    return NextResponse.json({ error: error instanceof Error ? error.message : 'Failed to update profile' }, { status: 500 });
-  }
+  return createPortfolioContainer().profileController.update(req);
 }
