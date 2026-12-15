@@ -1,191 +1,182 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
-  GlobeIcon,
-  ArrowUpRightIcon,
+  DatabaseIcon,
   UserIcon,
-  CodeIcon,
+  GlobeIcon,
   BriefcaseIcon,
   PaletteIcon,
   ZapIcon,
+  CodeIcon,
+  ArrowUpRightIcon,
+  XIcon,
 } from '@/components/ui/icons';
 
-interface NavItem {
-  label: string;
-  href: string;
-  badge?: string;
-  icon: (props: { active: boolean }) => React.ReactNode;
+interface AdminSidebarProps {
+  isOpen: boolean;
+  onClose: () => void;
 }
 
-const NAV_ITEMS: NavItem[] = [
-  {
-    label: 'Overview',
-    href: '/admin/dashboard',
-    icon: ({ active }) => (
-      <svg width={16} height={16} className={`w-4 h-4 shrink-0 transition-colors ${active ? 'text-cyan-600 dark:text-cyan-400' : 'text-slate-500 dark:text-slate-400'}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <rect width="7" height="9" x="3" y="3" rx="1" />
-        <rect width="7" height="5" x="14" y="3" rx="1" />
-        <rect width="7" height="9" x="14" y="12" rx="1" />
-        <rect width="7" height="5" x="3" y="16" rx="1" />
-      </svg>
-    ),
-  },
-  {
-    label: 'Profile & About',
-    href: '/admin/dashboard/profile',
-    icon: ({ active }) => (
-      <UserIcon size={16} className={`w-4 h-4 shrink-0 transition-colors ${active ? 'text-cyan-600 dark:text-cyan-400' : 'text-slate-500 dark:text-slate-400'}`} />
-    ),
-  },
-  {
-    label: 'Projects Matrix',
-    href: '/admin/dashboard/projects',
-    badge: 'D1',
-    icon: ({ active }) => (
-      <CodeIcon size={16} className={`w-4 h-4 shrink-0 transition-colors ${active ? 'text-cyan-600 dark:text-cyan-400' : 'text-slate-500 dark:text-slate-400'}`} />
-    ),
-  },
-  {
-    label: 'Work Experience',
-    href: '/admin/dashboard/experience',
-    icon: ({ active }) => (
-      <BriefcaseIcon size={16} className={`w-4 h-4 shrink-0 transition-colors ${active ? 'text-cyan-600 dark:text-cyan-400' : 'text-slate-500 dark:text-slate-400'}`} />
-    ),
-  },
-  {
-    label: 'Gallery Showcase',
-    href: '/admin/dashboard/gallery',
-    badge: 'R2',
-    icon: ({ active }) => (
-      <PaletteIcon size={16} className={`w-4 h-4 shrink-0 transition-colors ${active ? 'text-cyan-600 dark:text-cyan-400' : 'text-slate-500 dark:text-slate-400'}`} />
-    ),
-  },
-  {
-    label: 'Skills Matrix',
-    href: '/admin/dashboard/skills',
-    icon: ({ active }) => (
-      <ZapIcon size={16} className={`w-4 h-4 shrink-0 transition-colors ${active ? 'text-cyan-600 dark:text-cyan-400' : 'text-slate-500 dark:text-slate-400'}`} />
-    ),
-  },
+const NAV_ITEMS = [
+  { href: '/admin/dashboard', label: 'Overview', icon: DatabaseIcon },
+  { href: '/admin/dashboard/profile', label: 'Profile & About', icon: UserIcon },
+  { href: '/admin/dashboard/projects', label: 'Projects', icon: GlobeIcon, tag: 'D1' },
+  { href: '/admin/dashboard/experience', label: 'Work Experience', icon: BriefcaseIcon },
+  { href: '/admin/dashboard/gallery', label: 'Gallery', icon: PaletteIcon, tag: 'R2' },
+  { href: '/admin/dashboard/skills', label: 'Skills', icon: ZapIcon },
 ];
 
-export default function AdminSidebar() {
+export default function AdminSidebar({ isOpen, onClose }: AdminSidebarProps) {
   const pathname = usePathname();
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (isOpen) {
+      closeButtonRef.current?.focus();
+    }
+  }, [isOpen]);
 
   return (
-    <aside className="w-64 bg-white dark:bg-[#07090e] border-r border-slate-200 dark:border-white/[0.08] min-h-screen p-4 flex flex-col justify-between select-none relative z-30 transition-colors duration-300">
-      <div className="space-y-6">
-        {/* Brand Header with Double-Bezel Accent */}
-        <div className="p-1.5 rounded-2xl bg-slate-100 dark:bg-white/[0.03] border border-slate-200 dark:border-white/[0.08] shadow-[inset_0_1px_1px_rgba(0,0,0,0.03)] dark:shadow-[inset_0_1px_1px_rgba(255,255,255,0.06)]">
-          <div className="px-3 py-2.5 rounded-xl bg-white dark:bg-[#0c1017] flex items-center justify-between border border-slate-200/60 dark:border-transparent">
-            <div className="flex items-center gap-3">
-              <div className="relative w-7 h-7 rounded-lg bg-gradient-to-br from-cyan-500/20 to-indigo-500/20 border border-cyan-500/40 flex items-center justify-center text-cyan-600 dark:text-cyan-400 font-mono font-bold text-xs">
-                <span>CP</span>
-                <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-cyan-400 animate-ping opacity-75"></span>
-                <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-cyan-400"></span>
+    <>
+      {isOpen && (
+        <div
+          className="fixed inset-0 z-40 bg-[#141619]/60 backdrop-blur-sm lg:hidden"
+          onClick={onClose}
+          aria-hidden="true"
+        />
+      )}
+
+      <aside
+        id="admin-sidebar"
+        aria-label="Admin navigation"
+        className={`fixed inset-y-0 left-0 z-50 w-64 bg-[#FFFFFF] dark:bg-[#181B1F] border-r border-[#141619]/15 dark:border-[#F3F2EE]/15 flex flex-col justify-between transition-transform duration-200 ease-out lg:static lg:translate-x-0 lg:shrink-0 ${
+          isOpen ? 'translate-x-0' : '-translate-x-full'
+        }`}
+      >
+        <div>
+          <div className="h-16 px-4 flex items-center justify-between border-b border-[#141619]/12 dark:border-[#F3F2EE]/12">
+            <Link
+              href="/admin/dashboard"
+              onClick={onClose}
+              className="flex items-center gap-3 min-h-[44px] px-1 rounded-md focus-visible:ring-2 focus-visible:ring-[#B83B14] dark:focus-visible:ring-[#E85D2F]"
+            >
+              <img
+                src="/images/profil.jpg"
+                alt="Cikal Chievo Arment"
+                className="w-9 h-9 rounded-full object-cover border border-[#141619]/15 dark:border-[#F3F2EE]/15 shrink-0"
+              />
+              <div className="min-w-0">
+                <p className="text-sm font-semibold tracking-tight text-[#141619] dark:text-[#F3F2EE] truncate">
+                  Cikal Chievo
+                </p>
+                <p className="text-[11px] font-mono text-[#A3320F] dark:text-[#F4784E] uppercase tracking-wider">
+                  Portfolio Admin
+                </p>
               </div>
-              <div>
-                <h2 className="text-xs font-bold text-slate-900 dark:text-white tracking-wide">CHIEVO CMS</h2>
-                <p className="text-[10px] font-mono text-slate-500 dark:text-slate-400">Edge Studio Control</p>
-              </div>
-            </div>
-            <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-white/10">
-              v1.4.0
-            </span>
+            </Link>
+
+            <button
+              ref={closeButtonRef}
+              type="button"
+              onClick={onClose}
+              aria-label="Close navigation menu"
+              className="lg:hidden min-w-[44px] min-h-[44px] flex items-center justify-center rounded-md text-[#373D45] dark:text-[#C7CCD1] hover:bg-[#ECE8DF] dark:hover:bg-[#20242A] transition-colors"
+            >
+              <XIcon className="w-5 h-5" />
+            </button>
           </div>
-        </div>
 
-        {/* Navigation Menu */}
-        <div className="space-y-1">
-          <p className="px-3 text-[10px] font-mono uppercase tracking-[0.18em] text-slate-400 dark:text-slate-500 font-semibold mb-2">
-            Workspace Core
-          </p>
-          <nav className="space-y-1">
-            {NAV_ITEMS.map((item) => {
-              const isActive = pathname === item.href;
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={`group relative flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-mono font-medium transition-all duration-200 ${
-                    isActive
-                      ? 'bg-cyan-50 dark:bg-cyan-500/10 text-cyan-700 dark:text-white border border-cyan-500/30 dark:border-cyan-500/25 shadow-[0_0_15px_rgba(0,240,255,0.08)]'
-                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-white/[0.04] border border-transparent'
-                  }`}
-                >
-                  <div className="flex items-center gap-2.5">
-                    {item.icon({ active: isActive })}
-                    <span className="tracking-tight">{item.label}</span>
-                  </div>
+          <nav className="p-3 space-y-6" aria-label="Content sections">
+            <div>
+              <p className="px-3 mb-2 text-[11px] font-mono uppercase tracking-wider text-[#525A65] dark:text-[#9AA2AC]">
+                Content
+              </p>
+              <ul className="space-y-1">
+                {NAV_ITEMS.map((item) => {
+                  const Icon = item.icon;
+                  const isActive = pathname === item.href;
 
-                  <div className="flex items-center gap-1.5">
-                    {item.badge && (
-                      <span className={`text-[9px] font-mono px-1.5 py-0.2 rounded border ${
-                        isActive
-                          ? 'bg-cyan-500/20 text-cyan-700 dark:text-cyan-300 border-cyan-500/30'
-                          : 'bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-white/10'
-                      }`}>
-                        {item.badge}
-                      </span>
-                    )}
-                    {isActive && (
-                      <span className="w-1.5 h-1.5 rounded-full bg-cyan-500 dark:bg-cyan-400 shadow-[0_0_6px_#00f0ff]"></span>
-                    )}
-                  </div>
-                </Link>
-              );
-            })}
+                  return (
+                    <li key={item.href}>
+                      <Link
+                        href={item.href}
+                        onClick={onClose}
+                        aria-current={isActive ? 'page' : undefined}
+                        className={`flex items-center justify-between min-h-[44px] px-3 rounded-md text-sm font-medium transition-colors ${
+                          isActive
+                            ? 'bg-[#141619] text-[#F6F4EF] dark:bg-[#F3F2EE] dark:text-[#111315]'
+                            : 'text-[#373D45] dark:text-[#C7CCD1] hover:bg-[#ECE8DF] dark:hover:bg-[#20242A] hover:text-[#141619] dark:hover:text-[#F3F2EE]'
+                        }`}
+                      >
+                        <span className="flex items-center gap-3">
+                          <Icon
+                            className={`w-4 h-4 shrink-0 ${
+                              isActive
+                                ? 'text-[#F4784E] dark:text-[#B83B14]'
+                                : 'text-[#525A65] dark:text-[#9AA2AC]'
+                            }`}
+                          />
+                          <span>{item.label}</span>
+                        </span>
+
+                        {item.tag && (
+                          <span
+                            className={`text-[10px] font-mono uppercase px-1.5 py-0.5 rounded border ${
+                              isActive
+                                ? 'border-[#F6F4EF]/25 text-[#F6F4EF] dark:border-[#111315]/25 dark:text-[#111315]'
+                                : 'border-[#141619]/15 dark:border-[#F3F2EE]/15 text-[#525A65] dark:text-[#9AA2AC]'
+                            }`}
+                          >
+                            {item.tag}
+                          </span>
+                        )}
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+
+            <div>
+              <p className="px-3 mb-2 text-[11px] font-mono uppercase tracking-wider text-[#525A65] dark:text-[#9AA2AC]">
+                Developer
+              </p>
+              <ul className="space-y-1">
+                <li>
+                  <Link
+                    href="/api-doc"
+                    onClick={onClose}
+                    className={`flex items-center justify-between min-h-[44px] px-3 rounded-md text-sm font-medium transition-colors ${
+                      pathname === '/api-doc'
+                        ? 'bg-[#141619] text-[#F6F4EF] dark:bg-[#F3F2EE] dark:text-[#111315]'
+                        : 'text-[#373D45] dark:text-[#C7CCD1] hover:bg-[#ECE8DF] dark:hover:bg-[#20242A] hover:text-[#141619] dark:hover:text-[#F3F2EE]'
+                    }`}
+                  >
+                    <span className="flex items-center gap-3">
+                      <CodeIcon className="w-4 h-4 shrink-0 text-[#525A65] dark:text-[#9AA2AC]" />
+                      <span>API Docs</span>
+                    </span>
+                    <ArrowUpRightIcon className="w-3.5 h-3.5 text-[#525A65] dark:text-[#9AA2AC]" />
+                  </Link>
+                </li>
+              </ul>
+            </div>
           </nav>
         </div>
 
-        {/* API & Developer Links */}
-        <div className="space-y-1 pt-2">
-          <p className="px-3 text-[10px] font-mono uppercase tracking-[0.18em] text-slate-400 dark:text-slate-500 font-semibold mb-2">
-            Developer Engine
-          </p>
+        <div className="p-4 border-t border-[#141619]/12 dark:border-[#F3F2EE]/12 space-y-2">
           <Link
-            href="/api-doc"
-            className="flex items-center justify-between px-3 py-2 rounded-xl text-xs font-mono text-slate-600 dark:text-slate-400 hover:text-amber-700 dark:hover:text-amber-300 hover:bg-amber-50 dark:hover:bg-amber-500/5 border border-transparent hover:border-amber-500/20 transition-all"
+            href="/"
+            className="flex items-center justify-center gap-2 w-full min-h-[44px] px-3 rounded-md bg-[#ECE8DF] dark:bg-[#20242A] hover:bg-[#141619] hover:text-[#F6F4EF] dark:hover:bg-[#F3F2EE] dark:hover:text-[#111315] text-[#141619] dark:text-[#F3F2EE] text-xs font-medium border border-[#141619]/12 dark:border-[#F3F2EE]/12 transition-colors"
           >
-            <div className="flex items-center gap-2.5">
-              <svg width={16} height={16} className="w-4 h-4 shrink-0 text-amber-500 dark:text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z" />
-                <path d="M6 6h10" />
-                <path d="M6 10h10" />
-              </svg>
-              <span>Swagger API Docs</span>
-            </div>
-            <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-amber-50 dark:bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-500/20">
-              OpenAPI
-            </span>
+            <span>View Public Portfolio</span>
+            <ArrowUpRightIcon className="w-3.5 h-3.5" />
           </Link>
         </div>
-      </div>
-
-      {/* Footer Return & Cloudflare Status */}
-      <div className="space-y-3 pt-4 border-t border-slate-200 dark:border-white/[0.08]">
-        <div className="px-3 py-2 rounded-xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/[0.06] flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-            <span className="text-[10px] font-mono text-slate-600 dark:text-slate-400 font-medium">Edge Nodes</span>
-          </div>
-          <span className="text-[9px] font-mono text-emerald-600 dark:text-emerald-400">Online</span>
-        </div>
-
-        <Link
-          href="/"
-          className="flex items-center justify-between px-3 py-2 rounded-xl text-xs font-mono text-slate-600 dark:text-slate-400 hover:text-cyan-700 dark:hover:text-cyan-400 hover:bg-slate-100 dark:hover:bg-white/[0.04] transition-all group"
-        >
-          <span className="flex items-center gap-2">
-            <GlobeIcon size={14} className="w-3.5 h-3.5 shrink-0" />
-            <span>View Live Website</span>
-          </span>
-          <ArrowUpRightIcon size={14} className="w-3.5 h-3.5 shrink-0 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-        </Link>
-      </div>
-    </aside>
+      </aside>
+    </>
   );
 }

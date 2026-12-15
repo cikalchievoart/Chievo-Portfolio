@@ -32,7 +32,7 @@ import { profileData } from '@/data/portfolioData';
  *                       example: "Multimedia Engineering Technology graduate specializing in VR game programming..."
  *                     avatarUrl:
  *                       type: string
- *                       example: "/images/profil.png"
+ *                       example: "/images/profil.jpg"
  *                     headlineRoles:
  *                       type: array
  *                       items:
@@ -62,7 +62,7 @@ import { profileData } from '@/data/portfolioData';
  *                 example: "Multimedia Engineering Technology graduate specializing in VR game programming, hardware-integrated simulators, and IT Infrastructure."
  *               avatarUrl:
  *                 type: string
- *                 example: "/images/profil.png"
+ *                 example: "/images/profil.jpg"
  *               headlineRoles:
  *                 type: array
  *                 items:

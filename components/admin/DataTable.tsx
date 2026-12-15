@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useId } from 'react';
 import { PlusIcon, XIcon } from '@/components/ui/icons';
 
 export interface Column<T> {
@@ -26,7 +26,7 @@ interface DataTableProps<T> {
 export default function DataTable<T extends Record<string, any>>({
   data,
   columns,
-  keyExtractor = (item: T) => item.id || item.slug || item.title || item.name || item.company || String(Math.random()),
+  keyExtractor = (item) => String(item.id ?? item._id ?? Math.random()),
   title,
   subtitle,
   onAddNew,
@@ -36,175 +36,190 @@ export default function DataTable<T extends Record<string, any>>({
   filterCategories,
   categoryField,
 }: DataTableProps<T>) {
-  const [searchTerm, setSearchTerm] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState<string>('ALL');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState('all');
+  const searchInputId = useId();
 
   const filteredData = data.filter((item) => {
-    // 1. Category Filter
-    if (selectedCategory !== 'ALL' && categoryField) {
-      const itemCategory = item[categoryField];
-      if (typeof itemCategory === 'string' && itemCategory !== selectedCategory) {
-        return false;
-      }
+    let matchesSearch = true;
+    if (searchQuery && searchField) {
+      const val = String(item[searchField] || '').toLowerCase();
+      matchesSearch = val.includes(searchQuery.toLowerCase());
     }
 
-    // 2. Search Filter
-    if (!searchTerm || !searchField) return true;
-    const value = item[searchField];
-    if (typeof value === 'string') {
-      return value.toLowerCase().includes(searchTerm.toLowerCase());
+    let matchesCategory = true;
+    if (selectedCategory !== 'all' && categoryField) {
+      matchesCategory =
+        String(item[categoryField] || '').toLowerCase() === selectedCategory.toLowerCase();
     }
-    return true;
+
+    return matchesSearch && matchesCategory;
   });
 
   return (
-    <div className="space-y-4">
-      {/* Outer Double-Bezel Frame */}
-      <div className="p-1 rounded-2xl bg-slate-100 dark:bg-white/[0.03] border border-slate-200 dark:border-white/[0.08] shadow-[inset_0_1px_1px_rgba(0,0,0,0.03)] dark:shadow-[inset_0_1px_1px_rgba(255,255,255,0.06)] transition-colors duration-300">
-        <div className="bg-white dark:bg-[#0c1017] rounded-xl p-5 sm:p-6 space-y-5 border border-slate-200/60 dark:border-transparent">
-          {/* Header Controls */}
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-white/[0.06]">
-            <div>
-              <div className="flex items-center gap-2">
-                <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white tracking-tight">{title}</h2>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-cyan-50 dark:bg-cyan-500/10 text-cyan-700 dark:text-cyan-400 border border-cyan-200 dark:border-cyan-500/20">
-                  {filteredData.length} records
-                </span>
-              </div>
-              {subtitle && <p className="text-xs font-mono text-slate-500 dark:text-slate-400 mt-1">{subtitle}</p>}
-            </div>
+    <div className="space-y-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#141619] dark:text-[#F3F2EE]">
+            {title}
+          </h1>
+          {subtitle && (
+            <p className="text-sm text-[#525A65] dark:text-[#9AA2AC] mt-1">{subtitle}</p>
+          )}
+        </div>
 
-            <div className="flex flex-wrap items-center gap-3">
-              {/* Search Bar with Key Hint */}
-              {searchField && (
-                <div className="relative w-full sm:w-64">
-                  <svg className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <circle cx="11" cy="11" r="8" />
-                    <line x1="21" x2="16.65" y2="16.65" />
-                  </svg>
-                  <input
-                    type="text"
-                    placeholder="Filter records..."
-                    value={searchTerm}
-                    onChange={(e) => setSearchTerm(e.target.value)}
-                    className="w-full pl-9 pr-3 py-1.5 rounded-lg bg-slate-50 dark:bg-black/40 border border-slate-200 dark:border-white/[0.08] text-xs font-mono text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-cyan-500/50 focus:ring-1 focus:ring-cyan-500/30 transition-all"
-                  />
-                  {searchTerm && (
-                    <button
-                      onClick={() => setSearchTerm('')}
-                      className="absolute right-2.5 top-1/2 -translate-y-1/2 p-0.5 rounded text-slate-400 hover:text-slate-900 dark:hover:text-white"
-                    >
-                      <XIcon className="w-3 h-3" />
-                    </button>
-                  )}
-                </div>
-              )}
+        {onAddNew && (
+          <button
+            type="button"
+            onClick={onAddNew}
+            className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-md bg-[#B83B14] hover:bg-[#9D300F] dark:bg-[#E85D2F] dark:hover:bg-[#F4784E] text-[#FFFFFF] dark:text-[#111315] text-sm font-semibold transition-colors shrink-0"
+          >
+            <PlusIcon className="w-4 h-4" />
+            <span>Add New</span>
+          </button>
+        )}
+      </div>
 
-              {/* Add New Button */}
-              {onAddNew && (
+      {(searchField || filterCategories) && (
+        <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+          {searchField && (
+            <div className="relative w-full sm:w-80">
+              <label htmlFor={searchInputId} className="sr-only">
+                Search {title}
+              </label>
+              <input
+                id={searchInputId}
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder={`Search ${String(searchField)}...`}
+                className="w-full min-h-[44px] pl-3.5 pr-11 py-2 rounded-md bg-[#FFFFFF] dark:bg-[#181B1F] border border-[#141619]/15 dark:border-[#F3F2EE]/15 text-sm text-[#141619] dark:text-[#F3F2EE] placeholder-[#525A65] dark:placeholder-[#9AA2AC] focus:border-[#B83B14] dark:focus:border-[#E85D2F] transition-colors"
+              />
+              {searchQuery && (
                 <button
-                  onClick={onAddNew}
-                  className="group relative inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-cyan-500 to-cyan-600 dark:from-cyan-400 dark:to-cyan-500 hover:from-cyan-400 hover:to-cyan-500 text-white dark:text-black font-mono font-bold text-xs shadow-sm hover:shadow-[0_0_15px_rgba(0,240,255,0.2)] active:scale-95 transition-all"
+                  type="button"
+                  onClick={() => setSearchQuery('')}
+                  aria-label="Clear search"
+                  className="absolute right-0 top-0 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-r-md text-[#525A65] dark:text-[#9AA2AC] hover:text-[#141619] dark:hover:text-[#F3F2EE]"
                 >
-                  <PlusIcon className="w-3.5 h-3.5" />
-                  <span>Add Record</span>
+                  <XIcon className="w-4 h-4" />
                 </button>
               )}
-            </div>
-          </div>
-
-          {/* Optional Category Filter Pills */}
-          {filterCategories && filterCategories.length > 0 && (
-            <div className="flex flex-wrap gap-1.5 pb-2">
-              <button
-                onClick={() => setSelectedCategory('ALL')}
-                className={`px-2.5 py-1 rounded-lg text-xs font-mono transition-all ${
-                  selectedCategory === 'ALL'
-                    ? 'bg-cyan-50 dark:bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border border-cyan-200 dark:border-cyan-500/30 font-semibold'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/[0.05]'
-                }`}
-              >
-                All Categories
-              </button>
-              {filterCategories.map((cat) => (
-                <button
-                  key={cat}
-                  onClick={() => setSelectedCategory(cat)}
-                  className={`px-2.5 py-1 rounded-lg text-xs font-mono transition-all ${
-                    selectedCategory === cat
-                      ? 'bg-cyan-50 dark:bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border border-cyan-200 dark:border-cyan-500/30 font-semibold'
-                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/[0.05]'
-                  }`}
-                >
-                  {cat}
-                </button>
-              ))}
             </div>
           )}
 
-          {/* Table Container */}
-          <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-white/[0.06] bg-slate-50/50 dark:bg-black/20">
-            <table className="w-full text-left text-xs font-mono">
-              <thead className="bg-slate-100 dark:bg-[#07090e] text-slate-600 dark:text-slate-400 uppercase tracking-wider text-[10px] font-semibold border-b border-slate-200 dark:border-white/[0.06]">
+          {filterCategories && filterCategories.length > 0 && (
+            <div className="flex flex-wrap gap-2">
+              {['all', ...filterCategories].map((cat) => {
+                const isSelected = selectedCategory === cat;
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setSelectedCategory(cat)}
+                    aria-pressed={isSelected}
+                    className={`min-h-[44px] px-3.5 rounded-md text-xs font-mono uppercase tracking-wider transition-colors border ${
+                      isSelected
+                        ? 'bg-[#141619] text-[#F6F4EF] border-[#141619] dark:bg-[#F3F2EE] dark:text-[#111315] dark:border-[#F3F2EE]'
+                        : 'bg-[#FFFFFF] dark:bg-[#181B1F] border-[#141619]/15 dark:border-[#F3F2EE]/15 text-[#373D45] dark:text-[#C7CCD1] hover:bg-[#ECE8DF] dark:hover:bg-[#20242A]'
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      )}
+
+      <div className="rounded-lg bg-[#FFFFFF] dark:bg-[#181B1F] border border-[#141619]/15 dark:border-[#F3F2EE]/15 overflow-hidden">
+        <div className="overflow-x-auto">
+          <table className="w-full text-left border-collapse">
+            <thead>
+              <tr className="border-b border-[#141619]/15 dark:border-[#F3F2EE]/15 bg-[#ECE8DF] dark:bg-[#20242A]">
+                {columns.map((col, idx) => (
+                  <th
+                    key={idx}
+                    className={`py-3.5 px-4 text-xs font-mono uppercase tracking-wider text-[#373D45] dark:text-[#C7CCD1] font-semibold ${
+                      col.className || ''
+                    }`}
+                  >
+                    {col.header}
+                  </th>
+                ))}
+                {(onEdit || onDelete) && (
+                  <th className="py-3.5 px-4 text-xs font-mono uppercase tracking-wider text-[#373D45] dark:text-[#C7CCD1] font-semibold text-right">
+                    Actions
+                  </th>
+                )}
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[#141619]/10 dark:divide-[#F3F2EE]/10">
+              {filteredData.length === 0 ? (
                 <tr>
-                  {columns.map((col, idx) => (
-                    <th key={idx} className={`py-3 px-4 ${col.className || ''}`}>
-                      {col.header}
-                    </th>
-                  ))}
-                  {(onEdit || onDelete) && <th className="py-3 px-4 text-right">Actions</th>}
+                  <td
+                    colSpan={columns.length + (onEdit || onDelete ? 1 : 0)}
+                    className="py-12 px-4 text-center text-sm text-[#525A65] dark:text-[#9AA2AC]"
+                  >
+                    No records found matching your criteria.
+                  </td>
                 </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-200 dark:divide-white/[0.04] text-slate-700 dark:text-slate-300">
-                {filteredData.length === 0 ? (
-                  <tr>
-                    <td colSpan={columns.length + 1} className="py-12 text-center text-slate-400 dark:text-slate-500">
-                      <div className="space-y-1">
-                        <p className="font-semibold text-slate-600 dark:text-slate-400">No matching records found</p>
-                        <p className="text-[11px] text-slate-400 dark:text-slate-600">Try changing your search filter query</p>
-                      </div>
-                    </td>
-                  </tr>
-                ) : (
-                  filteredData.map((item) => (
-                    <tr
-                      key={keyExtractor(item)}
-                      className="hover:bg-slate-100/70 dark:hover:bg-white/[0.03] transition-colors group"
-                    >
-                      {columns.map((col, idx) => (
-                        <td key={idx} className={`py-3.5 px-4 ${col.className || ''}`}>
-                          {typeof col.accessor === 'function'
-                            ? col.accessor(item)
-                            : (item[col.accessor] as React.ReactNode)}
-                        </td>
-                      ))}
-                      {(onEdit || onDelete) && (
-                        <td className="py-3.5 px-4 text-right space-x-1.5 whitespace-nowrap">
+              ) : (
+                filteredData.map((item) => (
+                  <tr
+                    key={keyExtractor(item)}
+                    className="hover:bg-[#F6F4EF] dark:hover:bg-[#20242A]/60 transition-colors"
+                  >
+                    {columns.map((col, idx) => (
+                      <td
+                        key={idx}
+                        className={`py-3.5 px-4 text-sm text-[#373D45] dark:text-[#C7CCD1] align-middle ${
+                          col.className || ''
+                        }`}
+                      >
+                        {typeof col.accessor === 'function'
+                          ? col.accessor(item)
+                          : (item[col.accessor] as React.ReactNode)}
+                      </td>
+                    ))}
+
+                    {(onEdit || onDelete) && (
+                      <td className="py-3.5 px-4 text-right align-middle whitespace-nowrap">
+                        <div className="inline-flex items-center justify-end gap-2">
                           {onEdit && (
                             <button
+                              type="button"
                               onClick={() => onEdit(item)}
-                              className="px-2.5 py-1 rounded-md bg-white dark:bg-white/[0.04] hover:bg-cyan-50 dark:hover:bg-cyan-500/10 text-slate-700 dark:text-slate-300 hover:text-cyan-700 dark:hover:text-cyan-300 border border-slate-200 dark:border-white/[0.08] hover:border-cyan-300 dark:hover:border-cyan-500/30 text-[11px] transition-all shadow-sm"
+                              className="min-h-[44px] px-3 rounded-md border border-[#141619]/15 dark:border-[#F3F2EE]/15 bg-[#F6F4EF] dark:bg-[#20242A] hover:bg-[#ECE8DF] dark:hover:bg-[#20242A]/80 text-[#141619] dark:text-[#F3F2EE] text-xs font-medium transition-colors"
                             >
                               Edit
                             </button>
                           )}
                           {onDelete && (
                             <button
+                              type="button"
                               onClick={() => onDelete(item)}
-                              className="px-2.5 py-1 rounded-md bg-rose-50 dark:bg-rose-500/5 hover:bg-rose-100 dark:hover:bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-500/20 text-[11px] transition-all shadow-sm"
+                              className="min-h-[44px] px-3 rounded-md border border-[#B91C1C]/25 dark:border-[#FCA5A5]/25 bg-[#FEE2E2]/60 dark:bg-[#7F1D1D]/30 hover:bg-[#FEE2E2] dark:hover:bg-[#7F1D1D]/50 text-[#991B1B] dark:text-[#FCA5A5] text-xs font-medium transition-colors"
                             >
                               Delete
                             </button>
                           )}
-                        </td>
-                      )}
-                    </tr>
-                  ))
-                )}
-              </tbody>
-            </table>
-          </div>
+                        </div>
+                      </td>
+                    )}
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
         </div>
+      </div>
+
+      <div className="flex items-center justify-between text-xs font-mono text-[#525A65] dark:text-[#9AA2AC]">
+        <span>
+          Showing {filteredData.length} of {data.length} items
+        </span>
       </div>
     </div>
   );

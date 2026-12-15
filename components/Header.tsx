@@ -99,7 +99,7 @@ export default function Header() {
         >
           <div className="w-9 h-9 rounded-md overflow-hidden border border-[#78808A] dark:border-[#626A75] flex-shrink-0 bg-[#ECE8DF] dark:bg-[#20242A]">
             <img
-              src="/images/profil.png"
+              src="/images/profil.jpg"
               alt="Cikal Chievo Arment"
               width={36}
               height={36}

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect } from 'react';
+import React, { useEffect, useId, useRef } from 'react';
 import { AlertTriangleIcon, XIcon, RefreshIcon } from '@/components/ui/icons';
 
 interface ConfirmDialogProps {
@@ -23,116 +23,124 @@ export default function ConfirmDialog({
   title,
   description,
   itemName,
-  confirmLabel = 'Confirm Action',
+  confirmLabel = 'Confirm',
   cancelLabel = 'Cancel',
   variant = 'danger',
   isLoading = false,
 }: ConfirmDialogProps) {
+  const titleId = useId();
+  const descId = useId();
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+
   useEffect(() => {
+    if (!isOpen) return;
+
+    closeButtonRef.current?.focus();
+
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && !isLoading) onClose();
+      if (e.key === 'Escape' && !isLoading) {
+        onClose();
+      }
     };
-    if (isOpen) {
-      document.body.style.overflow = 'hidden';
-      window.addEventListener('keydown', handleKeyDown);
-    }
-    return () => {
-      document.body.style.overflow = 'unset';
-      window.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [isOpen, onClose, isLoading]);
+
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, isLoading, onClose]);
 
   if (!isOpen) return null;
 
-  const colorStyles = {
+  const variantStyles = {
     danger: {
-      accentBorder: 'hover:border-rose-500/40',
-      badge: 'bg-rose-50 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-200 dark:border-rose-500/20',
-      iconBox: 'bg-rose-100 dark:bg-rose-500/20 text-rose-600 dark:text-rose-400 border-rose-200 dark:border-rose-500/30',
-      button: 'bg-gradient-to-r from-rose-600 to-red-600 hover:from-rose-500 hover:to-red-500 text-white shadow-[0_0_20px_rgba(244,63,94,0.3)]',
+      iconBox: 'bg-[#FEE2E2] dark:bg-[#7F1D1D]/40 text-[#991B1B] dark:text-[#FCA5A5] border-[#B91C1C]/25',
+      button: 'bg-[#B91C1C] hover:bg-[#991B1B] text-[#FFFFFF]',
     },
     warning: {
-      accentBorder: 'hover:border-amber-500/40',
-      badge: 'bg-amber-50 dark:bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-200 dark:border-amber-500/20',
-      iconBox: 'bg-amber-100 dark:bg-amber-500/20 text-amber-600 dark:text-amber-400 border-amber-200 dark:border-amber-500/30',
-      button: 'bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-bold shadow-[0_0_20px_rgba(245,158,11,0.3)]',
+      iconBox: 'bg-[#FEF3C7] dark:bg-[#78350F]/40 text-[#92400E] dark:text-[#FCD34D] border-[#92400E]/25',
+      button: 'bg-[#B83B14] hover:bg-[#9D300F] dark:bg-[#E85D2F] dark:hover:bg-[#F4784E] text-[#FFFFFF] dark:text-[#111315]',
     },
     info: {
-      accentBorder: 'hover:border-cyan-500/40',
-      badge: 'bg-cyan-50 dark:bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border-cyan-200 dark:border-cyan-500/20',
-      iconBox: 'bg-cyan-100 dark:bg-cyan-500/20 text-cyan-600 dark:text-cyan-400 border-cyan-200 dark:border-cyan-500/30',
-      button: 'bg-gradient-to-r from-cyan-500 to-teal-500 hover:from-cyan-400 hover:to-teal-400 text-slate-950 font-bold shadow-[0_0_20px_rgba(0,240,255,0.25)]',
+      iconBox: 'bg-[#ECE8DF] dark:bg-[#20242A] text-[#A3320F] dark:text-[#F4784E] border-[#141619]/15',
+      button: 'bg-[#B83B14] hover:bg-[#9D300F] dark:bg-[#E85D2F] dark:hover:bg-[#F4784E] text-[#FFFFFF] dark:text-[#111315]',
     },
-  }[variant];
+  };
+
+  const styles = variantStyles[variant];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 dark:bg-black/85 backdrop-blur-md animate-fadeIn">
-      {/* Outer Double-Bezel Modal Container with Spring Scale Motion */}
-      <div className="relative w-full max-w-md p-1.5 rounded-2xl bg-white dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.1] shadow-2xl dark:shadow-[0_25px_50px_-12px_rgba(0,0,0,0.9),inset_0_1px_1px_rgba(255,255,255,0.1)] transform transition-all duration-300 scale-100 animate-scaleUp">
-        <div className="bg-white dark:bg-[#0c1017] rounded-xl p-6 space-y-5 border border-slate-200/60 dark:border-transparent">
-          {/* Header with Icon Badge */}
-          <div className="flex items-start justify-between gap-3">
-            <div className="flex items-center gap-3">
-              <div className={`w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 ${colorStyles.iconBox}`}>
-                <AlertTriangleIcon size={20} className="w-5 h-5" />
-              </div>
-              <div>
-                <h3 className="text-base font-bold text-slate-900 dark:text-white tracking-tight">{title}</h3>
-                <span className={`text-[10px] font-mono px-2 py-0.5 rounded-full border mt-1 inline-block ${colorStyles.badge}`}>
-                  Action Validation
-                </span>
-              </div>
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#141619]/60 backdrop-blur-md"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby={titleId}
+      aria-describedby={descId}
+    >
+      <div
+        className="fixed inset-0"
+        onClick={!isLoading ? onClose : undefined}
+        aria-hidden="true"
+      />
+
+      <div className="relative z-10 w-full max-w-md rounded-lg bg-[#FFFFFF] dark:bg-[#181B1F] border border-[#141619]/20 dark:border-[#F3F2EE]/20 shadow-xl p-6 space-y-5">
+        <div className="flex items-start justify-between gap-4">
+          <div className="flex items-center gap-3 min-w-0">
+            <div
+              className={`w-10 h-10 rounded-md border flex items-center justify-center shrink-0 ${styles.iconBox}`}
+            >
+              <AlertTriangleIcon className="w-5 h-5" />
             </div>
-
-            <button
-              onClick={onClose}
-              disabled={isLoading}
-              className="w-8 h-8 rounded-lg bg-slate-100 dark:bg-white/[0.04] hover:bg-slate-200 dark:hover:bg-white/[0.08] text-slate-500 hover:text-slate-900 dark:hover:text-white flex items-center justify-center transition-all disabled:opacity-50"
+            <h2
+              id={titleId}
+              className="text-base font-bold tracking-tight text-[#141619] dark:text-[#F3F2EE]"
             >
-              <XIcon size={14} className="w-3.5 h-3.5" />
-            </button>
+              {title}
+            </h2>
           </div>
 
-          {/* Description & Target Item Name */}
-          <div className="space-y-3 pt-1">
-            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-sans">
-              {description}
-            </p>
+          <button
+            ref={closeButtonRef}
+            type="button"
+            onClick={onClose}
+            disabled={isLoading}
+            aria-label="Close confirmation dialog"
+            className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-md border border-[#141619]/15 dark:border-[#F3F2EE]/15 bg-[#F6F4EF] dark:bg-[#20242A] text-[#373D45] dark:text-[#C7CCD1] hover:text-[#141619] dark:hover:text-[#F3F2EE] transition-colors disabled:opacity-50 shrink-0"
+          >
+            <XIcon className="w-4 h-4" />
+          </button>
+        </div>
 
-            {itemName && (
-              <div className="p-3 rounded-lg bg-slate-50 dark:bg-black/40 border border-slate-200 dark:border-white/[0.08] font-mono text-xs text-slate-900 dark:text-white font-semibold break-all flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
-                <span>{itemName}</span>
-              </div>
-            )}
-          </div>
+        <div className="space-y-3">
+          <p id={descId} className="text-sm text-[#373D45] dark:text-[#C7CCD1] leading-relaxed">
+            {description}
+          </p>
 
-          {/* Action CTAs with Loader state */}
-          <div className="pt-3 border-t border-slate-200 dark:border-white/[0.08] flex items-center justify-end gap-2.5">
-            <button
-              type="button"
-              onClick={onClose}
-              disabled={isLoading}
-              className="px-4 py-2 rounded-lg bg-slate-100 dark:bg-white/[0.04] hover:bg-slate-200 dark:hover:bg-white/[0.08] text-slate-700 dark:text-slate-300 text-xs font-mono transition-all disabled:opacity-50"
-            >
-              {cancelLabel}
-            </button>
-            <button
-              type="button"
-              onClick={onConfirm}
-              disabled={isLoading}
-              className={`px-5 py-2 rounded-lg text-xs font-mono transition-all flex items-center gap-2 disabled:opacity-50 ${colorStyles.button}`}
-            >
-              {isLoading ? (
-                <>
-                  <RefreshIcon size={14} className="w-3.5 h-3.5 animate-spin" />
-                  <span>Processing...</span>
-                </>
-              ) : (
-                <span>{confirmLabel}</span>
-              )}
-            </button>
-          </div>
+          {itemName && (
+            <div className="px-3.5 py-2.5 rounded-md bg-[#F6F4EF] dark:bg-[#20242A] border border-[#141619]/12 dark:border-[#F3F2EE]/12">
+              <p className="text-xs font-mono font-medium text-[#141619] dark:text-[#F3F2EE] truncate">
+                {itemName}
+              </p>
+            </div>
+          )}
+        </div>
+
+        <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#141619]/12 dark:border-[#F3F2EE]/12">
+          <button
+            type="button"
+            onClick={onClose}
+            disabled={isLoading}
+            className="min-h-[44px] px-4 rounded-md border border-[#141619]/15 dark:border-[#F3F2EE]/15 bg-[#F6F4EF] dark:bg-[#20242A] hover:bg-[#ECE8DF] dark:hover:bg-[#20242A]/80 text-sm font-medium text-[#373D45] dark:text-[#C7CCD1] transition-colors disabled:opacity-50"
+          >
+            {cancelLabel}
+          </button>
+
+          <button
+            type="button"
+            onClick={onConfirm}
+            disabled={isLoading}
+            className={`min-h-[44px] px-4 rounded-md text-sm font-semibold inline-flex items-center gap-2 transition-colors disabled:opacity-60 ${styles.button}`}
+          >
+            {isLoading && <RefreshIcon className="w-4 h-4 animate-spin" />}
+            <span>{isLoading ? 'Processing...' : confirmLabel}</span>
+          </button>
         </div>
       </div>
     </div>

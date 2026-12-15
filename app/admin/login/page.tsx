@@ -3,12 +3,8 @@
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import {
-  EyeIcon,
-  EyeOffIcon,
-  AlertTriangleIcon,
-  ArrowRightIcon,
-} from '@/components/ui/icons';
+import ThemeToggle from '@/components/ThemeToggle';
+import { ArrowRightIcon, EyeIcon, EyeOffIcon, AlertTriangleIcon } from '@/components/ui/icons';
 
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -20,8 +16,8 @@ export default function AdminLoginPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setError(null);
     setLoading(true);
+    setError(null);
 
     try {
       const res = await fetch('/api/auth/login', {
@@ -30,126 +26,130 @@ export default function AdminLoginPage() {
         body: JSON.stringify({ email, password }),
       });
 
-      const json = await res.json();
+      const data = await res.json().catch(() => ({}));
 
       if (!res.ok) {
-        throw new Error(json.error || 'Invalid credentials');
+        setError(data.error || 'Authentication failed. Check your email and password.');
+        setLoading(false);
+        return;
       }
 
       router.push('/admin/dashboard');
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Authentication failed');
-    } finally {
+      router.refresh();
+    } catch {
+      setError('Unable to reach the server. Please try again.');
       setLoading(false);
     }
   };
 
   return (
-    <main className="min-h-screen bg-[#07090e] text-white flex items-center justify-center p-4 relative overflow-hidden ambient-mesh-grid">
-      {/* Ambient Radial Backlights */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
-      <div className="absolute bottom-1/4 right-1/3 w-80 h-80 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div className="min-h-screen bg-[#F6F4EF] dark:bg-[#111315] text-[#141619] dark:text-[#F3F2EE] flex flex-col justify-between p-4 sm:p-6">
+      <div className="w-full max-w-5xl mx-auto flex items-center justify-between">
+        <Link
+          href="/"
+          className="inline-flex items-center gap-2 min-h-[44px] px-3 rounded-md text-xs font-medium text-[#373D45] dark:text-[#C7CCD1] hover:text-[#141619] dark:hover:text-[#F3F2EE] hover:bg-[#ECE8DF] dark:hover:bg-[#181B1F] transition-colors"
+        >
+          <span>Back to Portfolio</span>
+        </Link>
+        <ThemeToggle variant="segmented" />
+      </div>
 
-      {/* Double-Bezel Card Frame */}
-      <div className="relative w-full max-w-md p-1.5 rounded-3xl bg-white/[0.04] border border-white/[0.1] shadow-[0_25px_60px_-15px_rgba(0,0,0,0.9),inset_0_1px_1px_rgba(255,255,255,0.08)] backdrop-blur-2xl">
-        <div className="bg-[#0c1017] rounded-[calc(1.5rem-2px)] p-6 sm:p-8 space-y-6">
-          {/* Header Brand */}
-          <div className="text-center space-y-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[10px] font-mono bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 mb-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></span>
-              Secure Admin Console
+      <main className="w-full max-w-md mx-auto my-8">
+        <div className="rounded-lg bg-[#FFFFFF] dark:bg-[#181B1F] border border-[#141619]/15 dark:border-[#F3F2EE]/15 p-6 sm:p-8 shadow-sm">
+          <div className="mb-7 space-y-2">
+            <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-[#ECE8DF] dark:bg-[#20242A] text-[11px] font-mono uppercase tracking-wider text-[#A3320F] dark:text-[#F4784E]">
+              <span>Portfolio Admin</span>
             </div>
-            <h1 className="text-2xl font-extrabold tracking-tight text-white font-mono">
-              CHIEVO // AUTH
+            <h1 className="text-2xl font-bold tracking-tight text-[#141619] dark:text-[#F3F2EE]">
+              Sign in to Dashboard
             </h1>
-            <p className="text-xs font-mono text-slate-400">
-              Access the Edge-backed portfolio management terminal.
+            <p className="text-sm text-[#525A65] dark:text-[#9AA2AC]">
+              Manage projects, profile, gallery, and analytics.
             </p>
           </div>
 
-          {/* Form */}
-          <form onSubmit={handleSubmit} className="space-y-4">
+          {error && (
+            <div
+              role="alert"
+              className="mb-6 flex items-start gap-2.5 p-3.5 rounded-md border border-[#B91C1C]/30 bg-[#FEE2E2]/70 dark:bg-[#7F1D1D]/30 text-[#991B1B] dark:text-[#FCA5A5] text-sm"
+            >
+              <AlertTriangleIcon className="w-4 h-4 shrink-0 mt-0.5" />
+              <span>{error}</span>
+            </div>
+          )}
+
+          <form onSubmit={handleSubmit} className="space-y-5">
             <div className="space-y-1.5">
-              <label className="block text-xs font-mono text-slate-300 font-semibold">
-                Admin Identifier / Email
+              <label
+                htmlFor="admin-email"
+                className="block text-xs font-semibold uppercase tracking-wider text-[#373D45] dark:text-[#C7CCD1]"
+              >
+                Email Address
               </label>
-              <div className="relative">
-                <input
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="admin@chievo.com"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/[0.08] text-xs font-mono text-white placeholder:text-slate-600 focus:outline-none focus:border-cyan-500/60 focus:ring-1 focus:ring-cyan-500/30 transition-all"
-                />
-              </div>
+              <input
+                id="admin-email"
+                type="email"
+                name="email"
+                autoComplete="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="admin@cikalchievo.my.id"
+                className="w-full min-h-[44px] px-3.5 py-2.5 rounded-md bg-[#F6F4EF] dark:bg-[#111315] border border-[#141619]/20 dark:border-[#F3F2EE]/20 text-sm text-[#141619] dark:text-[#F3F2EE] placeholder-[#525A65] dark:placeholder-[#9AA2AC] focus:border-[#B83B14] dark:focus:border-[#E85D2F] transition-colors"
+              />
             </div>
 
             <div className="space-y-1.5">
-              <label className="block text-xs font-mono text-slate-300 font-semibold">
-                Secret Access Key / Password
+              <label
+                htmlFor="admin-password"
+                className="block text-xs font-semibold uppercase tracking-wider text-[#373D45] dark:text-[#C7CCD1]"
+              >
+                Password
               </label>
               <div className="relative">
                 <input
+                  id="admin-password"
                   type={showPassword ? 'text' : 'password'}
+                  name="password"
+                  autoComplete="current-password"
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="••••••••••••"
-                  className="w-full pl-3.5 pr-10 py-2.5 rounded-xl bg-black/40 border border-white/[0.08] text-xs font-mono text-white placeholder:text-slate-600 focus:outline-none focus:border-cyan-500/60 focus:ring-1 focus:ring-cyan-500/30 transition-all"
+                  placeholder="Enter your password"
+                  className="w-full min-h-[44px] pl-3.5 pr-12 py-2.5 rounded-md bg-[#F6F4EF] dark:bg-[#111315] border border-[#141619]/20 dark:border-[#F3F2EE]/20 text-sm text-[#141619] dark:text-[#F3F2EE] placeholder-[#525A65] dark:placeholder-[#9AA2AC] focus:border-[#B83B14] dark:focus:border-[#E85D2F] transition-colors"
                 />
                 <button
                   type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-200 transition-colors p-1"
-                  title={showPassword ? 'Hide password' : 'Show password'}
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  className="absolute right-0 top-0 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-r-md text-[#525A65] dark:text-[#9AA2AC] hover:text-[#141619] dark:hover:text-[#F3F2EE] transition-colors"
                 >
                   {showPassword ? <EyeOffIcon className="w-4 h-4" /> : <EyeIcon className="w-4 h-4" />}
                 </button>
               </div>
             </div>
 
-            {error && (
-              <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-400 text-xs font-mono flex items-center gap-2 animate-fadeIn">
-                <AlertTriangleIcon className="w-4 h-4 shrink-0" />
-                <span>{error}</span>
-              </div>
-            )}
-
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-2.5 rounded-xl bg-gradient-to-r from-cyan-400 to-cyan-500 hover:from-cyan-300 hover:to-cyan-400 text-black font-mono font-bold text-xs shadow-[0_0_20px_rgba(0,240,255,0.25)] transition-all active:scale-[0.98] disabled:opacity-50 flex items-center justify-center gap-2"
+              className="w-full min-h-[44px] px-4 py-2.5 rounded-md bg-[#B83B14] hover:bg-[#9D300F] dark:bg-[#E85D2F] dark:hover:bg-[#F4784E] text-[#FFFFFF] dark:text-[#111315] text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors disabled:opacity-60"
             >
               {loading ? (
-                <>
-                  <svg className="w-4 h-4 animate-spin text-black" viewBox="0 0 24 24" fill="none">
-                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                  </svg>
-                  <span>Authenticating Session...</span>
-                </>
+                <span>Signing in...</span>
               ) : (
                 <>
-                  <span>Authorize & Enter Console</span>
-                  <ArrowRightIcon className="w-3.5 h-3.5" />
+                  <span>Sign in</span>
+                  <ArrowRightIcon className="w-4 h-4" />
                 </>
               )}
             </button>
           </form>
-
-          {/* Return link */}
-          <div className="text-center pt-2 border-t border-white/[0.06]">
-            <Link
-              href="/"
-              className="text-xs font-mono text-slate-400 hover:text-cyan-400 transition-colors inline-flex items-center gap-1.5"
-            >
-              <ArrowRightIcon className="w-3.5 h-3.5 rotate-180" />
-              <span>Return to Public Website</span>
-            </Link>
-          </div>
         </div>
-      </div>
-    </main>
+      </main>
+
+      <footer className="w-full max-w-5xl mx-auto text-center text-xs font-mono text-[#525A65] dark:text-[#9AA2AC]">
+        Cikal Chievo Arment &middot; Portfolio CMS
+      </footer>
+    </div>
   );
 }

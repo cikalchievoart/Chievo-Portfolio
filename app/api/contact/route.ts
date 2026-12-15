@@ -157,39 +157,38 @@ export async function POST(request: Request) {
 
     const transporter = createTransporter();
     await transporter.sendMail({
-      from: `"Portfolio Contact System" <${process.env.EMAIL_USER}>`,
+      from: `"Cikal Chievo Arment Portfolio" <${process.env.EMAIL_USER}>`,
       to: process.env.EMAIL_USER,
       replyTo: safeEmail,
       subject: `[Portfolio] ${safeSubject} - ${safeName}`,
       html: `
         <!DOCTYPE html>
-        <html>
+        <html lang="en">
         <head>
           <meta charset="utf-8">
           <meta name="viewport" content="width=device-width, initial-scale=1.0">
         </head>
-        <body style="margin: 0; padding: 24px; background-color: #111315; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #F3F2EE;">
+        <body style="margin: 0; padding: 28px 16px; background-color: #F6F4EF; font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #141619;">
           <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0">
             <tr>
               <td align="center">
-                <table role="presentation" style="max-width: 600px; width: 100%; background-color: #181B1F; border: 1px solid #2C313A; border-radius: 8px; overflow: hidden;" cellspacing="0" cellpadding="0">
-                  
-                  <!-- Header -->
+                <table role="presentation" style="max-width: 600px; width: 100%; background-color: #FFFFFF; border: 1px solid #D9D6CE; border-radius: 8px; overflow: hidden;" cellspacing="0" cellpadding="0">
+
                   <tr>
-                    <td style="padding: 24px 28px; background-color: #181B1F; border-bottom: 1px solid #2C313A;">
+                    <td style="padding: 24px 28px; background-color: #FFFFFF; border-bottom: 1px solid #E5E1D8;">
                       <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
                         <tr>
-                          <td>
-                            <div style="font-family: 'Courier New', Courier, monospace; font-size: 11px; color: #F4784E; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px;">
+                          <td valign="top">
+                            <div style="font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11px; color: #A3320F; font-weight: 600; margin-bottom: 6px;">
                               Portfolio Inquiry
                             </div>
-                            <h1 style="margin: 0; font-size: 20px; font-weight: 700; color: #F3F2EE;">
+                            <h1 style="margin: 0; font-size: 20px; font-weight: 700; line-height: 1.3; color: #141619;">
                               ${safeSubject}
                             </h1>
                           </td>
-                          <td align="right" valign="top">
-                            <span style="display: inline-block; background-color: #162B22; border: 1px solid #1E5A3E; border-radius: 4px; padding: 4px 10px; font-size: 10px; font-family: 'Courier New', Courier, monospace; color: #34D399; white-space: nowrap;">
-                              CAPTCHA VERIFIED
+                          <td align="right" valign="top" style="padding-left: 12px;">
+                            <span style="display: inline-block; background-color: #E6F4ED; border: 1px solid #B7DFCA; border-radius: 4px; padding: 4px 10px; font-size: 11px; font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; color: #0F6E47; font-weight: 600; white-space: nowrap;">
+                              Verified
                             </span>
                           </td>
                         </tr>
@@ -197,32 +196,41 @@ export async function POST(request: Request) {
                     </td>
                   </tr>
 
-                  <!-- Metadata Grid -->
                   <tr>
-                    <td style="padding: 20px 28px; background-color: #14171A; border-bottom: 1px solid #2C313A;">
+                    <td style="padding: 18px 28px; background-color: #ECE8DF; border-bottom: 1px solid #E0DCD2;">
                       <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
                         <tr>
-                          <td width="50%" style="padding-bottom: 10px;">
-                            <div style="font-size: 11px; font-family: 'Courier New', Courier, monospace; color: #9AA2AC;">SENDER</div>
-                            <div style="font-size: 14px; font-weight: 600; color: #F3F2EE; margin-top: 2px;">${safeName}</div>
+                          <td width="50%" valign="top" style="padding-bottom: 12px; padding-right: 12px;">
+                            <div style="font-size: 11px; font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; color: #525A65; margin-bottom: 2px;">
+                              Sender
+                            </div>
+                            <div style="font-size: 14px; font-weight: 600; color: #141619;">
+                              ${safeName}
+                            </div>
                           </td>
-                          <td width="50%" style="padding-bottom: 10px;">
-                            <div style="font-size: 11px; font-family: 'Courier New', Courier, monospace; color: #9AA2AC;">EMAIL</div>
-                            <div style="font-size: 14px; font-family: 'Courier New', Courier, monospace; color: #F4784E; margin-top: 2px;">
-                              <a href="mailto:${safeEmail}" style="color: #F4784E; text-decoration: none;">${safeEmail}</a>
+                          <td width="50%" valign="top" style="padding-bottom: 12px;">
+                            <div style="font-size: 11px; font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; color: #525A65; margin-bottom: 2px;">
+                              Email
+                            </div>
+                            <div style="font-size: 13px; font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;">
+                              <a href="mailto:${safeEmail}" style="color: #A3320F; text-decoration: underline;">${safeEmail}</a>
                             </div>
                           </td>
                         </tr>
                         <tr>
-                          <td width="50%">
-                            <div style="font-size: 11px; font-family: 'Courier New', Courier, monospace; color: #9AA2AC;">DATE &amp; TIME</div>
-                            <div style="font-size: 12px; font-family: 'Courier New', Courier, monospace; color: #C7CCD1; margin-top: 2px;">
+                          <td width="50%" valign="top" style="padding-right: 12px;">
+                            <div style="font-size: 11px; font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; color: #525A65; margin-bottom: 2px;">
+                              Sent (WIB)
+                            </div>
+                            <div style="font-size: 12px; font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; color: #373D45;">
                               ${new Date().toLocaleString("en-US", { timeZone: "Asia/Jakarta" })} WIB
                             </div>
                           </td>
-                          <td width="50%">
-                            <div style="font-size: 11px; font-family: 'Courier New', Courier, monospace; color: #9AA2AC;">VERIFICATION</div>
-                            <div style="font-size: 12px; font-family: 'Courier New', Courier, monospace; color: #34D399; margin-top: 2px;">
+                          <td width="50%" valign="top">
+                            <div style="font-size: 11px; font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; color: #525A65; margin-bottom: 2px;">
+                              Verification
+                            </div>
+                            <div style="font-size: 12px; font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; color: #0F6E47; font-weight: 600;">
                               CAPTCHA Passed
                             </div>
                           </td>
@@ -231,31 +239,35 @@ export async function POST(request: Request) {
                     </td>
                   </tr>
 
-                  <!-- Message Body -->
                   <tr>
-                    <td style="padding: 28px;">
-                      <div style="font-size: 11px; font-family: 'Courier New', Courier, monospace; color: #9AA2AC; margin-bottom: 8px;">
-                        MESSAGE:
+                    <td style="padding: 24px 28px;">
+                      <div style="font-size: 11px; font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; color: #525A65; margin-bottom: 10px;">
+                        Message
                       </div>
-                      <div style="background-color: #111315; border-left: 3px solid #E85D2F; border-radius: 0 6px 6px 0; padding: 16px 20px; font-size: 14px; line-height: 1.6; color: #F3F2EE; white-space: pre-wrap; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+                      <div style="background-color: #F6F4EF; border-left: 3px solid #B83B14; border-radius: 0 6px 6px 0; padding: 16px 18px; font-size: 14px; line-height: 1.65; color: #141619; white-space: pre-wrap;">
 ${safeMessage}
                       </div>
 
-                      <!-- Quick Action Button -->
-                      <div style="margin-top: 24px; text-align: center;">
-                        <a href="mailto:${safeEmail}?subject=Re: ${encodeURIComponent(subject)}" style="display: inline-block; background-color: #E85D2F; color: #111315; text-decoration: none; font-size: 13px; font-weight: 700; padding: 12px 24px; border-radius: 6px;">
+                      <div style="margin-top: 24px;">
+                        <a href="mailto:${safeEmail}?subject=Re: ${encodeURIComponent(subject)}" style="display: inline-block; background-color: #B83B14; color: #FFFFFF; text-decoration: none; font-size: 13px; font-weight: 600; padding: 12px 22px; border-radius: 6px;">
                           Reply via Email
                         </a>
                       </div>
                     </td>
                   </tr>
 
-                  <!-- Footer -->
                   <tr>
-                    <td style="padding: 16px 28px; background-color: #14171A; border-top: 1px solid #2C313A; text-align: center;">
-                      <p style="margin: 0; font-size: 11px; font-family: 'Courier New', Courier, monospace; color: #9AA2AC;">
-                        Cikal Chievo Arment Portfolio
-                      </p>
+                    <td style="padding: 16px 28px; background-color: #F6F4EF; border-top: 1px solid #E5E1D8;">
+                      <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
+                        <tr>
+                          <td style="font-size: 11px; font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; color: #525A65;">
+                            Cikal Chievo Arment
+                          </td>
+                          <td align="right" style="font-size: 11px; font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; color: #525A65;">
+                            chievo-portfolio.vercel.app
+                          </td>
+                        </tr>
+                      </table>
                     </td>
                   </tr>
 

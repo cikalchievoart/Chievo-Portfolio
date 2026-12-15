@@ -31,7 +31,7 @@ export default function Footer() {
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-md overflow-hidden border border-[#78808A] dark:border-[#626A75] flex-shrink-0 bg-[#FFFFFF] dark:bg-[#181B1F]">
               <img
-                src="/images/profil.png"
+                src="/images/profil.jpg"
                 alt="Cikal Chievo Arment"
                 width={40}
                 height={40}

@@ -12,7 +12,7 @@ export interface ProfileData {
 
 export const profileData: ProfileData = {
   name: "Cikal Chievo Arment",
-  avatarUrl: "/images/profil.png",
+  avatarUrl: "/images/profil.jpg",
   headlineRoles: ["IT & Multimedia Enthusiast"],
   bio: "Multimedia Engineering Technology graduate who builds Unity VR games, hardware-linked simulators, and reliable IT infrastructure. I connect physical sensors directly to interactive software.",
   location: "Batam, Riau Islands, Indonesia",

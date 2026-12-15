@@ -4,8 +4,14 @@ import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import ThemeToggle from '@/components/ThemeToggle';
+import { ArrowRightIcon } from '@/components/ui/icons';
 
-export default function AdminHeader() {
+interface AdminHeaderProps {
+  onMenuClick: () => void;
+  isMenuOpen: boolean;
+}
+
+export default function AdminHeader({ onMenuClick, isMenuOpen }: AdminHeaderProps) {
   const router = useRouter();
   const [time, setTime] = useState<string>('');
 
@@ -13,17 +19,15 @@ export default function AdminHeader() {
     const updateTime = () => {
       const now = new Date();
       setTime(
-        now.toLocaleTimeString('en-US', {
-          timeZone: 'Asia/Jakarta',
+        now.toLocaleTimeString('id-ID', {
           hour: '2-digit',
           minute: '2-digit',
-          second: '2-digit',
-          hour12: false,
-        })
+          timeZone: 'Asia/Jakarta',
+        }) + ' WIB'
       );
     };
     updateTime();
-    const timer = setInterval(updateTime, 1000);
+    const timer = setInterval(updateTime, 15000);
     return () => clearInterval(timer);
   }, []);
 
@@ -33,54 +37,68 @@ export default function AdminHeader() {
   };
 
   return (
-    <header className="h-16 bg-white/80 dark:bg-[#07090e]/90 backdrop-blur-2xl border-b border-slate-200 dark:border-white/[0.08] px-6 flex items-center justify-between sticky top-0 z-40 transition-colors duration-300">
-      {/* Left HUD Information */}
-      <div className="flex items-center gap-4">
-        {time && (
-          <div className="hidden md:flex items-center gap-1.5 text-[11px] font-mono text-slate-500 dark:text-slate-400">
-            <span>WIB:</span>
-            <span className="text-cyan-600 dark:text-cyan-400 font-semibold">{time}</span>
-          </div>
-        )}
+    <header className="h-16 sticky top-0 z-30 bg-[#FFFFFF] dark:bg-[#181B1F] border-b border-[#141619]/15 dark:border-[#F3F2EE]/15 px-4 sm:px-6 flex items-center justify-between gap-3">
+      <div className="flex items-center gap-3 min-w-0">
+        <button
+          type="button"
+          onClick={onMenuClick}
+          aria-label="Open navigation menu"
+          aria-expanded={isMenuOpen}
+          aria-controls="admin-sidebar"
+          className="lg:hidden min-w-[44px] min-h-[44px] flex items-center justify-center rounded-md border border-[#141619]/15 dark:border-[#F3F2EE]/15 bg-[#F6F4EF] dark:bg-[#20242A] text-[#141619] dark:text-[#F3F2EE] hover:bg-[#ECE8DF] dark:hover:bg-[#20242A]/80 transition-colors"
+        >
+          <svg
+            className="w-5 h-5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+
+        <div className="hidden sm:flex items-center gap-2.5 text-xs font-mono text-[#525A65] dark:text-[#9AA2AC]">
+          <span className="text-[#141619] dark:text-[#F3F2EE] font-medium">Admin Studio</span>
+          {time && (
+            <>
+              <span aria-hidden="true">/</span>
+              <span className="tabular-nums">{time}</span>
+            </>
+          )}
+        </div>
       </div>
 
-      {/* Right Controls: Theme Switcher, API Contract & Profile */}
-      <div className="flex items-center gap-3">
-        {/* Landing Page Theme Switcher */}
-        <ThemeToggle />
+      <div className="flex items-center gap-2 sm:gap-3">
+        <ThemeToggle variant="segmented" />
 
         <Link
           href="/api-doc"
-          className="hidden sm:flex px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-white/[0.03] hover:bg-slate-200 dark:hover:bg-white/[0.07] border border-slate-200 dark:border-white/[0.08] text-xs font-mono text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all items-center gap-1.5"
+          className="hidden md:inline-flex items-center min-h-[44px] px-3 rounded-md border border-[#141619]/15 dark:border-[#F3F2EE]/15 bg-[#F6F4EF] dark:bg-[#20242A] text-xs font-medium text-[#373D45] dark:text-[#C7CCD1] hover:text-[#141619] dark:hover:text-[#F3F2EE] hover:bg-[#ECE8DF] transition-colors"
         >
-          <span className="w-1.5 h-1.5 rounded-full bg-amber-500 dark:bg-amber-400"></span>
-          <span>API Contract</span>
+          API Docs
         </Link>
 
-        {/* User Session Chip & Logout */}
-        <div className="flex items-center gap-2 pl-2 border-l border-slate-200 dark:border-white/[0.08]">
-          <div className="flex items-center gap-2 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-white/[0.02] border border-slate-200 dark:border-white/[0.06]">
-            <div className="w-6 h-6 rounded-full bg-gradient-to-tr from-cyan-500 to-indigo-500 flex items-center justify-center text-[10px] font-bold text-white font-mono shadow-sm">
-              CA
-            </div>
-            <span className="text-xs font-mono text-slate-700 dark:text-slate-300 hidden sm:inline font-medium">
-              Cikal Chievo
-            </span>
+        <div className="hidden xl:flex items-center gap-2 pl-2 border-l border-[#141619]/12 dark:border-[#F3F2EE]/12">
+          <div className="text-right leading-tight">
+            <p className="text-xs font-semibold text-[#141619] dark:text-[#F3F2EE]">Cikal Chievo</p>
+            <p className="text-[11px] font-mono text-[#525A65] dark:text-[#9AA2AC]">Administrator</p>
           </div>
-
-          <button
-            onClick={handleLogout}
-            title="Log out of CMS"
-            className="p-2 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 border border-rose-500/20 transition-all text-xs font-mono flex items-center gap-1"
-          >
-            <svg width={14} height={14} className="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
-              <polyline points="16 17 21 12 16 7" />
-              <line x1="21" x2="9" y1="12" y2="12" />
-            </svg>
-            <span className="hidden sm:inline">Logout</span>
-          </button>
         </div>
+
+        <button
+          type="button"
+          onClick={handleLogout}
+          className="inline-flex items-center gap-2 min-h-[44px] px-3.5 rounded-md border border-[#B91C1C]/25 dark:border-[#FCA5A5]/25 bg-[#FEE2E2]/60 dark:bg-[#7F1D1D]/30 hover:bg-[#FEE2E2] dark:hover:bg-[#7F1D1D]/50 text-[#991B1B] dark:text-[#FCA5A5] text-xs font-semibold transition-colors"
+        >
+          <span>Logout</span>
+          <ArrowRightIcon className="w-3.5 h-3.5" />
+        </button>
       </div>
     </header>
   );

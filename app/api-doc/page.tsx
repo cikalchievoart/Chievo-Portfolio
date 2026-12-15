@@ -1,5 +1,6 @@
 import { getApiDocs } from '@/lib/swagger';
 import SwaggerViewer from '@/components/SwaggerViewer';
+import ThemeToggle from '@/components/ThemeToggle';
 import Link from 'next/link';
 import { Metadata } from 'next';
 import { ArrowRightIcon } from '@/components/ui/icons';
@@ -13,36 +14,32 @@ export default async function ApiDocPage() {
   const spec = await getApiDocs();
 
   return (
-    <main className="min-h-screen bg-[#07090e] text-white p-4 sm:p-8 relative overflow-hidden">
-      {/* Ambient Radial Backlights */}
-      <div className="absolute top-0 left-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
-      <div className="absolute top-1/3 right-1/4 w-80 h-80 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
-
-      <div className="max-w-7xl mx-auto space-y-6 relative z-10">
-        <header className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-6 border-b border-white/10">
+    <main className="min-h-screen bg-[#F6F4EF] dark:bg-[#111315] text-[#141619] dark:text-[#F3F2EE] p-4 sm:p-8">
+      <div className="max-w-7xl mx-auto space-y-6">
+        <header className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-[#141619]/15 dark:border-[#F3F2EE]/15">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 mb-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></span>
-              OpenAPI 3.0 Spec
-            </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
+            <p className="text-xs font-mono uppercase tracking-wider text-[#A3320F] dark:text-[#F4784E]">
+              OpenAPI 3.0 Specification
+            </p>
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#141619] dark:text-[#F3F2EE] mt-1">
               Interactive API Documentation
             </h1>
-            <p className="text-sm text-slate-400 mt-1">
-              Explore and test API endpoints for portfolio projects, gallery, skills, and authentication.
+            <p className="text-sm text-[#525A65] dark:text-[#9AA2AC] mt-1">
+              Explore and test portfolio endpoints for projects, gallery, skills, and authentication.
             </p>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
+            <ThemeToggle variant="segmented" />
             <Link
               href="/admin/dashboard"
-              className="px-4 py-2 text-xs font-mono font-medium rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white border border-white/10 transition-all flex items-center gap-2"
+              className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-md bg-[#FFFFFF] dark:bg-[#181B1F] hover:bg-[#ECE8DF] dark:hover:bg-[#20242A] border border-[#141619]/15 dark:border-[#F3F2EE]/15 text-xs font-semibold text-[#141619] dark:text-[#F3F2EE] transition-colors"
             >
-              <span>Admin Console</span>
+              <span>Admin Dashboard</span>
             </Link>
             <Link
               href="/"
-              className="px-4 py-2 text-xs font-mono font-medium rounded-xl bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-300 hover:text-cyan-200 border border-cyan-500/30 transition-all flex items-center gap-1.5"
+              className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-md bg-[#B83B14] hover:bg-[#9D300F] dark:bg-[#E85D2F] dark:hover:bg-[#F4784E] text-[#FFFFFF] dark:text-[#111315] text-xs font-semibold transition-colors"
             >
               <ArrowRightIcon className="w-3.5 h-3.5 rotate-180" />
               <span>Back to Portfolio</span>
