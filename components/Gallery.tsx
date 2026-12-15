@@ -145,6 +145,8 @@ export default function Gallery({ items }: GalleryProps = {}) {
                           <img
                             src={imgSrc}
                             alt={`${item.title} photo ${imgIdx + 1}`}
+                            width={1280}
+                            height={720}
                             className="w-full h-full object-cover"
                             loading="lazy"
                           />
@@ -195,6 +197,8 @@ export default function Gallery({ items }: GalleryProps = {}) {
                           <img
                             src={thumbSrc}
                             alt={`Thumbnail ${tIdx + 1}`}
+                            width={80}
+                            height={48}
                             className="w-full h-full object-cover"
                           />
                         </button>

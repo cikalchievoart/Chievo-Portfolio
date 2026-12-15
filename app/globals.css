@@ -115,6 +115,43 @@ h1, h2, h3, .font-display {
   outline-offset: 2px;
 }
 
+/* R-39: Pointer affordance on enabled interactive controls, not-allowed on disabled */
+a[href],
+button:not(:disabled),
+summary,
+select:not(:disabled),
+input[type="checkbox"]:not(:disabled),
+input[type="radio"]:not(:disabled),
+[role="button"]:not([aria-disabled="true"]),
+[role="tab"]:not([aria-disabled="true"]),
+[role="switch"]:not([aria-disabled="true"]),
+label[for] {
+  cursor: pointer;
+}
+
+button:disabled,
+select:disabled,
+input:disabled,
+[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
+/* R-39: Respect user reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 /* Smooth custom scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
@@ -134,153 +171,12 @@ h1, h2, h3, .font-display {
   background: var(--scrollbar-thumb-hover);
 }
 
-/* ==========================================================================
-   Background Aesthetics & Micro-Textures
-   ========================================================================== */
+/* Admin login subtle grid surface */
 .ambient-mesh-grid {
-  background-image: 
+  background-image:
     linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
   background-size: 40px 40px;
-}
-
-.radial-glow-cyan {
-  background: radial-gradient(circle at 50% 0%, rgba(8, 145, 178, 0.12) 0%, rgba(248, 250, 252, 0) 70%);
-}
-.dark .radial-glow-cyan {
-  background: radial-gradient(circle at 50% 0%, rgba(0, 240, 255, 0.12) 0%, rgba(7, 9, 14, 0) 70%);
-}
-
-.radial-glow-indigo {
-  background: radial-gradient(circle at 50% 50%, rgba(99, 102, 241, 0.08) 0%, rgba(248, 250, 252, 0) 70%);
-}
-.dark .radial-glow-indigo {
-  background: radial-gradient(circle at 50% 50%, rgba(99, 102, 241, 0.1) 0%, rgba(7, 9, 14, 0) 70%);
-}
-
-/* ==========================================================================
-   Double-Bezel (Doppelrand) Nested Architecture
-   ========================================================================== */
-.bezel-container {
-  position: relative;
-  border-radius: 1.25rem;
-  padding: 1px;
-  background: linear-gradient(180deg, rgba(15, 23, 42, 0.08) 0%, rgba(15, 23, 42, 0.02) 100%);
-  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.06);
-  transition: all 0.4s var(--ease-spring);
-}
-
-.dark .bezel-container {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.03) 100%);
-  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7);
-}
-
-.bezel-container:hover {
-  background: linear-gradient(180deg, rgba(8, 145, 178, 0.3) 0%, rgba(99, 102, 241, 0.15) 100%);
-  box-shadow: 0 20px 40px -12px rgba(8, 145, 178, 0.15);
-}
-
-.dark .bezel-container:hover {
-  background: linear-gradient(180deg, rgba(0, 240, 255, 0.3) 0%, rgba(99, 102, 241, 0.15) 100%);
-  box-shadow: 0 25px 50px -12px rgba(0, 240, 255, 0.12);
-}
-
-.bezel-inner {
-  border-radius: calc(1.25rem - 1px);
-  background-color: var(--surface-card);
-  height: 100%;
-  width: 100%;
-  position: relative;
-  overflow: hidden;
-  transition: background-color 0.3s ease;
-}
-
-/* ==========================================================================
-   Spotlight Cursor Effect
-   ========================================================================== */
-.spotlight-card {
-  position: relative;
-  overflow: hidden;
-}
-
-.spotlight-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    600px circle at var(--mouse-x, -1000px) var(--mouse-y, -1000px),
-    rgba(8, 145, 178, 0.07),
-    transparent 45%
-  );
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  pointer-events: none;
-  z-index: 10;
-}
-
-.dark .spotlight-card::before {
-  background: radial-gradient(
-    600px circle at var(--mouse-x, -1000px) var(--mouse-y, -1000px),
-    rgba(0, 240, 255, 0.09),
-    transparent 45%
-  );
-}
-
-.spotlight-card:hover::before {
-  opacity: 1;
-}
-
-/* ==========================================================================
-   Kinetic Motion & Micro-Interactions
-   ========================================================================== */
-.kinetic-spring {
-  transition: all 0.5s var(--ease-spring);
-}
-
-.button-nested-arrow {
-  transition: transform 0.35s var(--ease-spring);
-}
-
-.group:hover .button-nested-arrow {
-  transform: translate(2px, -2px);
-}
-
-/* Syntax Highlighting Mockup */
-.code-token-keyword { color: #f43f5e; font-weight: 600; }
-.code-token-type { color: #0284c7; }
-.dark .code-token-type { color: #00f0ff; }
-.code-token-function { color: #6366f1; }
-.dark .code-token-function { color: #818cf8; }
-.code-token-string { color: #059669; }
-.dark .code-token-string { color: #10b981; }
-.code-token-comment { color: #64748b; font-style: italic; }
-.code-token-number { color: #d97706; }
-.dark .code-token-number { color: #fbbf24; }
-
-/* Pulse Glow & Keyframes */
-@keyframes subtleFloat {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-6px); }
-}
-
-.animate-subtle-float {
-  animation: subtleFloat 6s ease-in-out infinite;
-}
-
-@keyframes gradientX {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-}
-
-.animate-gradient-x {
-  background-size: 200% 200%;
-  animation: gradientX 5s ease infinite;
-}
-
-/* Backdrop blur & Dynamic Nav fix */
-.nav-island-blur {
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
 }
 
 /* Skill & Project card expansion motion */

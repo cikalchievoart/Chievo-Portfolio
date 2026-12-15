@@ -103,6 +103,9 @@ export default function Hero({ profile, projectCount }: HeroProps) {
                 <img
                   src={formatMediaUrl(p.avatarUrl)}
                   alt={p.name}
+                  width={400}
+                  height={400}
+                  fetchPriority="high"
                   className="w-full h-full object-cover"
                 />
               </div>

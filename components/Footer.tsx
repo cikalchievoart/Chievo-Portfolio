@@ -33,6 +33,8 @@ export default function Footer() {
               <img
                 src="/images/profil.png"
                 alt="Cikal Chievo Arment"
+                width={40}
+                height={40}
                 className="w-full h-full object-cover"
               />
             </div>

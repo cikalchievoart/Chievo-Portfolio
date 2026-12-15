@@ -160,7 +160,7 @@ export async function POST(request: Request) {
       from: `"Portfolio Contact System" <${process.env.EMAIL_USER}>`,
       to: process.env.EMAIL_USER,
       replyTo: safeEmail,
-      subject: `[Portfolio] ${safeSubject} — ${safeName}`,
+      subject: `[Portfolio] ${safeSubject} - ${safeName}`,
       html: `
         <!DOCTYPE html>
         <html>
@@ -168,28 +168,28 @@ export async function POST(request: Request) {
           <meta charset="utf-8">
           <meta name="viewport" content="width=device-width, initial-scale=1.0">
         </head>
-        <body style="margin: 0; padding: 24px; background-color: #07090e; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #e2e8f0;">
+        <body style="margin: 0; padding: 24px; background-color: #111315; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #F3F2EE;">
           <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0">
             <tr>
               <td align="center">
-                <table role="presentation" style="max-width: 600px; width: 100%; background-color: #0c1017; border: 1px solid rgba(0, 240, 255, 0.25); border-radius: 16px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.8);" cellspacing="0" cellpadding="0">
+                <table role="presentation" style="max-width: 600px; width: 100%; background-color: #181B1F; border: 1px solid #2C313A; border-radius: 8px; overflow: hidden;" cellspacing="0" cellpadding="0">
                   
                   <!-- Header -->
                   <tr>
-                    <td style="padding: 24px 28px; background: linear-gradient(180deg, rgba(0, 240, 255, 0.08) 0%, rgba(99, 102, 241, 0.04) 100%); border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
+                    <td style="padding: 24px 28px; background-color: #181B1F; border-bottom: 1px solid #2C313A;">
                       <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
                         <tr>
                           <td>
-                            <div style="font-family: 'Courier New', Courier, monospace; font-size: 11px; color: #00f0ff; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 4px;">
-                              INCOMING PORTFOLIO DISPATCH
+                            <div style="font-family: 'Courier New', Courier, monospace; font-size: 11px; color: #F4784E; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px;">
+                              Portfolio Inquiry
                             </div>
-                            <h1 style="margin: 0; font-size: 20px; font-weight: 700; color: #ffffff;">
+                            <h1 style="margin: 0; font-size: 20px; font-weight: 700; color: #F3F2EE;">
                               ${safeSubject}
                             </h1>
                           </td>
                           <td align="right" valign="top">
-                            <span style="display: inline-block; background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.4); border-radius: 20px; padding: 4px 10px; font-size: 10px; font-family: 'Courier New', Courier, monospace; color: #10b981; white-space: nowrap;">
-                              ● CAPTCHA VERIFIED
+                            <span style="display: inline-block; background-color: #162B22; border: 1px solid #1E5A3E; border-radius: 4px; padding: 4px 10px; font-size: 10px; font-family: 'Courier New', Courier, monospace; color: #34D399; white-space: nowrap;">
+                              CAPTCHA VERIFIED
                             </span>
                           </td>
                         </tr>
@@ -199,31 +199,31 @@ export async function POST(request: Request) {
 
                   <!-- Metadata Grid -->
                   <tr>
-                    <td style="padding: 20px 28px; background-color: #07090e; border-bottom: 1px solid rgba(255, 255, 255, 0.05);">
+                    <td style="padding: 20px 28px; background-color: #14171A; border-bottom: 1px solid #2C313A;">
                       <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
                         <tr>
                           <td width="50%" style="padding-bottom: 10px;">
-                            <div style="font-size: 11px; font-family: 'Courier New', Courier, monospace; color: #64748b;">SENDER</div>
-                            <div style="font-size: 14px; font-weight: 600; color: #f8fafc; margin-top: 2px;">${safeName}</div>
+                            <div style="font-size: 11px; font-family: 'Courier New', Courier, monospace; color: #9AA2AC;">SENDER</div>
+                            <div style="font-size: 14px; font-weight: 600; color: #F3F2EE; margin-top: 2px;">${safeName}</div>
                           </td>
                           <td width="50%" style="padding-bottom: 10px;">
-                            <div style="font-size: 11px; font-family: 'Courier New', Courier, monospace; color: #64748b;">EMAIL</div>
-                            <div style="font-size: 14px; font-family: 'Courier New', Courier, monospace; color: #00f0ff; margin-top: 2px;">
-                              <a href="mailto:${safeEmail}" style="color: #00f0ff; text-decoration: none;">${safeEmail}</a>
+                            <div style="font-size: 11px; font-family: 'Courier New', Courier, monospace; color: #9AA2AC;">EMAIL</div>
+                            <div style="font-size: 14px; font-family: 'Courier New', Courier, monospace; color: #F4784E; margin-top: 2px;">
+                              <a href="mailto:${safeEmail}" style="color: #F4784E; text-decoration: none;">${safeEmail}</a>
                             </div>
                           </td>
                         </tr>
                         <tr>
                           <td width="50%">
-                            <div style="font-size: 11px; font-family: 'Courier New', Courier, monospace; color: #64748b;">DATE & TIME</div>
-                            <div style="font-size: 12px; font-family: 'Courier New', Courier, monospace; color: #cbd5e1; margin-top: 2px;">
+                            <div style="font-size: 11px; font-family: 'Courier New', Courier, monospace; color: #9AA2AC;">DATE &amp; TIME</div>
+                            <div style="font-size: 12px; font-family: 'Courier New', Courier, monospace; color: #C7CCD1; margin-top: 2px;">
                               ${new Date().toLocaleString("en-US", { timeZone: "Asia/Jakarta" })} WIB
                             </div>
                           </td>
                           <td width="50%">
-                            <div style="font-size: 11px; font-family: 'Courier New', Courier, monospace; color: #64748b;">VERIFICATION</div>
-                            <div style="font-size: 12px; font-family: 'Courier New', Courier, monospace; color: #10b981; margin-top: 2px;">
-                              Security CAPTCHA Passed
+                            <div style="font-size: 11px; font-family: 'Courier New', Courier, monospace; color: #9AA2AC;">VERIFICATION</div>
+                            <div style="font-size: 12px; font-family: 'Courier New', Courier, monospace; color: #34D399; margin-top: 2px;">
+                              CAPTCHA Passed
                             </div>
                           </td>
                         </tr>
@@ -234,17 +234,17 @@ export async function POST(request: Request) {
                   <!-- Message Body -->
                   <tr>
                     <td style="padding: 28px;">
-                      <div style="font-size: 11px; font-family: 'Courier New', Courier, monospace; color: #64748b; margin-bottom: 8px;">
-                        MESSAGE BODY:
+                      <div style="font-size: 11px; font-family: 'Courier New', Courier, monospace; color: #9AA2AC; margin-bottom: 8px;">
+                        MESSAGE:
                       </div>
-                      <div style="background-color: #07090e; border-left: 3px solid #00f0ff; border-radius: 0 8px 8px 0; padding: 16px 20px; font-size: 14px; line-height: 1.6; color: #e2e8f0; white-space: pre-wrap; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+                      <div style="background-color: #111315; border-left: 3px solid #E85D2F; border-radius: 0 6px 6px 0; padding: 16px 20px; font-size: 14px; line-height: 1.6; color: #F3F2EE; white-space: pre-wrap; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
 ${safeMessage}
                       </div>
 
                       <!-- Quick Action Button -->
                       <div style="margin-top: 24px; text-align: center;">
-                        <a href="mailto:${safeEmail}?subject=Re: ${encodeURIComponent(subject)}" style="display: inline-block; background: linear-gradient(135deg, #00f0ff 0%, #6366f1 100%); color: #07090e; text-decoration: none; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; padding: 12px 28px; border-radius: 9999px; box-shadow: 0 4px 15px rgba(0, 240, 255, 0.3);">
-                          Direct Reply via Email →
+                        <a href="mailto:${safeEmail}?subject=Re: ${encodeURIComponent(subject)}" style="display: inline-block; background-color: #E85D2F; color: #111315; text-decoration: none; font-size: 13px; font-weight: 700; padding: 12px 24px; border-radius: 6px;">
+                          Reply via Email
                         </a>
                       </div>
                     </td>
@@ -252,9 +252,9 @@ ${safeMessage}
 
                   <!-- Footer -->
                   <tr>
-                    <td style="padding: 16px 28px; background-color: #07090e; border-top: 1px solid rgba(255, 255, 255, 0.05); text-align: center;">
-                      <p style="margin: 0; font-size: 11px; font-family: 'Courier New', Courier, monospace; color: #475569;">
-                        Cikal Chievo Arment Portfolio Automated Dispatch Server
+                    <td style="padding: 16px 28px; background-color: #14171A; border-top: 1px solid #2C313A; text-align: center;">
+                      <p style="margin: 0; font-size: 11px; font-family: 'Courier New', Courier, monospace; color: #9AA2AC;">
+                        Cikal Chievo Arment Portfolio
                       </p>
                     </td>
                   </tr>

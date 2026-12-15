@@ -1,6 +1,48 @@
 {
   "version": 1,
   "skills": {
+    "antislop": {
+      "source": "miqdadbadjuber/anti-slop",
+      "sourceType": "github",
+      "skillPath": "skills/antislop/SKILL.md",
+      "computedHash": "71770bc33efdf85980c5b7359854ab3ff49f169a03cb611388f164e42d236dad9"
+    },
+    "antislop-code": {
+      "source": "miqdadbadjuber/anti-slop",
+      "sourceType": "github",
+      "skillPath": "skills/antislop-code/SKILL.md",
+      "computedHash": "ea786f750bc5b7359854ab3ff49f169a03cb611388f164e42d236dad9ebb274f"
+    },
+    "antislop-copywriting": {
+      "source": "miqdadbadjuber/anti-slop",
+      "sourceType": "github",
+      "skillPath": "skills/antislop-copywriting/SKILL.md",
+      "computedHash": "7c038c3e4cf5d563acb60b3386938f7bad67108a76bb7f2f924ec94bffdba076"
+    },
+    "antislop-human": {
+      "source": "miqdadbadjuber/anti-slop",
+      "sourceType": "github",
+      "skillPath": "skills/antislop-human/SKILL.md",
+      "computedHash": "3fb3bb27fa196d1ab4e1515ea0d201c25f015462aad31b702c20c536e25f1d4b"
+    },
+    "antislop-layoutmobile": {
+      "source": "miqdadbadjuber/anti-slop",
+      "sourceType": "github",
+      "skillPath": "skills/antislop-layoutmobile/SKILL.md",
+      "computedHash": "205c8e0785b4baa5ea53815526ff11e0225c53a4d8c97c3cfa29f2f58a1ed7ce"
+    },
+    "antislop-pixel": {
+      "source": "miqdadbadjuber/anti-slop",
+      "sourceType": "github",
+      "skillPath": "skills/antislop-pixel/SKILL.md",
+      "computedHash": "6feca4edbc5d68459b3a18d472bb91bde35d34e615c95afa1c9a8261a43d32f4"
+    },
+    "antislop-ui": {
+      "source": "miqdadbadjuber/anti-slop",
+      "skillPath": "skills/antislop-ui/SKILL.md",
+      "sourceType": "github",
+      "computedHash": "81f527d1c8449e558157f9bb7e09209072095367d824868f798397de9250ebb5"
+    },
     "cavecrew": {
       "source": "JuliusBrussee/caveman",
       "sourceType": "github",

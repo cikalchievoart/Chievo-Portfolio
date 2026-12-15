@@ -215,15 +215,16 @@ export default function Skills({ items }: SkillsProps = {}) {
                   </span>
                 </div>
 
-                <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 divide-y sm:divide-y-0 sm:gap-px bg-[#141619]/10 dark:bg-[#F3F2EE]/10">
+                <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 bg-[#FFFFFF] dark:bg-[#181B1F]">
                   {group.skills.map((skill) => (
                     <li
                       key={`${group.key}-${skill.name}`}
-                      className="bg-[#FFFFFF] dark:bg-[#181B1F] px-5 py-4 flex items-center gap-3.5"
+                      className="px-5 py-4 flex items-start gap-3 border-t border-[#141619]/10 dark:border-[#F3F2EE]/10 sm:border-r sm:border-[#141619]/10 dark:sm:border-[#F3F2EE]/10 lg:[&:nth-child(3n)]:border-r-0 sm:max-lg:[&:nth-child(2n)]:border-r-0"
                     >
-                      <div className="w-10 h-10 rounded-md bg-[#ECE8DF] dark:bg-[#20242A] border border-[#141619]/12 dark:border-[#F3F2EE]/12 flex items-center justify-center text-[#A3320F] dark:text-[#F4784E] shrink-0">
-                        <i className={`${skill.icon} text-base`} aria-hidden="true"></i>
-                      </div>
+                      <i
+                        className={`${skill.icon} w-5 text-center text-sm text-[#A3320F] dark:text-[#F4784E] mt-0.5 shrink-0`}
+                        aria-hidden="true"
+                      ></i>
                       <div className="min-w-0">
                         <div className="text-sm font-semibold text-[#141619] dark:text-[#F3F2EE] truncate">
                           {skill.name}

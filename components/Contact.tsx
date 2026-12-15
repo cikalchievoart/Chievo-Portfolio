@@ -1,9 +1,11 @@
 "use client";
 
 import React, { useCallback, useEffect, useState } from "react";
+import { useTheme } from "next-themes";
 import { ContactFormData } from "../types/portfolio";
 
 export default function Contact() {
+  const { resolvedTheme } = useTheme();
   const [formData, setFormData] = useState<ContactFormData>({
     name: "",
     email: "",
@@ -20,10 +22,14 @@ export default function Contact() {
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [copiedEmail, setCopiedEmail] = useState<boolean>(false);
 
-  const loadCaptcha = useCallback(async () => {
+  const activeTheme = resolvedTheme === "dark" ? "dark" : "light";
+
+  const loadCaptcha = useCallback(async (themeMode: "light" | "dark") => {
     setIsLoadingCaptcha(true);
     try {
-      const res = await fetch("/api/captcha", { cache: "no-store" });
+      const res = await fetch(`/api/captcha?theme=${themeMode}`, {
+        cache: "no-store",
+      });
       const data = await res.json();
       if (data.success && data.image && data.token) {
         setCaptchaImage(data.image);
@@ -38,8 +44,8 @@ export default function Contact() {
   }, []);
 
   useEffect(() => {
-    loadCaptcha();
-  }, [loadCaptcha]);
+    loadCaptcha(activeTheme);
+  }, [activeTheme, loadCaptcha]);
 
   const handleInputChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -58,13 +64,13 @@ export default function Contact() {
     e.preventDefault();
 
     if (!captchaToken || !captchaAnswer.trim()) {
-      setStatusMessage("Please enter the CAPTCHA verification code.");
+      setStatusMessage("Please enter the verification code.");
       setStatusType("error");
       return;
     }
 
     setIsLoading(true);
-    setStatusMessage("Verifying CAPTCHA and sending message...");
+    setStatusMessage("Sending message...");
     setStatusType("info");
 
     try {
@@ -83,13 +89,13 @@ export default function Contact() {
         setStatusMessage("Message delivered. I will respond promptly.");
         setStatusType("success");
         setFormData({ name: "", email: "", subject: "", message: "", website: "" });
-        await loadCaptcha();
+        await loadCaptcha(activeTheme);
       } else {
         setStatusMessage(
           data.error || "Failed to send message. Please try again."
         );
         setStatusType("error");
-        await loadCaptcha();
+        await loadCaptcha(activeTheme);
       }
     } catch (err) {
       console.error("Contact form error:", err);
@@ -123,44 +129,51 @@ export default function Contact() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left Column: Direct Channels */}
           <div className="lg:col-span-5 rounded-lg bg-[#FFFFFF] dark:bg-[#181B1F] border border-[#141619]/15 dark:border-[#F3F2EE]/15 p-6">
-            <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-[#E6F4ED] text-[#0F6E47] dark:bg-[#0F6E47]/25 dark:text-[#34D399] text-xs font-mono font-semibold mb-4">
-              <i className="fas fa-check-circle text-xs" aria-hidden="true"></i>
-              <span>Open for Full-time &amp; Project Work</span>
-            </div>
-
             <h3 className="font-display text-xl font-bold text-[#141619] dark:text-[#F3F2EE] mb-2">
               Direct Contact Details
             </h3>
-            <p className="text-sm text-[#373D45] dark:text-[#C7CCD1] leading-relaxed mb-6">
+            <p className="text-sm text-[#373D45] dark:text-[#C7CCD1] leading-relaxed mb-5">
               Send an inquiry through the form or reach out directly via email below.
             </p>
 
-            <div className="space-y-3 pt-4 border-t border-[#141619]/12 dark:border-[#F3F2EE]/12 text-xs font-mono">
-              <div className="flex items-center justify-between gap-2 p-2.5 rounded-md bg-[#ECE8DF]/70 dark:bg-[#20242A] border border-[#141619]/12 dark:border-[#F3F2EE]/12">
-                <div className="flex items-center gap-2.5 text-[#141619] dark:text-[#F3F2EE] min-w-0">
-                  <i className="fas fa-envelope text-[#A3320F] dark:text-[#F4784E]" aria-hidden="true"></i>
-                  <span className="truncate">cikalchievo01@gmail.com</span>
+            <dl className="divide-y divide-[#141619]/12 dark:divide-[#F3F2EE]/12 border-t border-[#141619]/12 dark:border-[#F3F2EE]/12">
+              <div className="py-3.5 flex items-center justify-between gap-3">
+                <div className="min-w-0">
+                  <dt className="text-xs font-mono text-[#525A65] dark:text-[#9AA2AC] mb-0.5">
+                    Email
+                  </dt>
+                  <dd className="text-sm font-mono text-[#141619] dark:text-[#F3F2EE] truncate">
+                    cikalchievo01@gmail.com
+                  </dd>
                 </div>
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="min-h-[44px] px-3 rounded-md bg-[#FFFFFF] hover:bg-[#E2DDD2] dark:bg-[#181B1F] dark:hover:bg-[#272C33] text-[#141619] dark:text-[#F3F2EE] border border-[#78808A] dark:border-[#626A75] text-xs font-semibold transition-colors shrink-0"
+                  className="min-h-[44px] px-3.5 rounded-md bg-[#F6F4EF] hover:bg-[#ECE8DF] dark:bg-[#111315] dark:hover:bg-[#20242A] text-[#141619] dark:text-[#F3F2EE] border border-[#78808A] dark:border-[#626A75] text-xs font-semibold transition-colors shrink-0"
                   aria-label="Copy email address"
                 >
                   {copiedEmail ? "Copied" : "Copy"}
                 </button>
               </div>
 
-              <div className="flex items-center gap-2.5 p-3 rounded-md bg-[#ECE8DF]/70 dark:bg-[#20242A] border border-[#141619]/12 dark:border-[#F3F2EE]/12 text-[#373D45] dark:text-[#C7CCD1]">
-                <i className="fas fa-map-marker-alt text-[#A3320F] dark:text-[#F4784E]" aria-hidden="true"></i>
-                <span>Batam, Riau Islands, Indonesia (UTC+7)</span>
+              <div className="py-3.5">
+                <dt className="text-xs font-mono text-[#525A65] dark:text-[#9AA2AC] mb-0.5">
+                  Location
+                </dt>
+                <dd className="text-sm font-mono text-[#141619] dark:text-[#F3F2EE]">
+                  Batam, Riau Islands, Indonesia (UTC+7)
+                </dd>
               </div>
 
-              <div className="flex items-center gap-2.5 p-3 rounded-md bg-[#ECE8DF]/70 dark:bg-[#20242A] border border-[#141619]/12 dark:border-[#F3F2EE]/12 text-[#525A65] dark:text-[#9AA2AC]">
-                <i className="fas fa-shield-alt text-[#0F6E47] dark:text-[#34D399]" aria-hidden="true"></i>
-                <span>Protected with security CAPTCHA before delivery</span>
+              <div className="pt-3.5">
+                <dt className="text-xs font-mono text-[#525A65] dark:text-[#9AA2AC] mb-0.5">
+                  Availability
+                </dt>
+                <dd className="text-sm font-mono text-[#0F6E47] dark:text-[#34D399] font-medium">
+                  Open for Full-time &amp; Project Work
+                </dd>
               </div>
-            </div>
+            </dl>
           </div>
 
           {/* Right Column: Contact Form */}
@@ -256,30 +269,33 @@ export default function Contact() {
                   />
                 </div>
 
-                {/* Built-in Security CAPTCHA */}
-                <div className="p-3.5 rounded-md bg-[#ECE8DF]/60 dark:bg-[#20242A]/70 border border-[#141619]/15 dark:border-[#F3F2EE]/15 space-y-2.5">
-                  <div className="flex items-center justify-between">
+                {/* Built-in Verification Code (CAPTCHA) */}
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-1.5">
                     <label
                       htmlFor="contact-captcha"
-                      className="text-xs font-mono font-semibold text-[#373D45] dark:text-[#C7CCD1] flex items-center gap-1.5"
+                      className="text-xs font-mono font-semibold text-[#373D45] dark:text-[#C7CCD1]"
                     >
-                      <i className="fas fa-shield-alt text-[#0F6E47] dark:text-[#34D399]" aria-hidden="true"></i>
-                      <span>Security Verification (CAPTCHA)</span>
+                      Verification Code
                     </label>
-                    <span className="text-[11px] font-mono text-[#525A65] dark:text-[#9AA2AC]">
+                    <span className="text-xs font-mono text-[#525A65] dark:text-[#9AA2AC]">
                       Case-insensitive
                     </span>
                   </div>
 
-                  <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-3">
                     <div className="flex items-center gap-2 shrink-0">
-                      <div className="h-[52px] w-[180px] rounded-md overflow-hidden border border-[#78808A] dark:border-[#626A75] bg-[#141619] flex items-center justify-center select-none">
+                      <div className="h-[48px] flex-1 sm:flex-none sm:w-[192px] rounded-md overflow-hidden border border-[#78808A] dark:border-[#626A75] bg-[#ECE8DF] dark:bg-[#20242A] flex items-center justify-center select-none">
                         {isLoadingCaptcha || !captchaImage ? (
-                          <span className="text-xs font-mono text-[#9AA2AC]">Loading...</span>
+                          <span className="text-xs font-mono text-[#525A65] dark:text-[#9AA2AC]">
+                            Loading...
+                          </span>
                         ) : (
                           <img
                             src={captchaImage}
-                            alt="Security CAPTCHA challenge"
+                            alt="Verification code image"
+                            width={200}
+                            height={52}
                             draggable={false}
                             className="w-full h-full object-contain"
                           />
@@ -287,16 +303,27 @@ export default function Contact() {
                       </div>
                       <button
                         type="button"
-                        onClick={loadCaptcha}
+                        onClick={() => loadCaptcha(activeTheme)}
                         disabled={isLoadingCaptcha}
-                        title="Refresh CAPTCHA"
-                        aria-label="Refresh CAPTCHA"
-                        className="min-h-[52px] w-[44px] rounded-md bg-[#FFFFFF] hover:bg-[#E2DDD2] dark:bg-[#181B1F] dark:hover:bg-[#272C33] border border-[#78808A] dark:border-[#626A75] text-[#141619] dark:text-[#F3F2EE] flex items-center justify-center transition-colors disabled:opacity-50 shrink-0"
+                        aria-label="Refresh verification code"
+                        title="Refresh code"
+                        className="min-h-[48px] min-w-[44px] px-3 rounded-md bg-[#F6F4EF] hover:bg-[#ECE8DF] dark:bg-[#111315] dark:hover:bg-[#20242A] border border-[#78808A] dark:border-[#626A75] text-[#141619] dark:text-[#F3F2EE] flex items-center justify-center transition-colors disabled:opacity-50 shrink-0"
                       >
-                        <i
-                          className={`fas fa-sync-alt text-xs ${isLoadingCaptcha ? "fa-spin" : ""}`}
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          className="w-4 h-4"
                           aria-hidden="true"
-                        ></i>
+                        >
+                          <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                          <path d="M3 3v5h5" />
+                          <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+                          <path d="M16 16h5v5" />
+                        </svg>
                       </button>
                     </div>
 
@@ -311,7 +338,7 @@ export default function Contact() {
                       value={captchaAnswer}
                       onChange={(e) => setCaptchaAnswer(e.target.value.toUpperCase())}
                       placeholder="Enter 5-char code"
-                      className="flex-1 min-h-[52px] px-3.5 py-2.5 rounded-md bg-[#F6F4EF] dark:bg-[#111315] border border-[#78808A] dark:border-[#626A75] text-[#141619] dark:text-[#F3F2EE] placeholder-[#525A65] dark:placeholder-[#9AA2AC] font-mono text-base tracking-[0.25em] uppercase transition-colors"
+                      className="w-full sm:flex-1 min-h-[48px] px-3.5 py-2.5 rounded-md bg-[#F6F4EF] dark:bg-[#111315] border border-[#78808A] dark:border-[#626A75] text-[#141619] dark:text-[#F3F2EE] font-mono text-base tracking-[0.2em] uppercase placeholder:font-sans placeholder:text-sm placeholder:tracking-normal placeholder:normal-case placeholder-[#525A65] dark:placeholder-[#9AA2AC] transition-colors"
                     />
                   </div>
                 </div>
@@ -328,16 +355,6 @@ export default function Contact() {
                         : "bg-[#ECE8DF] dark:bg-[#20242A] border-[#78808A] text-[#141619] dark:text-[#F3F2EE]"
                     }`}
                   >
-                    <i
-                      className={`fas ${
-                        statusType === "error"
-                          ? "fa-exclamation-triangle"
-                          : statusType === "success"
-                          ? "fa-check-circle"
-                          : "fa-info-circle"
-                      }`}
-                      aria-hidden="true"
-                    ></i>
                     <span>{statusMessage}</span>
                   </div>
                 )}
@@ -347,14 +364,7 @@ export default function Contact() {
                   disabled={isLoading || isLoadingCaptcha}
                   className="w-full min-h-[44px] py-3 rounded-md bg-[#B83B14] hover:bg-[#9D300F] text-[#FFFFFF] dark:bg-[#E85D2F] dark:hover:bg-[#F4784E] dark:text-[#111315] font-semibold text-sm transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
                 >
-                  {isLoading ? (
-                    <>
-                      <i className="fas fa-spinner fa-spin text-xs" aria-hidden="true"></i>
-                      <span>Sending Message...</span>
-                    </>
-                  ) : (
-                    <span>Send Message</span>
-                  )}
+                  {isLoading ? "Sending Message..." : "Send Message"}
                 </button>
               </div>
             </form>

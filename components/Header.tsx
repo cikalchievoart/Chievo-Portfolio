@@ -101,6 +101,8 @@ export default function Header() {
             <img
               src="/images/profil.png"
               alt="Cikal Chievo Arment"
+              width={36}
+              height={36}
               className="w-full h-full object-cover"
             />
           </div>
@@ -168,7 +170,7 @@ export default function Header() {
           <div
             onClick={toggleMobileMenu}
             aria-hidden="true"
-            className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+            className="absolute inset-0 bg-black/65"
           />
 
           <div

@@ -247,6 +247,8 @@ export default function Projects({ items }: ProjectsProps) {
               <img
                 src={imgSrc}
                 alt={`${project.title} screenshot ${imgIdx + 1}`}
+                width={1280}
+                height={720}
                 className="w-full h-full object-cover"
                 loading="lazy"
               />
