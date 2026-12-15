@@ -18,6 +18,7 @@ interface PortfolioSkillsSectionProps {
 }
 
 const FALLBACK_SKILL_CATEGORIES = [
+  'Software Dev (Web & Mobile)',
   'Game Dev & XR',
   'IT & Systems',
   'Multimedia & Design',
@@ -150,8 +151,8 @@ export default function PortfolioSkillsSection({
               Skills &amp; Tooling
             </h2>
             <p className="text-sm sm:text-base text-[#373D45] dark:text-[#C7CCD1] mt-2">
-              Tools and skills I use across game programming, IT support, and media production (
-              {items.length} total).
+              Tools and stacks I work with across software development (web &amp; mobile), game and
+              simulator apps, IT systems, and media ({items.length} total).
             </p>
           </div>
 

@@ -20,7 +20,7 @@ export const defaultCategories: Category[] = [
     name: 'IT & Software',
     slug: 'it-and-software',
     section: 'projects',
-    description: 'Web, mobile, and computer network infrastructure',
+    description: 'Software development across websites, mobile apps, and IT infrastructure',
     order: 2,
   },
   {
@@ -28,7 +28,7 @@ export const defaultCategories: Category[] = [
     name: 'Simulators & IoT',
     slug: 'simulators-and-iot',
     section: 'projects',
-    description: 'Hardware-linked simulators and ESP32/Arduino sensors',
+    description: 'Hardware-linked simulator applications and ESP32/Arduino sensors',
     order: 3,
   },
   {
@@ -42,12 +42,20 @@ export const defaultCategories: Category[] = [
 
   // Skills
   {
+    id: 'cat-skill-software-web-mobile',
+    name: 'Software Dev (Web & Mobile)',
+    slug: 'software-dev-web-mobile',
+    section: 'skills',
+    description: 'Website frontends, backend microservices, mobile apps, databases, and QA',
+    order: 1,
+  },
+  {
     id: 'cat-skill-game-xr',
     name: 'Game Dev & XR',
     slug: 'game-dev-and-xr',
     section: 'skills',
-    description: 'Game engines, C#, and spatial computing',
-    order: 1,
+    description: 'Unity 3D, C#, interactive games, and simulator applications',
+    order: 2,
   },
   {
     id: 'cat-skill-it-systems',
@@ -55,7 +63,7 @@ export const defaultCategories: Category[] = [
     slug: 'it-and-systems',
     section: 'skills',
     description: 'Networking, embedded systems, hardware, and sysadmin',
-    order: 2,
+    order: 3,
   },
   {
     id: 'cat-skill-multimedia',
@@ -63,7 +71,7 @@ export const defaultCategories: Category[] = [
     slug: 'multimedia-and-design',
     section: 'skills',
     description: 'UI/UX design, video editing, and visual tools',
-    order: 3,
+    order: 4,
   },
   {
     id: 'cat-skill-pro-team',
@@ -71,7 +79,7 @@ export const defaultCategories: Category[] = [
     slug: 'professional-and-team',
     section: 'skills',
     description: 'Leadership, collaboration, and delivery practices',
-    order: 4,
+    order: 5,
   },
 
   // Gallery
@@ -146,14 +154,14 @@ export const defaultCategories: Category[] = [
 export const defaultProfile: Profile = {
   name: 'Cikal Chievo Arment',
   avatarUrl: '/images/profil.jpg',
-  headlineRoles: ['IT & Multimedia Enthusiast'],
-  bio: 'Multimedia Engineering Technology graduate who builds Unity VR games, hardware-linked simulators, and reliable IT infrastructure. I connect physical sensors directly to interactive software.',
+  headlineRoles: ['IT Programmer', 'Software, Web, Mobile & Game Developer'],
+  bio: 'IT Programmer building web applications with Next.js, backend services with Spring Boot Kotlin, mobile apps with Flutter, and Unity game and simulator applications.',
   location: 'Batam, Riau Islands, Indonesia',
   status: 'Available for Work · Batam, ID',
   stats: [
-    { label: 'Main Stack', value: 'UNITY 3D' },
-    { label: 'Total Projects', value: '10+ Done' },
-    { label: 'Specialties', value: 'IOT & IT Systems Eng.' },
+    { label: 'Main Stack', value: 'NEXT.JS & KOTLIN' },
+    { label: 'Total Projects', value: '11+ Shipped' },
+    { label: 'Specialties', value: 'Web, Mobile & Unity' },
   ],
 };
 
@@ -319,7 +327,14 @@ export const defaultGallery: GalleryItem[] = [
 ];
 
 export const defaultSkills: Skill[] = [
-  { id: 'skill-unity', name: 'Unity', desc: '2+ years', icon: 'pi:cube', category: 'Game Dev & XR', proficiency: 90 },
+  { id: 'skill-nextjs', name: 'Next.js', desc: 'Website Frontend Development', icon: 'pi:globe', category: 'Software Dev (Web & Mobile)', proficiency: 88 },
+  { id: 'skill-spring-kotlin', name: 'Spring Boot Kotlin', desc: 'Backend & Microservices', icon: 'pi:server', category: 'Software Dev (Web & Mobile)', proficiency: 86 },
+  { id: 'skill-flutter', name: 'Flutter & Dart', desc: 'Mobile App Development', icon: 'pi:mobile', category: 'Software Dev (Web & Mobile)', proficiency: 85 },
+  { id: 'skill-ts-react', name: 'TypeScript & React', desc: 'Interactive Web UI', icon: 'pi:code', category: 'Software Dev (Web & Mobile)', proficiency: 86 },
+  { id: 'skill-laravel', name: 'Laravel & PHP', desc: 'Full-Stack Web Apps', icon: 'pi:laptop', category: 'Software Dev (Web & Mobile)', proficiency: 84 },
+  { id: 'skill-postgres-mysql', name: 'PostgreSQL & MySQL', desc: 'Database Design & Queries', icon: 'pi:database', category: 'Software Dev (Web & Mobile)', proficiency: 84 },
+  { id: 'skill-web-qa', name: 'Web QA & Testing', desc: 'Feature & Release Checks', icon: 'pi:check', category: 'Software Dev (Web & Mobile)', proficiency: 85 },
+  { id: 'skill-unity', name: 'Unity', desc: '2+ years (Games & Simulators)', icon: 'pi:cube', category: 'Game Dev & XR', proficiency: 90 },
   { id: 'skill-csharp', name: 'C#', desc: '2+ years', icon: 'pi:laptop', category: 'Game Dev & XR', proficiency: 88 },
   { id: 'skill-embedded', name: 'Embedded Systems Integration', desc: '1+ years', icon: 'pi:gear', category: 'IT & Systems', proficiency: 82 },
   { id: 'skill-it-support', name: 'IT Support', desc: 'Technician', icon: 'pi:headset', category: 'IT & Systems', proficiency: 90 },
@@ -353,21 +368,22 @@ export const defaultExperiences: Experience[] = [
     duration: '2 mos',
     location: 'Batam, Riau Islands, Indonesia',
     details: [
-      'Build web applications with a microservices architecture using gRPC for service calls and Apache Kafka for event messaging.',
-      'Built the companion mobile app in Flutter backed by Spring Boot services.',
-      'Document API endpoints in Swagger UI and run web QA testing before release.',
+      'Build internal websites using Next.js on the frontend, connected to Spring Boot Kotlin backend microservices communicating through gRPC and Apache Kafka.',
+      'Develop the companion mobile application in Flutter so users can run the same daily workflows from mobile devices.',
+      'Check new features, test web and mobile builds, and fix issues with the team before releasing updates.',
     ],
     skills: [
-      'Flutter',
+      'Next.js',
       'Spring Boot',
+      'Kotlin',
+      'Flutter',
+      'TypeScript',
       'Microservices',
       'Apache Kafka',
       'gRPC',
       'PostgreSQL',
-      'Swagger UI',
       'Web Testing',
       'Quality Assurance (QA)',
-      'Back-End Web Development',
       'Git',
     ],
   },

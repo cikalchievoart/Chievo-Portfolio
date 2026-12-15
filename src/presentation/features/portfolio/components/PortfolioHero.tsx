@@ -14,7 +14,7 @@ export default function PortfolioHero({ profile, projectCount }: PortfolioHeroPr
   const roles =
     profile.headlineRoles && profile.headlineRoles.length > 0
       ? profile.headlineRoles
-      : ['IT & Multimedia Enthusiast'];
+      : ['IT Programmer', 'Software, Web, Mobile & Game Developer'];
   const displayProjectCount =
     typeof projectCount === 'number' && projectCount > 0 ? projectCount : 11;
 
@@ -39,7 +39,7 @@ export default function PortfolioHero({ profile, projectCount }: PortfolioHeroPr
             <PortfolioInteractiveTitle name={profile.name} className="mb-3 sm:mb-4" />
 
             <p className="font-mono text-sm text-[#525A65] dark:text-[#9AA2AC] lg:mb-6">
-              {roles.join(' / ')}
+              {roles.join(' + ')}
             </p>
           </div>
 
@@ -80,10 +80,10 @@ export default function PortfolioHero({ profile, projectCount }: PortfolioHeroPr
               </div>
               <div className="sm:border-l sm:border-[#141619]/12 dark:sm:border-[#F3F2EE]/12 sm:pl-4">
                 <dt className="text-xs font-mono text-[#525A65] dark:text-[#9AA2AC]">
-                  Core Stack
+                  Core Domains
                 </dt>
                 <dd className="text-xl font-display font-bold text-[#141619] dark:text-[#F3F2EE] mt-0.5">
-                  Unity 3D &amp; C#
+                  Web, Mobile &amp; Game
                 </dd>
               </div>
               <div className="sm:border-l sm:border-[#141619]/12 dark:sm:border-[#F3F2EE]/12 sm:pl-4">

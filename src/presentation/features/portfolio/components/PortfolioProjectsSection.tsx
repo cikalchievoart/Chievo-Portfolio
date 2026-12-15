@@ -204,8 +204,8 @@ export default function PortfolioProjectsSection({
               Selected Projects &amp; Systems
             </h2>
             <p className="text-sm sm:text-base text-[#373D45] dark:text-[#C7CCD1] mt-2 max-w-2xl">
-              VR games, hardware simulators, web apps, and network setups, starting with Game and XR
-              work.
+              Software development across web apps, mobile apps, Unity games, hardware simulators,
+              and IT network setups.
             </p>
           </div>
           <div className="text-xs font-mono text-[#525A65] dark:text-[#9AA2AC]">

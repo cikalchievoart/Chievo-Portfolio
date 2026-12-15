@@ -6,7 +6,13 @@ import { adminApiService } from '../services/adminApiService';
 
 const DEFAULT_FALLBACKS: Record<CategorySection, string[]> = {
   projects: ['VR & Games', 'IT & Software', 'Simulators & IoT', 'Multimedia & Video'],
-  skills: ['Game Dev & XR', 'IT & Systems', 'Multimedia & Design', 'Professional & Team'],
+  skills: [
+    'Software Dev (Web & Mobile)',
+    'Game Dev & XR',
+    'IT & Systems',
+    'Multimedia & Design',
+    'Professional & Team',
+  ],
   gallery: ['Exhibition', 'Photography', 'Design', 'VR/AR'],
   experience: ['Full-time', 'Contract', 'Internship', 'Freelance'],
 };

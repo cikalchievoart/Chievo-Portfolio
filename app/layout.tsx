@@ -6,17 +6,21 @@ import PortfolioAnalyticsTracker from "@presentation/features/portfolio/componen
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Cikal Chievo Arment | IT & Multimedia Enthusiast",
+  title: "Cikal Chievo Arment | IT Programmer & Software Developer",
   description:
-    "Portfolio of Cikal Chievo Arment: VR game programming in Unity, hardware-integrated simulators, and IT infrastructure engineering from Batam, Indonesia.",
+    "Portfolio of Cikal Chievo Arment: IT Programmer building websites, mobile apps, and Unity game and simulator applications from Batam, Indonesia.",
   keywords: [
     "Cikal Chievo Arment",
+    "IT Programmer",
+    "Software Developer",
+    "Web Developer",
+    "Mobile Developer",
     "Game Programmer",
-    "VR Developer",
-    "Unity 3D",
-    "Systems Engineer",
-    "IT Support",
+    "Simulator Developer",
     "Next.js",
+    "Spring Boot Kotlin",
+    "Flutter",
+    "Unity 3D",
     "TypeScript",
     "Batam",
     "Indonesia",

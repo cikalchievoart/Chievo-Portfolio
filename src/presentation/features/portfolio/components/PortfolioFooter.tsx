@@ -44,7 +44,7 @@ export default function PortfolioFooter() {
                 Cikal Chievo Arment
               </span>
               <p className="text-xs text-[#525A65] dark:text-[#9AA2AC]">
-                IT &amp; Multimedia Enthusiast
+                IT Programmer · Software, Web, Mobile &amp; Game Developer
               </p>
             </div>
           </div>

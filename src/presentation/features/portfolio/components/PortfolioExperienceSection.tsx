@@ -66,8 +66,8 @@ export default function PortfolioExperienceSection({
               Experience &amp; Roles
             </h2>
             <p className="text-sm sm:text-base text-[#373D45] dark:text-[#C7CCD1] mt-3 leading-relaxed">
-              Roles across microservices development, IT operations, Unity VR programming, and
-              hardware support.
+              Roles across web and mobile software development (Next.js, Spring Boot Kotlin,
+              Flutter), Unity game and simulator programming, and IT operations.
             </p>
             <p className="text-xs font-mono text-[#525A65] dark:text-[#9AA2AC] mt-4">
               {items.length} roles
