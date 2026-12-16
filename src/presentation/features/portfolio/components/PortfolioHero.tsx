@@ -14,7 +14,7 @@ export default function PortfolioHero({ profile, projectCount }: PortfolioHeroPr
   const roles =
     profile.headlineRoles && profile.headlineRoles.length > 0
       ? profile.headlineRoles
-      : ['IT Programmer', 'Software, Web, Mobile & Game Developer'];
+      : ['IT & Multimedia Enthusiast'];
   const displayProjectCount =
     typeof projectCount === 'number' && projectCount > 0 ? projectCount : 11;
 
@@ -39,7 +39,7 @@ export default function PortfolioHero({ profile, projectCount }: PortfolioHeroPr
             <PortfolioInteractiveTitle name={profile.name} className="mb-3 sm:mb-4" />
 
             <p className="font-mono text-sm text-[#525A65] dark:text-[#9AA2AC] lg:mb-6">
-              {roles.join(' + ')}
+              {roles.join(' / ')}
             </p>
           </div>
 

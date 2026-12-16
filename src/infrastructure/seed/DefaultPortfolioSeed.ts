@@ -154,8 +154,8 @@ export const defaultCategories: Category[] = [
 export const defaultProfile: Profile = {
   name: 'Cikal Chievo Arment',
   avatarUrl: '/images/profil.jpg',
-  headlineRoles: ['IT Programmer', 'Software, Web, Mobile & Game Developer'],
-  bio: 'IT Programmer building web applications with Next.js, backend services with Spring Boot Kotlin, mobile apps with Flutter, and Unity game and simulator applications.',
+  headlineRoles: ['IT & Multimedia Enthusiast'],
+  bio: 'Multimedia Engineering Technology graduate working as an IT Programmer in software development across Website, Mobile, Game, and Simulator applications. Using Next.js, Spring Boot Kotlin, Flutter, and Unity, I also connect software with physical sensors and IT infrastructure.',
   location: 'Batam, Riau Islands, Indonesia',
   status: 'Available for Work · Batam, ID',
   stats: [
