@@ -211,7 +211,7 @@ export default function AdminProfileView() {
             label="Availability Status Badge"
             value={formData.status}
             onChange={(e) => setFormData({ ...formData, status: e.currentTarget.value })}
-            placeholder="Available for Work · Batam, ID"
+            placeholder="Open for Projects & Collaboration · Batam, ID"
             styles={{ input: { minHeight: 44 } }}
             classNames={{
               label:

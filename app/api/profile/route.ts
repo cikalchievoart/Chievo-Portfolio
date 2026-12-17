@@ -29,7 +29,7 @@ export const dynamic = 'force-dynamic';
  *                       example: "Cikal Chievo Arment"
  *                     bio:
  *                       type: string
- *                       example: "Multimedia Engineering Technology graduate specializing in VR game programming..."
+ *                       example: "I'm an IT Programmer with a Multimedia Engineering Technology background. I spend my time building websites, mobile apps, games, and simulators using Next.js, Spring Boot Kotlin, Flutter, and Unity, along with the sensors and IT systems behind them."
  *                     avatarUrl:
  *                       type: string
  *                       example: "/images/profil.jpg"
@@ -40,7 +40,7 @@ export const dynamic = 'force-dynamic';
  *                       example: ["GAME PROGRAMMER", "IT PROGRAMMER", "IT OFFICER"]
  *                     status:
  *                       type: string
- *                       example: "Available for Work · Batam, ID"
+ *                       example: "Open for Projects & Collaboration · Batam, ID"
  *   put:
  *     summary: Update hero profile and bio (Admin)
  *     tags:
@@ -59,7 +59,7 @@ export const dynamic = 'force-dynamic';
  *                 example: "Cikal Chievo Arment"
  *               bio:
  *                 type: string
- *                 example: "Multimedia Engineering Technology graduate specializing in VR game programming, hardware-integrated simulators, and IT Infrastructure."
+ *                 example: "I'm an IT Programmer with a Multimedia Engineering Technology background. I spend my time building websites, mobile apps, games, and simulators using Next.js, Spring Boot Kotlin, Flutter, and Unity, along with the sensors and IT systems behind them."
  *               avatarUrl:
  *                 type: string
  *                 example: "/images/profil.jpg"
@@ -73,7 +73,7 @@ export const dynamic = 'force-dynamic';
  *                 example: "Batam, Riau Islands, Indonesia"
  *               status:
  *                 type: string
- *                 example: "Available for Work · Batam, ID"
+ *                 example: "Open for Projects & Collaboration · Batam, ID"
  *     responses:
  *       200:
  *         description: Profile updated in D1 successfully

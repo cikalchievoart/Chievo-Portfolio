@@ -155,9 +155,9 @@ export const defaultProfile: Profile = {
   name: 'Cikal Chievo Arment',
   avatarUrl: '/images/profil.jpg',
   headlineRoles: ['IT & Multimedia Enthusiast'],
-  bio: 'Multimedia Engineering Technology graduate working as an IT Programmer in software development across Website, Mobile, Game, and Simulator applications. Using Next.js, Spring Boot Kotlin, Flutter, and Unity, I also connect software with physical sensors and IT infrastructure.',
+  bio: "I'm an IT Programmer with a Multimedia Engineering Technology background. I spend my time building websites, mobile apps, games, and simulators using Next.js, Spring Boot Kotlin, Flutter, and Unity, along with the sensors and IT systems behind them.",
   location: 'Batam, Riau Islands, Indonesia',
-  status: 'Available for Work · Batam, ID',
+  status: 'Open for Projects & Collaboration · Batam, ID',
   stats: [
     { label: 'Main Stack', value: 'NEXT.JS & KOTLIN' },
     { label: 'Total Projects', value: '11+ Shipped' },

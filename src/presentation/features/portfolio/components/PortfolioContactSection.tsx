@@ -121,8 +121,8 @@ export default function PortfolioContactSection() {
               Start a Conversation
             </h2>
             <p className="text-sm sm:text-base text-[#373D45] dark:text-[#C7CCD1] mt-2">
-              Open for VR or simulator builds, Unity programming roles, and IT support or systems
-              work.
+              Open for freelance projects and technical collaborations across web, mobile, game, and
+              simulator builds.
             </p>
           </div>
           <span className="text-xs font-mono text-[#525A65] dark:text-[#9AA2AC]">
@@ -173,7 +173,7 @@ export default function PortfolioContactSection() {
                   Availability
                 </dt>
                 <dd className="text-sm font-mono text-[#0F6E47] dark:text-[#34D399] font-medium">
-                  Open for Full-time &amp; Project Work
+                  Open for Projects &amp; Collaboration
                 </dd>
               </div>
             </dl>
