@@ -19,7 +19,20 @@ export class ContactController {
       if (error instanceof DomainError) {
         return HttpResponse.error(error);
       }
-      console.error('ContactController error:', error);
+      const errObj = error as {
+        name?: string;
+        message?: string;
+        code?: string;
+        responseCode?: number;
+        command?: string;
+      };
+      console.error('ContactController error:', {
+        name: errObj?.name,
+        message: errObj?.message,
+        code: errObj?.code,
+        responseCode: errObj?.responseCode,
+        command: errObj?.command,
+      });
       return HttpResponse.ok(
         {
           success: false,

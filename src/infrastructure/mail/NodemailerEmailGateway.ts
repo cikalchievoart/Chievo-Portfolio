@@ -8,15 +8,41 @@ function sanitizeHtml(str: string): string {
   return str.replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').trim();
 }
 
+function normalizeEnvSecret(value: string | undefined): string {
+  if (!value) return '';
+  const trimmed = value.trim();
+  if (
+    (trimmed.startsWith('"') && trimmed.endsWith('"')) ||
+    (trimmed.startsWith("'") && trimmed.endsWith("'"))
+  ) {
+    return trimmed.slice(1, -1).trim();
+  }
+  return trimmed;
+}
+
 export class NodemailerEmailGateway implements EmailGatewayPort {
   async sendContactInquiry(inquiry: ContactMessage): Promise<void> {
-    const { emailUser, emailPass } = getAppEnv();
+    const env = getAppEnv();
+    const emailUser = normalizeEnvSecret(env.emailUser);
+    const emailPass = normalizeEnvSecret(env.emailPass);
+
+    if (!emailUser || !emailPass) {
+      throw new Error(
+        'SMTP configuration missing: EMAIL_USER or EMAIL_PASS is not set in environment variables.'
+      );
+    }
+
     const transporter = nodemailer.createTransport({
-      service: 'gmail',
+      host: 'smtp.gmail.com',
+      port: 465,
+      secure: true,
       auth: {
         user: emailUser,
         pass: emailPass,
       },
+      connectionTimeout: 10_000,
+      greetingTimeout: 10_000,
+      socketTimeout: 15_000,
     });
 
     const safeName = sanitizeHtml(inquiry.name);

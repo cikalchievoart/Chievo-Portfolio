@@ -48,6 +48,9 @@ import { createContactContainer } from '@composition/ContactContainer';
  *       429:
  *         description: Rate limit exceeded
  */
+export const runtime = 'nodejs';
+export const dynamic = 'force-dynamic';
+
 export async function POST(request: Request) {
   return createContactContainer().contactController.submit(request);
 }
