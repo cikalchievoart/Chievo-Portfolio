@@ -10,7 +10,6 @@ import {
 
 const GDRIVE_VIRTUAL_WIDTH = 960;
 const GDRIVE_VIRTUAL_HEIGHT = 540;
-const GDRIVE_MOBILE_BREAKPOINT = 680;
 
 interface PortfolioProjectModalProps {
   project: Project | null;
@@ -62,7 +61,7 @@ export default function PortfolioProjectModal({
   const normalizedEmbedUrl = normalizeEmbedUrl(project.embedUrl, project.modalType);
   const driveViewUrl = isGdrive ? getGoogleDriveViewUrl(normalizedEmbedUrl) : null;
   const shouldScaleGdrive =
-    isGdrive && containerWidth > 0 && containerWidth < GDRIVE_MOBILE_BREAKPOINT;
+    isGdrive && containerWidth > 0 && containerWidth < GDRIVE_VIRTUAL_WIDTH;
   const gdriveScale = shouldScaleGdrive ? containerWidth / GDRIVE_VIRTUAL_WIDTH : 1;
 
   return (
@@ -75,8 +74,8 @@ export default function PortfolioProjectModal({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="relative w-full max-w-3xl bg-[#FFFFFF] dark:bg-[#181B1F] border border-[#141619]/20 dark:border-[#F3F2EE]/20 rounded-lg p-4 sm:p-6 shadow-2xl overflow-hidden max-h-[90dvh] overflow-y-auto">
-        <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#141619]/12 dark:border-[#F3F2EE]/12 mb-4">
+      <div className="relative w-full max-w-3xl bg-[#FFFFFF] dark:bg-[#181B1F] border border-[#141619]/20 dark:border-[#F3F2EE]/20 rounded-lg p-3.5 sm:p-6 shadow-2xl overflow-hidden max-h-[90dvh] overflow-y-auto">
+        <div className="flex items-start justify-between gap-4 pb-3 sm:pb-4 border-b border-[#141619]/12 dark:border-[#F3F2EE]/12 mb-3 sm:mb-4">
           <div>
             <span className="text-xs font-mono text-[#A3320F] dark:text-[#F4784E] font-semibold">
               Project Demo
@@ -99,7 +98,12 @@ export default function PortfolioProjectModal({
           </button>
         </div>
 
-        <div className="rounded-md overflow-hidden border border-[#141619]/15 dark:border-[#F3F2EE]/15 mb-4 bg-black">
+        <div
+          className="mx-auto w-full rounded-md overflow-hidden border border-[#141619]/15 dark:border-[#F3F2EE]/15 mb-4 bg-black"
+          style={{
+            maxWidth: `min(100%, max(260px, calc((90dvh - ${driveViewUrl ? 195 : 140}px) * 16 / 9)))`,
+          }}
+        >
           <div ref={playerContainerRef} className="relative aspect-video w-full overflow-hidden bg-black">
             {!isGdrive && (project.modalType === 'youtube' || !project.modalType) && normalizedEmbedUrl && (
               <iframe
