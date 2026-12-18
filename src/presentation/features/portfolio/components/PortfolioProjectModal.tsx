@@ -1,15 +1,16 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
-import { PiX } from 'react-icons/pi';
+import { PiArrowSquareOut, PiX } from 'react-icons/pi';
 import type { Project } from '@domain/entities/Project';
 import {
   getGoogleDriveViewUrl,
   normalizeEmbedUrl,
 } from '@presentation/shared/lib/embedUrlUtil';
 
-const GDRIVE_VIRTUAL_WIDTH = 640;
-const GDRIVE_VIRTUAL_HEIGHT = 360;
+const GDRIVE_VIRTUAL_WIDTH = 960;
+const GDRIVE_VIRTUAL_HEIGHT = 540;
+const GDRIVE_MOBILE_BREAKPOINT = 680;
 
 interface PortfolioProjectModalProps {
   project: Project | null;
@@ -61,7 +62,7 @@ export default function PortfolioProjectModal({
   const normalizedEmbedUrl = normalizeEmbedUrl(project.embedUrl, project.modalType);
   const driveViewUrl = isGdrive ? getGoogleDriveViewUrl(normalizedEmbedUrl) : null;
   const shouldScaleGdrive =
-    isGdrive && containerWidth > 0 && containerWidth < GDRIVE_VIRTUAL_WIDTH;
+    isGdrive && containerWidth > 0 && containerWidth < GDRIVE_MOBILE_BREAKPOINT;
   const gdriveScale = shouldScaleGdrive ? containerWidth / GDRIVE_VIRTUAL_WIDTH : 1;
 
   return (
@@ -98,62 +99,62 @@ export default function PortfolioProjectModal({
           </button>
         </div>
 
-        <div
-          ref={playerContainerRef}
-          className="relative aspect-video w-full rounded-md overflow-hidden bg-black mb-3 border border-[#141619]/15 dark:border-[#F3F2EE]/15"
-        >
-          {!isGdrive && (project.modalType === 'youtube' || !project.modalType) && normalizedEmbedUrl && (
-            <iframe
-              className="w-full h-full border-0"
-              src={normalizedEmbedUrl}
-              title={project.title}
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerPolicy="strict-origin-when-cross-origin"
-              allowFullScreen
-            />
-          )}
-          {isGdrive && normalizedEmbedUrl && (
-            <iframe
-              className={shouldScaleGdrive ? 'block border-0' : 'w-full h-full border-0'}
-              style={
-                shouldScaleGdrive
-                  ? {
-                      width: `${GDRIVE_VIRTUAL_WIDTH}px`,
-                      height: `${GDRIVE_VIRTUAL_HEIGHT}px`,
-                      transform: `scale(${gdriveScale})`,
-                      transformOrigin: 'top left',
-                    }
-                  : undefined
-              }
-              src={normalizedEmbedUrl}
-              title={project.title}
-              allow="autoplay; fullscreen; picture-in-picture"
-              referrerPolicy="strict-origin-when-cross-origin"
-              allowFullScreen
-            />
-          )}
-          {(project.modalType === 'customText' || !normalizedEmbedUrl) && (
-            <div className="flex items-center justify-center h-full p-6 bg-[#ECE8DF] dark:bg-[#20242A] text-[#373D45] dark:text-[#C7CCD1] font-mono text-center text-sm">
-              {project.customText || "Demo video isn't up yet."}
+        <div className="rounded-md overflow-hidden border border-[#141619]/15 dark:border-[#F3F2EE]/15 mb-4 bg-black">
+          <div ref={playerContainerRef} className="relative aspect-video w-full overflow-hidden bg-black">
+            {!isGdrive && (project.modalType === 'youtube' || !project.modalType) && normalizedEmbedUrl && (
+              <iframe
+                className="w-full h-full border-0"
+                src={normalizedEmbedUrl}
+                title={project.title}
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+              />
+            )}
+            {isGdrive && normalizedEmbedUrl && (
+              <iframe
+                className={shouldScaleGdrive ? 'block border-0' : 'w-full h-full border-0'}
+                style={
+                  shouldScaleGdrive
+                    ? {
+                        width: `${GDRIVE_VIRTUAL_WIDTH}px`,
+                        height: `${GDRIVE_VIRTUAL_HEIGHT}px`,
+                        transform: `scale(${gdriveScale})`,
+                        transformOrigin: 'top left',
+                      }
+                    : undefined
+                }
+                src={normalizedEmbedUrl}
+                title={project.title}
+                allow="autoplay; fullscreen; picture-in-picture"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+              />
+            )}
+            {(project.modalType === 'customText' || !normalizedEmbedUrl) && (
+              <div className="flex items-center justify-center h-full p-6 bg-[#ECE8DF] dark:bg-[#20242A] text-[#373D45] dark:text-[#C7CCD1] font-mono text-center text-sm">
+                {project.customText || "Demo video isn't up yet."}
+              </div>
+            )}
+          </div>
+
+          {driveViewUrl && (
+            <div className="px-3 py-2 bg-[#F6F4EF] dark:bg-[#111315] border-t border-[#141619]/12 dark:border-[#F3F2EE]/12 flex items-center justify-between gap-3">
+              <span className="text-xs font-mono text-[#525A65] dark:text-[#9AA2AC]">
+                Google Drive Player
+              </span>
+              <a
+                href={driveViewUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 rounded-md bg-[#FFFFFF] hover:bg-[#ECE8DF] dark:bg-[#181B1F] dark:hover:bg-[#20242A] text-[#141619] dark:text-[#F3F2EE] border border-[#78808A] dark:border-[#626A75] text-xs font-semibold transition-colors shrink-0"
+              >
+                <span>Open in Drive</span>
+                <PiArrowSquareOut size={14} aria-hidden="true" />
+              </a>
             </div>
           )}
         </div>
-
-        {driveViewUrl && (
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-2 text-xs">
-            <span className="text-[#525A65] dark:text-[#9AA2AC]">
-              Prefer the full Google Drive player?
-            </span>
-            <a
-              href={driveViewUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center min-h-[44px] px-3 rounded-md bg-[#ECE8DF] hover:bg-[#E2DDD2] dark:bg-[#20242A] dark:hover:bg-[#272C33] text-[#141619] dark:text-[#F3F2EE] border border-[#78808A] dark:border-[#626A75] font-semibold transition-colors"
-            >
-              Open in Google Drive
-            </a>
-          </div>
-        )}
 
         <p className="text-sm text-[#373D45] dark:text-[#C7CCD1] leading-relaxed mb-4">
           {project.fullDescription}
