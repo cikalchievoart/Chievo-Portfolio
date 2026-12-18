@@ -101,7 +101,7 @@ export default function PortfolioProjectModal({
         <div
           className="mx-auto w-full rounded-md overflow-hidden border border-[#141619]/15 dark:border-[#F3F2EE]/15 mb-4 bg-black"
           style={{
-            maxWidth: `min(100%, max(260px, calc((90dvh - ${driveViewUrl ? 195 : 140}px) * 16 / 9)))`,
+            maxWidth: 'min(100%, max(260px, calc((90dvh - 140px) * 16 / 9)))',
           }}
         >
           <div ref={playerContainerRef} className="relative aspect-video w-full overflow-hidden bg-black">
