@@ -20,6 +20,7 @@ import AdminMultiImageUploader from '@presentation/features/admin/components/Adm
 import { useCrudResource } from '@presentation/features/admin/hooks/useCrudResource';
 import { useSectionCategories } from '@presentation/features/admin/hooks/useSectionCategories';
 import { formatMediaUrl } from '@presentation/shared/lib/mediaUrlUtil';
+import { normalizeEmbedUrl } from '@presentation/shared/lib/embedUrlUtil';
 
 export default function AdminProjectsView() {
   const {
@@ -187,7 +188,7 @@ export default function AdminProjectsView() {
       tags: tagsArray,
       imageUrl: imagesList[0],
       images: imagesList,
-      embedUrl: formData.embedUrl.trim(),
+      embedUrl: normalizeEmbedUrl(formData.embedUrl, formData.modalType),
       linkUrl: formData.linkUrl.trim(),
       modalType: formData.modalType,
       customText: formData.customText.trim(),

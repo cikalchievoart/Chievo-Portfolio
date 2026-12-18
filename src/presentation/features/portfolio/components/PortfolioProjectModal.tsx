@@ -1,8 +1,15 @@
 'use client';
 
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { PiX } from 'react-icons/pi';
 import type { Project } from '@domain/entities/Project';
+import {
+  getGoogleDriveViewUrl,
+  normalizeEmbedUrl,
+} from '@presentation/shared/lib/embedUrlUtil';
+
+const GDRIVE_VIRTUAL_WIDTH = 640;
+const GDRIVE_VIRTUAL_HEIGHT = 360;
 
 interface PortfolioProjectModalProps {
   project: Project | null;
@@ -13,7 +20,9 @@ export default function PortfolioProjectModal({
   project,
   onClose,
 }: PortfolioProjectModalProps) {
-  const closeModalBtnRef = React.useRef<HTMLButtonElement | null>(null);
+  const closeModalBtnRef = useRef<HTMLButtonElement | null>(null);
+  const playerContainerRef = useRef<HTMLDivElement | null>(null);
+  const [containerWidth, setContainerWidth] = useState<number>(0);
 
   useEffect(() => {
     if (!project) return;
@@ -28,19 +37,44 @@ export default function PortfolioProjectModal({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [project, onClose]);
 
+  useEffect(() => {
+    if (!project) return;
+    const el = playerContainerRef.current;
+    if (!el) return;
+
+    const updateWidth = () => {
+      setContainerWidth(el.clientWidth);
+    };
+    updateWidth();
+
+    if (typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(updateWidth);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [project]);
+
   if (!project) return null;
+
+  const isGdrive =
+    project.modalType === 'gdrive' ||
+    Boolean(project.embedUrl && project.embedUrl.toLowerCase().includes('drive.google.com'));
+  const normalizedEmbedUrl = normalizeEmbedUrl(project.embedUrl, project.modalType);
+  const driveViewUrl = isGdrive ? getGoogleDriveViewUrl(normalizedEmbedUrl) : null;
+  const shouldScaleGdrive =
+    isGdrive && containerWidth > 0 && containerWidth < GDRIVE_VIRTUAL_WIDTH;
+  const gdriveScale = shouldScaleGdrive ? containerWidth / GDRIVE_VIRTUAL_WIDTH : 1;
 
   return (
     <div
       role="dialog"
       aria-modal="true"
       aria-labelledby="project-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/75 backdrop-blur-md"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/75 backdrop-blur-md"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="relative w-full max-w-3xl bg-[#FFFFFF] dark:bg-[#181B1F] border border-[#141619]/20 dark:border-[#F3F2EE]/20 rounded-lg p-5 sm:p-6 shadow-2xl overflow-hidden max-h-[90dvh] overflow-y-auto">
+      <div className="relative w-full max-w-3xl bg-[#FFFFFF] dark:bg-[#181B1F] border border-[#141619]/20 dark:border-[#F3F2EE]/20 rounded-lg p-4 sm:p-6 shadow-2xl overflow-hidden max-h-[90dvh] overflow-y-auto">
         <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#141619]/12 dark:border-[#F3F2EE]/12 mb-4">
           <div>
             <span className="text-xs font-mono text-[#A3320F] dark:text-[#F4784E] font-semibold">
@@ -64,32 +98,62 @@ export default function PortfolioProjectModal({
           </button>
         </div>
 
-        <div className="aspect-video w-full rounded-md overflow-hidden bg-black mb-4 border border-[#141619]/15 dark:border-[#F3F2EE]/15">
-          {(project.modalType === 'youtube' || !project.modalType) && project.embedUrl && (
+        <div
+          ref={playerContainerRef}
+          className="relative aspect-video w-full rounded-md overflow-hidden bg-black mb-3 border border-[#141619]/15 dark:border-[#F3F2EE]/15"
+        >
+          {!isGdrive && (project.modalType === 'youtube' || !project.modalType) && normalizedEmbedUrl && (
             <iframe
-              className="w-full h-full"
-              src={project.embedUrl}
+              className="w-full h-full border-0"
+              src={normalizedEmbedUrl}
               title={project.title}
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               referrerPolicy="strict-origin-when-cross-origin"
               allowFullScreen
             />
           )}
-          {project.modalType === 'gdrive' && project.embedUrl && (
+          {isGdrive && normalizedEmbedUrl && (
             <iframe
-              className="w-full h-full"
-              src={project.embedUrl}
+              className={shouldScaleGdrive ? 'block border-0' : 'w-full h-full border-0'}
+              style={
+                shouldScaleGdrive
+                  ? {
+                      width: `${GDRIVE_VIRTUAL_WIDTH}px`,
+                      height: `${GDRIVE_VIRTUAL_HEIGHT}px`,
+                      transform: `scale(${gdriveScale})`,
+                      transformOrigin: 'top left',
+                    }
+                  : undefined
+              }
+              src={normalizedEmbedUrl}
               title={project.title}
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allow="autoplay; fullscreen; picture-in-picture"
+              referrerPolicy="strict-origin-when-cross-origin"
               allowFullScreen
             />
           )}
-          {(project.modalType === 'customText' || !project.embedUrl) && (
+          {(project.modalType === 'customText' || !normalizedEmbedUrl) && (
             <div className="flex items-center justify-center h-full p-6 bg-[#ECE8DF] dark:bg-[#20242A] text-[#373D45] dark:text-[#C7CCD1] font-mono text-center text-sm">
               {project.customText || "Demo video isn't up yet."}
             </div>
           )}
         </div>
+
+        {driveViewUrl && (
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span className="text-[#525A65] dark:text-[#9AA2AC]">
+              Prefer the full Google Drive player?
+            </span>
+            <a
+              href={driveViewUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center min-h-[44px] px-3 rounded-md bg-[#ECE8DF] hover:bg-[#E2DDD2] dark:bg-[#20242A] dark:hover:bg-[#272C33] text-[#141619] dark:text-[#F3F2EE] border border-[#78808A] dark:border-[#626A75] font-semibold transition-colors"
+            >
+              Open in Google Drive
+            </a>
+          </div>
+        )}
 
         <p className="text-sm text-[#373D45] dark:text-[#C7CCD1] leading-relaxed mb-4">
           {project.fullDescription}
