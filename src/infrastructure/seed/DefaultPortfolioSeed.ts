@@ -172,7 +172,7 @@ export const defaultProjects: Project[] = [
     category: 'VR & Games',
     images: ['/images/mahakarya1.png', '/images/mahakarya2.png', '/images/mahakarya3.png'],
     fullDescription:
-      'Built a VR exhibition game in Unity for Oculus where players tour Indonesian landmarks, including Borobudur, Ulun Danu, Mount Merapi, Prambanan, Monas, Kota Tua, Jam Gadang, Toraja, and Honai, with real SMK and polytechnic student works placed inside each site. I programmed the enemy AI, object grabbing and inspection interactions, and modular scenes for a national game exhibition.',
+      'A Unity VR game for Oculus where you walk around nine Indonesian landmarks, from Borobudur to Honai, filled with real student artworks from vocational high schools and polytechnics. I built the enemy AI, grab-and-inspect VR mechanics, and scenes for a national game expo.',
     tags: ['Game', 'Unity', 'Virtual Reality', 'Educational Game'],
     modalType: 'youtube',
     embedUrl: 'https://www.youtube.com/embed/jSHufoJGI6M?si=mGTpjsrRfMUCtcXQ',
@@ -183,7 +183,7 @@ export const defaultProjects: Project[] = [
     category: 'VR & Games',
     images: ['/images/riau1.png', '/images/riau2.png', '/images/riau3.png'],
     fullDescription:
-      'Worked on environments and gameplay systems for a historical VR FPS in Unity and Oculus set during the 1784 war between the Riau-Lingga Kingdom and Dutch forces. I built Malay coastal 3D scenes, programmed shipboard enemy NPCs, and added score-based dynamic difficulty adjustment (DDA) for a national game exhibition.',
+      'A historical VR shooter in Unity and Oculus set during the 1784 war between the Riau-Lingga Kingdom and Dutch forces. I put together the Malay coastal 3D scenes, scripted shipboard enemy NPCs, and added dynamic difficulty that scales with your score.',
     tags: ['Game', 'Unity', 'Virtual Reality', 'Educational Game'],
     modalType: 'youtube',
     embedUrl: 'https://www.youtube.com/embed/ei0mxm1s3yg?si=6IBgRWKWWSsouQ7x',
@@ -194,7 +194,7 @@ export const defaultProjects: Project[] = [
     category: 'VR & Games',
     images: ['/images/little1.jpg', '/images/little2.jpg', '/images/little3.jpg'],
     fullDescription:
-      'A 3D side-scrolling witch game inspired by Space Impact with 15 progressive levels and character selection. I programmed the level-unlocking flow, enemy movement and shooting patterns, and wired a custom Arduino joystick controller into Unity.',
+      'A 3D side-scrolling witch shooter inspired by Space Impact with 15 levels and playable characters. I handled level progression, enemy movement and attack patterns, and hooked up a custom Arduino joystick to Unity.',
     tags: ['Game', 'Unity', '3D', 'Arduino Controller'],
     modalType: 'youtube',
     embedUrl: 'https://www.youtube.com/embed/Bu-Tcuuw-yU?si=gvdlVxFzqDCSv3oL',
@@ -205,7 +205,7 @@ export const defaultProjects: Project[] = [
     category: 'Simulators & IoT',
     images: ['/images/sumitomo1.png', '/images/sumitomo2.png', '/images/sumitomo3.jpg'],
     fullDescription:
-      'A Unity motorcycle training simulator covering the route from public roads to PT. XYZ, complete with traffic, road hazards, and rider scoring. I programmed the traffic NPC logic, engine audio, scoring rules, and connected Arduino sensors mounted on a real motorcycle frame for rider training.',
+      'A Unity motorcycle simulator built for safety training on the route to PT. XYZ, complete with road hazards and live traffic. I coded the NPC traffic, engine audio, and scoring system, and wired real Arduino sensors mounted on a motorcycle frame into Unity.',
     tags: ['Simulation', 'Unity', 'Embedded Systems Integrated', 'Arduino Controller'],
     modalType: 'gdrive',
     embedUrl: 'https://drive.google.com/file/d/1wIdemcbPuNke-AauVveo_epg4kZE0ccP/preview',
@@ -221,7 +221,7 @@ export const defaultProjects: Project[] = [
       '/images/journal4.png',
     ],
     fullDescription:
-      'A web app where students submit weekly course project logbooks and instructors track their progress. I designed the UI/UX and built the responsive front-end pages for writing, reviewing, and monitoring weekly entries.',
+      'A web app where students turn in weekly project logs so instructors can follow their progress. I designed the UI/UX and built the front-end pages for writing and reviewing entries.',
     tags: ['Website Application', 'Laravel', 'PHP', 'MySQL', 'JavaScript'],
     modalType: 'youtube',
     embedUrl: 'https://www.youtube.com/embed/kmXJZ1j3f5c?si=TZBpjHOokv2fcfm',
@@ -238,7 +238,7 @@ export const defaultProjects: Project[] = [
       '/images/health5.png',
     ],
     fullDescription:
-      'A mobile health app that helps students read health articles, consult via chat, and locate nearby clinics. I worked on the mobile back-end in Flutter and Firebase, building the nearby clinic finder, consultation chat, and database sync.',
+      'A Flutter mobile app that lets students read health articles, chat for consultations, and find clinics nearby. I built the Firebase back-end handling clinic lookup, live chat, and database sync.',
     tags: ['Mobile Application', 'Flutter', 'Dart', 'Firebase'],
     modalType: 'youtube',
     embedUrl: 'https://www.youtube.com/embed/7gyh-_LQjF0?si=WUuG1E5nLIc-3bOd',
@@ -256,7 +256,7 @@ export const defaultProjects: Project[] = [
       '/images/smk6.png',
     ],
     fullDescription:
-      'An orientation video for SMK Negeri 1 Batam that guides visitors from the main gate to the Convention Center and explains campus rules along the route. I produced the shoot and edited the footage in Adobe Premiere Pro.',
+      'A safety and campus orientation video for SMK Negeri 1 Batam, walking visitors from the front gate to the Convention Center while covering campus rules. I handled the shoot and edited the whole video in Premiere Pro.',
     tags: ['Video', 'Adobe Premiere Pro', 'Videography', 'Video Editing'],
     modalType: 'youtube',
     embedUrl: 'https://www.youtube.com/embed/b8zXtPXopXM?si=fNPENo8PQL2yFut0',
@@ -267,7 +267,7 @@ export const defaultProjects: Project[] = [
     category: 'Multimedia & Video',
     images: ['/images/safety-labkesmas1.png'],
     fullDescription:
-      'A safety induction video for visitors, staff, and interns at Balai Laboratorium Kesehatan Masyarakat Batam covering lab zones, daily rules, and emergency steps. I filmed on site and edited the final video.',
+      'A safety walkthrough video for visitors, staff, and interns at Balai Labkesmas Batam covering lab areas, daily rules, and emergency steps. I filmed it on site and put the edit together.',
     tags: ['Video', 'CapCut Desktop', 'Videography', 'Video Editing', 'Adobe Illustrator'],
     modalType: 'gdrive',
     embedUrl: 'https://drive.google.com/file/d/1zgbOR-qbHRm0lotWOVWwUbqcm_EL8VDj/preview',
@@ -278,7 +278,7 @@ export const defaultProjects: Project[] = [
     category: 'Multimedia & Video',
     images: ['/images/reels1.jpeg', '/images/reels2.png', '/images/reels3.png'],
     fullDescription:
-      'Short-form vertical videos for Balai Laboratorium Kesehatan Masyarakat Batam sharing public health tips and lab updates on Instagram. I planned the shot lists, filmed on site, and edited the reels.',
+      'Instagram Reels for Balai Labkesmas Batam sharing public health tips and updates from the lab. I planned the shots, filmed on site, and edited each reel.',
     tags: ['Short Video', 'CapCut Desktop', 'Adobe Illustrator', 'Videography', 'Video Editing'],
     linkUrl: 'https://www.instagram.com/labkesmas.batam/',
   },
@@ -294,19 +294,18 @@ export const defaultProjects: Project[] = [
       '/images/sma5.jpeg',
     ],
     fullDescription:
-      'Set up the computer lab at SMA Negeri 18 Batam for student coursework and practical exams. I assembled the workstations, crimped LAN cables, patched switches, and configured the wireless access points.',
+      'Set up the school computer lab at SMA Negeri 18 Batam for classes and exams. I put together the PCs, crimped LAN cables, wired up the switches, and configured the Wi-Fi access points.',
     tags: ['Computer & Network', 'Computer Installation', 'Network Installation'],
     modalType: 'customText',
-    customText: 'Documentation coming soon.',
+    customText: "Demo video isn't up yet.",
   },
   {
     id: 'blynk',
-    title:
-      'ESP32-Based Multi-Sensor Temperature and Humidity Monitoring Simulation Integrated with Blynk',
+    title: 'ESP32 Room Sensor Monitor (Wokwi & Blynk)',
     category: 'Simulators & IoT',
     images: ['/images/blynk1.png'],
     fullDescription:
-      'A simulated IoT room monitor built with an ESP32 in Wokwi using C++. It reads temperature and humidity (DHT22), distance (HC-SR04), and ambient light (LDR), updates a 16x2 LCD and status LEDs locally, and sends live readings over Wi-Fi to a Blynk dashboard.',
+      'A simulated IoT room monitor running on an ESP32 in Wokwi with C++. It reads temperature, humidity, distance, and light levels (DHT22, HC-SR04, LDR), displays them on a 16x2 LCD with status LEDs, and streams the data over Wi-Fi to Blynk.',
     tags: ['Internet of Things', 'ESP32', 'Multi-Sensor', 'Blynk'],
     modalType: 'youtube',
     embedUrl: 'https://www.youtube.com/embed/p1W03OU0Eso?si=wABZUao1olCjEQ1p',
@@ -351,11 +350,11 @@ export const defaultSkills: Skill[] = [
   { id: 'skill-video-editing', name: 'Video Editing', desc: 'Adobe Premiere Pro & CapCut', icon: 'pi:film', category: 'Multimedia & Design', proficiency: 88 },
   { id: 'skill-videography', name: 'Videography', desc: 'Smartphone & DSLR Camera', icon: 'pi:video', category: 'Multimedia & Design', proficiency: 85 },
   { id: 'skill-photography', name: 'Photography', desc: 'Smartphone & DSLR Camera', icon: 'pi:camera', category: 'Multimedia & Design', proficiency: 84 },
-  { id: 'skill-leadership', name: 'Leadership & Teamwork', desc: 'With Team', icon: 'pi:users', category: 'Professional & Team', proficiency: 88 },
+  { id: 'skill-leadership', name: 'Leadership & Teamwork', desc: 'Teamwork & Coordination', icon: 'pi:users', category: 'Professional & Team', proficiency: 88 },
   { id: 'skill-time-mgmt', name: 'Time Management', desc: 'Schedule & Deadline Management', icon: 'pi:clock', category: 'Professional & Team', proficiency: 86 },
-  { id: 'skill-problem-solving', name: 'Creative Problem Solving', desc: 'With Logic & Creativity', icon: 'pi:lightbulb', category: 'Professional & Team', proficiency: 88 },
-  { id: 'skill-communication', name: 'Communication & Collaboration', desc: 'With Public & With Team', icon: 'pi:handshake', category: 'Professional & Team', proficiency: 88 },
-  { id: 'skill-detail', name: 'Attention to Detail', desc: 'Checking & Refining', icon: 'pi:inspect', category: 'Professional & Team', proficiency: 90 },
+  { id: 'skill-problem-solving', name: 'Creative Problem Solving', desc: 'Debugging & Fixes', icon: 'pi:lightbulb', category: 'Professional & Team', proficiency: 88 },
+  { id: 'skill-communication', name: 'Communication & Collaboration', desc: 'Teams & Clients', icon: 'pi:handshake', category: 'Professional & Team', proficiency: 88 },
+  { id: 'skill-detail', name: 'Attention to Detail', desc: 'QA & Polish', icon: 'pi:inspect', category: 'Professional & Team', proficiency: 90 },
 ];
 
 export const defaultExperiences: Experience[] = [
@@ -368,9 +367,9 @@ export const defaultExperiences: Experience[] = [
     duration: '2 mos',
     location: 'Batam, Riau Islands, Indonesia',
     details: [
-      'Build internal websites using Next.js on the frontend, connected to Spring Boot Kotlin backend microservices communicating through gRPC and Apache Kafka.',
-      'Develop the companion mobile application in Flutter so users can run the same daily workflows from mobile devices.',
-      'Check new features, test web and mobile builds, and fix issues with the team before releasing updates.',
+      'Build internal web apps with Next.js talking to Spring Boot Kotlin microservices over gRPC and Kafka.',
+      'Build the Flutter mobile app so users can handle the same daily tasks on their phones.',
+      'Test new web and mobile builds with the team and squash bugs before updates go out.',
     ],
     skills: [
       'Next.js',
@@ -396,9 +395,9 @@ export const defaultExperiences: Experience[] = [
     duration: '7 mos',
     location: 'Batam · On-site',
     details: [
-      'Maintained office PCs and local networks through the Ministry of Manpower Graduate Internship Program (Batch 2).',
-      'Tracked laboratory media, reagents, and consumables inventory using the FIFO method to prevent expired stock.',
-      'Handled daily IT helpdesk tickets, hardware repairs, and edited safety and outreach videos for the lab.',
+      'Kept office PCs and the local network running during the Ministry of Manpower Graduate Internship (Batch 2).',
+      'Tracked lab media, reagents, and supply stock with FIFO so nothing expired on the shelf.',
+      'Handled daily helpdesk tickets, repaired hardware, and edited safety and lab info videos.',
     ],
     skills: [
       'IT Support',
@@ -426,9 +425,9 @@ export const defaultExperiences: Experience[] = [
     duration: '1 yr',
     location: 'Batam, Riau Islands, Indonesia · On-site',
     details: [
-      'Built gameplay mechanics, player controls, and interactive Unity scenes for casual, simulation, and VR titles.',
-      'Integrated visual and audio assets, tested builds, and fixed gameplay bugs across the production cycle.',
-      'Worked with designers and other programmers to tune frame rates and turn design specs into playable features.',
+      'Built gameplay mechanics, controls, and Unity scenes for casual, simulation, and VR games.',
+      'Hooked up visual and audio assets, tested builds, and fixed bugs during development.',
+      'Teamed up with designers and other devs to keep frame rates smooth and bring feature ideas into the game.',
     ],
     skills: [
       'Unity',
@@ -453,9 +452,9 @@ export const defaultExperiences: Experience[] = [
     duration: '3 mos',
     location: 'Batam, Riau Islands, Indonesia',
     details: [
-      'Handled daily IT helpdesk requests across office and production floors, fixing hardware and software issues.',
-      'Monitored Raspberry Pi-based CCTV nodes and troubleshot LAN connectivity issues.',
-      'Serviced desktop PCs and printers, and installed and configured Microsoft Office for staff.',
+      'Handled daily IT helpdesk requests across the office and production floor, sorting out hardware and software issues.',
+      'Kept an eye on Raspberry Pi CCTV setups and fixed LAN connection drops.',
+      'Fixed desktop PCs and printers, and set up Microsoft Office for staff.',
     ],
     skills: [
       'Computer Hardware Troubleshooting',

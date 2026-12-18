@@ -71,25 +71,19 @@ export default function PortfolioHero({ profile, projectCount }: PortfolioHeroPr
 
             <dl className="grid grid-cols-1 sm:grid-cols-3 gap-4 w-full max-w-xl p-4 rounded-lg bg-[#FFFFFF] dark:bg-[#181B1F] border border-[#141619]/15 dark:border-[#F3F2EE]/15 mb-6 sm:mb-8">
               <div>
-                <dt className="text-xs font-mono text-[#525A65] dark:text-[#9AA2AC]">
-                  Shipped Works
-                </dt>
+                <dt className="text-xs font-mono text-[#525A65] dark:text-[#9AA2AC]">Projects</dt>
                 <dd className="text-xl font-display font-bold text-[#141619] dark:text-[#F3F2EE] mt-0.5">
                   {displayProjectCount} Projects
                 </dd>
               </div>
               <div className="sm:border-l sm:border-[#141619]/12 dark:sm:border-[#F3F2EE]/12 sm:pl-4">
-                <dt className="text-xs font-mono text-[#525A65] dark:text-[#9AA2AC]">
-                  Core Domains
-                </dt>
+                <dt className="text-xs font-mono text-[#525A65] dark:text-[#9AA2AC]">Focus</dt>
                 <dd className="text-xl font-display font-bold text-[#141619] dark:text-[#F3F2EE] mt-0.5">
                   Web, Mobile &amp; Game
                 </dd>
               </div>
               <div className="sm:border-l sm:border-[#141619]/12 dark:sm:border-[#F3F2EE]/12 sm:pl-4">
-                <dt className="text-xs font-mono text-[#525A65] dark:text-[#9AA2AC]">
-                  Base Location
-                </dt>
+                <dt className="text-xs font-mono text-[#525A65] dark:text-[#9AA2AC]">Based In</dt>
                 <dd className="text-xl font-display font-bold text-[#141619] dark:text-[#F3F2EE] mt-0.5">
                   Batam, ID
                 </dd>
@@ -102,7 +96,7 @@ export default function PortfolioHero({ profile, projectCount }: PortfolioHeroPr
                 onClick={(e) => scrollToSection(e, 'projects')}
                 className="inline-flex items-center justify-center min-h-[44px] px-6 rounded-md bg-[#B83B14] hover:bg-[#9D300F] text-[#FFFFFF] dark:bg-[#E85D2F] dark:hover:bg-[#F4784E] dark:text-[#111315] font-semibold text-sm transition-colors"
               >
-                View Project Catalog
+                See Projects
               </a>
 
               <a
@@ -110,7 +104,7 @@ export default function PortfolioHero({ profile, projectCount }: PortfolioHeroPr
                 onClick={(e) => scrollToSection(e, 'contact')}
                 className="inline-flex items-center justify-center min-h-[44px] px-6 rounded-md bg-[#FFFFFF] dark:bg-[#181B1F] hover:bg-[#ECE8DF] dark:hover:bg-[#20242A] border border-[#78808A] dark:border-[#626A75] text-[#141619] dark:text-[#F3F2EE] font-semibold text-sm transition-colors"
               >
-                Send Project Brief
+                Say Hello
               </a>
             </div>
           </div>

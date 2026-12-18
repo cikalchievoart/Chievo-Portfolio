@@ -121,8 +121,8 @@ export default function PortfolioContactSection() {
               Start a Conversation
             </h2>
             <p className="text-sm sm:text-base text-[#373D45] dark:text-[#C7CCD1] mt-2">
-              Open for freelance projects and technical collaborations across web, mobile, game, and
-              simulator builds.
+              Got a project in mind or want to collaborate on web, mobile, game, or simulator work?
+              Send a note.
             </p>
           </div>
           <span className="text-xs font-mono text-[#525A65] dark:text-[#9AA2AC]">
@@ -133,7 +133,7 @@ export default function PortfolioContactSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-5 rounded-lg bg-[#FFFFFF] dark:bg-[#181B1F] border border-[#141619]/15 dark:border-[#F3F2EE]/15 p-6">
             <h3 className="font-display text-xl font-bold text-[#141619] dark:text-[#F3F2EE] mb-2">
-              Direct Contact Details
+              Reach Me Directly
             </h3>
             <p className="text-sm text-[#373D45] dark:text-[#C7CCD1] leading-relaxed mb-5">
               Use the form to send a message, or email me directly.
@@ -215,7 +215,7 @@ export default function PortfolioContactSection() {
                       autoComplete="name"
                       value={formData.name}
                       onChange={handleInputChange}
-                      placeholder="Your Name"
+                      placeholder="What should I call you?"
                       className="w-full min-h-[44px] px-3.5 py-2.5 rounded-md bg-[#F6F4EF] dark:bg-[#111315] border border-[#78808A] dark:border-[#626A75] text-[#141619] dark:text-[#F3F2EE] placeholder-[#525A65] dark:placeholder-[#9AA2AC] text-sm transition-colors"
                     />
                   </div>

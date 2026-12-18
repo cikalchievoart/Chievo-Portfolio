@@ -201,11 +201,11 @@ export default function PortfolioProjectsSection({
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 mb-8">
           <div>
             <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#141619] dark:text-[#F3F2EE]">
-              Selected Projects &amp; Systems
+              Things I&apos;ve Built
             </h2>
             <p className="text-sm sm:text-base text-[#373D45] dark:text-[#C7CCD1] mt-2 max-w-2xl">
-              Software development across web apps, mobile apps, Unity games, hardware simulators,
-              and IT network setups.
+              A mix of web and mobile apps, Unity games, hardware simulators, and network setups
+              I&apos;ve worked on.
             </p>
           </div>
           <div className="text-xs font-mono text-[#525A65] dark:text-[#9AA2AC]">
@@ -251,10 +251,10 @@ export default function PortfolioProjectsSection({
         {displayedProjects.length === 0 ? (
           <div className="p-8 rounded-lg bg-[#FFFFFF] dark:bg-[#181B1F] border border-[#141619]/15 dark:border-[#F3F2EE]/15 text-center space-y-4">
             <p className="text-base font-semibold text-[#141619] dark:text-[#F3F2EE]">
-              No projects found under this filter.
+              Nothing in this category yet.
             </p>
             <p className="text-sm text-[#525A65] dark:text-[#9AA2AC]">
-              Reset the filter to view all {list.length} projects.
+              Clear the filter to see all {list.length} projects.
             </p>
             <button
               type="button"

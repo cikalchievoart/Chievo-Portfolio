@@ -92,7 +92,7 @@ export default function PortfolioSkillsSection({
   );
 
   const categories: SkillCategoryTab[] = [
-    { id: 'ALL', label: 'All Domains', count: items.length },
+    { id: 'ALL', label: 'All Skills', count: items.length },
     ...orderedCategoryNames
       .filter((name) => items.some((s) => resolveSkillCategory(s).toLowerCase() === name.toLowerCase()))
       .map((name) => ({
@@ -148,11 +148,11 @@ export default function PortfolioSkillsSection({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-10">
           <div className="lg:col-span-5">
             <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#141619] dark:text-[#F3F2EE]">
-              Skills &amp; Tooling
+              Skills &amp; Tools
             </h2>
             <p className="text-sm sm:text-base text-[#373D45] dark:text-[#C7CCD1] mt-2">
-              Tools and stacks I work with across software development (web &amp; mobile), game and
-              simulator apps, IT systems, and media ({items.length} total).
+              The languages, frameworks, and tools I use across web, mobile, games, simulators, IT,
+              and media.
             </p>
           </div>
 
@@ -202,7 +202,7 @@ export default function PortfolioSkillsSection({
               onClick={() => handleCategoryChange('ALL')}
               className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-md bg-[#B83B14] text-[#FFFFFF] dark:bg-[#E85D2F] dark:text-[#111315] text-sm font-semibold"
             >
-              Show All Domains
+              Show All Skills
             </button>
           </div>
         ) : (

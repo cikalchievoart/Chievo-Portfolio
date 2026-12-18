@@ -135,7 +135,7 @@ export default function PortfolioProjectCard({
                   className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-md bg-[#B83B14] hover:bg-[#9D300F] text-[#FFFFFF] dark:bg-[#E85D2F] dark:hover:bg-[#F4784E] dark:text-[#111315] text-sm font-semibold transition-colors"
                 >
                   <PiPlayFill size={13} aria-hidden="true" />
-                  <span>Watch Documentation</span>
+                  <span>Watch Demo</span>
                 </button>
               )}
             </div>
@@ -201,7 +201,7 @@ export default function PortfolioProjectCard({
               className="text-[#A3320F] dark:text-[#F4784E]"
               aria-hidden="true"
             />
-            <span>Watch Documentation</span>
+            <span>Watch Demo</span>
           </button>
         )}
       </div>

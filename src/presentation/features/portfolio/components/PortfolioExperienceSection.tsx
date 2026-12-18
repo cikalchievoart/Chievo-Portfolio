@@ -63,11 +63,11 @@ export default function PortfolioExperienceSection({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-4 lg:sticky lg:top-24">
             <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#141619] dark:text-[#F3F2EE]">
-              Experience &amp; Roles
+              Experience
             </h2>
             <p className="text-sm sm:text-base text-[#373D45] dark:text-[#C7CCD1] mt-3 leading-relaxed">
-              Roles across web and mobile software development (Next.js, Spring Boot Kotlin,
-              Flutter), Unity game and simulator programming, and IT operations.
+              Places I&apos;ve worked building web and mobile apps, Unity games and simulators, and
+              handling IT systems.
             </p>
             <p className="text-xs font-mono text-[#525A65] dark:text-[#9AA2AC] mt-4">
               {items.length} roles
@@ -98,7 +98,7 @@ export default function PortfolioExperienceSection({
                               : 'bg-[#ECE8DF] text-[#373D45] dark:bg-[#20242A] dark:text-[#C7CCD1]'
                           }`}
                         >
-                          {isPresent ? 'Current Position' : exp.type}
+                          {isPresent ? 'Current' : exp.type}
                         </span>
                         <span className="text-xs font-mono text-[#525A65] dark:text-[#9AA2AC]">
                           {exp.location}

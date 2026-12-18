@@ -87,10 +87,10 @@ export default function PortfolioGallerySection({ items }: PortfolioGallerySecti
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
           <div>
             <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#141619] dark:text-[#F3F2EE]">
-              Public Exhibitions &amp; Showcase
+              Exhibitions &amp; Events
             </h2>
             <p className="text-sm sm:text-base text-[#373D45] dark:text-[#C7CCD1] mt-2">
-              Photos from public VR demos and tech exhibitions.
+              Snapshots from VR demos and tech events.
             </p>
           </div>
           <span className="text-xs font-mono text-[#525A65] dark:text-[#9AA2AC]">

@@ -44,7 +44,7 @@ export default function PortfolioProjectModal({
         <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#141619]/12 dark:border-[#F3F2EE]/12 mb-4">
           <div>
             <span className="text-xs font-mono text-[#A3320F] dark:text-[#F4784E] font-semibold">
-              Project Documentation
+              Project Demo
             </span>
             <h3
               id="project-modal-title"
@@ -58,7 +58,7 @@ export default function PortfolioProjectModal({
             type="button"
             onClick={onClose}
             className="min-w-[44px] min-h-[44px] rounded-md bg-[#ECE8DF] hover:bg-[#E2DDD2] dark:bg-[#20242A] dark:hover:bg-[#272C33] text-[#141619] dark:text-[#F3F2EE] border border-[#78808A] dark:border-[#626A75] flex items-center justify-center transition-colors shrink-0"
-            aria-label="Close documentation modal"
+            aria-label="Close project demo modal"
           >
             <PiX size={18} aria-hidden="true" />
           </button>
@@ -86,7 +86,7 @@ export default function PortfolioProjectModal({
           )}
           {(project.modalType === 'customText' || !project.embedUrl) && (
             <div className="flex items-center justify-center h-full p-6 bg-[#ECE8DF] dark:bg-[#20242A] text-[#373D45] dark:text-[#C7CCD1] font-mono text-center text-sm">
-              {project.customText || 'No video recording is available for this project yet.'}
+              {project.customText || "Demo video isn't up yet."}
             </div>
           )}
         </div>
