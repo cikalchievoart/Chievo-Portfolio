@@ -731,24 +731,18 @@
     }
 
     .interactive-mark .b-left,
-    .interactive-mark .b-right,
-    .interactive-mark .play-core {
+    .interactive-mark .b-right {
       transition: transform 220ms var(--ease);
     }
 
     .interactive-mark:hover .b-left,
     .interactive-mark:focus-visible .b-left {
-      transform: translateX(-6px);
+      transform: translateX(-9px);
     }
 
     .interactive-mark:hover .b-right,
     .interactive-mark:focus-visible .b-right {
-      transform: translateX(6px);
-    }
-
-    .interactive-mark:hover .play-core,
-    .interactive-mark:focus-visible .play-core {
-      transform: translateX(4px);
+      transform: translateX(9px);
     }
 
     .spec-table {
@@ -1334,7 +1328,7 @@
                 <path class="play-core" d="M99,93 C99,88.6 103.8,85.9 107.6,88.1 L153.6,115.1 C157.4,117.3 157.4,122.7 153.6,124.9 L107.6,151.9 C103.8,154.1 99,151.4 99,147 Z" fill="var(--signal-inv)"/>
               </svg>
             </button>
-            <p style="font-size:14px;color:var(--muted-inv);max-width:34ch;">Arahkan kursor atau fokus dengan <code>Tab</code> ke mark di atas. Bracket membuka 6u, segitiga Play maju 4u selama <code>220ms</code>.</p>
+            <p style="font-size:14px;color:var(--muted-inv);max-width:34ch;">Arahkan kursor atau fokus dengan <code>Tab</code> ke mark di atas. Kedua bracket membuka simetris 9u sementara inti Play tetap diam di tengah selama <code>220ms</code>.</p>
           </div>
 
           <table class="spec-table">

@@ -29,16 +29,45 @@ export default function PortfolioFooter() {
     <footer className="py-12 bg-[#ECE8DF]/75 dark:bg-[#111315] text-xs">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="flex flex-col md:flex-row justify-between items-center gap-6">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-md overflow-hidden border border-[#78808A] dark:border-[#626A75] flex-shrink-0 bg-[#FFFFFF] dark:bg-[#181B1F]">
-              <img
-                src="/images/profil.jpg"
-                alt="Cikal Chievo Arment"
+          <a
+            href="#home"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToTop();
+            }}
+            className="flex items-center gap-3 min-h-[44px] pr-2 rounded-md transition-colors group"
+          >
+            <span className="w-10 h-10 flex items-center justify-center flex-shrink-0">
+              <svg
+                viewBox="0 0 240 240"
                 width={40}
                 height={40}
-                className="w-full h-full object-cover"
-              />
-            </div>
+                role="img"
+                aria-label="Cikal Chievo Arment logo"
+                className="w-10 h-10 block"
+              >
+                <polyline
+                  points="72,78 30,120 72,162"
+                  fill="none"
+                  strokeWidth="16"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="stroke-[#141413] dark:stroke-[#F4F1EA] [transform:translateX(0)] transition-transform duration-[220ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:[transform:translateX(-9px)] group-focus-visible:[transform:translateX(-9px)] motion-reduce:transition-none motion-reduce:[transform:none]"
+                />
+                <polyline
+                  points="168,78 210,120 168,162"
+                  fill="none"
+                  strokeWidth="16"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="stroke-[#141413] dark:stroke-[#F4F1EA] [transform:translateX(0)] transition-transform duration-[220ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:[transform:translateX(9px)] group-focus-visible:[transform:translateX(9px)] motion-reduce:transition-none motion-reduce:[transform:none]"
+                />
+                <path
+                  d="M99,93 C99,88.6 103.8,85.9 107.6,88.1 L153.6,115.1 C157.4,117.3 157.4,122.7 153.6,124.9 L107.6,151.9 C103.8,154.1 99,151.4 99,147 Z"
+                  className="fill-[#E54222] dark:fill-[#F05232]"
+                />
+              </svg>
+            </span>
             <div>
               <span className="font-display font-bold text-sm text-[#141619] dark:text-[#F3F2EE]">
                 Cikal Chievo Arment
@@ -47,7 +76,7 @@ export default function PortfolioFooter() {
                 IT &amp; Multimedia Enthusiast
               </p>
             </div>
-          </div>
+          </a>
 
           <div className="flex items-center gap-2.5">
             <a

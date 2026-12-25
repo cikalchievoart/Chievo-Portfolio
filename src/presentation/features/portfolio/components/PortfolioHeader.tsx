@@ -112,7 +112,7 @@ export default function PortfolioHeader() {
                 strokeWidth="16"
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                className="stroke-[#141413] dark:stroke-[#F4F1EA] transition-transform duration-[220ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-x-[6px] group-focus-visible:-translate-x-[6px] motion-reduce:transition-none motion-reduce:transform-none"
+                className="stroke-[#141413] dark:stroke-[#F4F1EA] [transform:translateX(0)] transition-transform duration-[220ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:[transform:translateX(-9px)] group-focus-visible:[transform:translateX(-9px)] motion-reduce:transition-none motion-reduce:[transform:none]"
               />
               <polyline
                 points="168,78 210,120 168,162"
@@ -120,11 +120,11 @@ export default function PortfolioHeader() {
                 strokeWidth="16"
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                className="stroke-[#141413] dark:stroke-[#F4F1EA] transition-transform duration-[220ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-[6px] group-focus-visible:translate-x-[6px] motion-reduce:transition-none motion-reduce:transform-none"
+                className="stroke-[#141413] dark:stroke-[#F4F1EA] [transform:translateX(0)] transition-transform duration-[220ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:[transform:translateX(9px)] group-focus-visible:[transform:translateX(9px)] motion-reduce:transition-none motion-reduce:[transform:none]"
               />
               <path
                 d="M99,93 C99,88.6 103.8,85.9 107.6,88.1 L153.6,115.1 C157.4,117.3 157.4,122.7 153.6,124.9 L107.6,151.9 C103.8,154.1 99,151.4 99,147 Z"
-                className="fill-[#E54222] dark:fill-[#F05232] transition-transform duration-[220ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-[4px] group-focus-visible:translate-x-[4px] motion-reduce:transition-none motion-reduce:transform-none"
+                className="fill-[#E54222] dark:fill-[#F05232]"
               />
             </svg>
           </span>
