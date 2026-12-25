@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panduan Identitas Visual: IT &amp; Multimedia Enthusiast</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+  <style>
+    :root {
+      --bg: #F4F1EA;
+      --ink: #141413;
+      --muted: #524F49;
+      --rule: #141413;
+      --rule-soft: rgba(20, 20, 19, 0.2);
+      --signal: #E54222;
+      --signal-text: #B82E14;
+      --surface-inv: #141413;
+      --ink-inv: #F4F1EA;
+      --muted-inv: #A8A39A;
+      --signal-inv: #F05232;
+      --serif: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      --sans: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      --mono: "Poppins", Consolas, "Courier New", ui-monospace, monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg: #141413;
+      --ink: #F4F1EA;
+      --muted: #A8A39A;
+      --rule: #F4F1EA;
+      --rule-soft: rgba(244, 241, 234, 0.22);
+      --signal: #F05232;
+      --signal-text: #F05232;
+      --surface-inv: #F4F1EA;
+      --ink-inv: #141413;
+      --muted-inv: #524F49;
+      --signal-inv: #E54222;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    body {
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.55;
+      background: var(--bg);
+      color: var(--ink);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a, button {
+      color: inherit;
+      font: inherit;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--signal-text);
+      outline-offset: 3px;
+    }
+
+    .wrap {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 clamp(20px, 4vw, 48px);
+    }
+
+    /* TOP NAV */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 56px;
+      padding-top: 6px;
+      padding-bottom: 6px;
+    }
+
+    .brand-link {
+      font-family: var(--serif);
+      font-size: 17px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 14px;
+      color: var(--muted);
+      padding: 8px 10px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transition: color 180ms var(--ease);
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    .theme-btn {
+      background: transparent;
+      border: 1px solid var(--rule);
+      padding: 0 14px;
+      min-height: 44px;
+      font-size: 13px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 180ms var(--ease), color 180ms var(--ease);
+    }
+
+    .theme-btn:hover {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    /* HERO: FULL-BLEED ASYMMETRIC SPREAD */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      border-bottom: 1px solid var(--rule);
+      min-height: clamp(360px, 54vw, 520px);
+    }
+
+    .hero-copy {
+      padding: clamp(40px, 6vw, 84px) clamp(20px, 4vw, 56px) clamp(40px, 5vw, 64px) max(clamp(20px, 4vw, 48px), calc((100vw - 1200px) / 2 + clamp(20px, 4vw, 48px)));
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 32px;
+    }
+
+    .draft-note {
+      font-size: 13px;
+      color: var(--signal-text);
+      font-weight: 600;
+    }
+
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(44px, 6.6vw, 84px);
+      line-height: 0.98;
+      letter-spacing: -0.025em;
+      font-weight: 700;
+      margin-top: 10px;
+    }
+
+    .hero-lead {
+      font-size: clamp(16px, 1.5vw, 19px);
+      color: var(--muted);
+      max-width: 48ch;
+      margin-top: 18px;
+    }
+
+    .hero-index {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px 36px;
+      padding-top: 20px;
+      border-top: 1px solid var(--rule-soft);
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .hero-index strong {
+      display: block;
+      color: var(--ink);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .hero-mark {
+      background: var(--surface-inv);
+      color: var(--ink-inv);
+      display: grid;
+      place-items: center;
+      padding: 48px;
+      position: relative;
+    }
+
+    .hero-mark svg {
+      width: min(280px, 78%);
+      height: auto;
+    }
+
+    .hero-caption {
+      position: absolute;
+      bottom: 18px;
+      left: 24px;
+      right: 24px;
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted-inv);
+    }
+
+    /* GENERAL EDITORIAL SECTION */
+    .band {
+      padding: clamp(56px, 7vw, 104px) 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .band-inv {
+      background: var(--surface-inv);
+      color: var(--ink-inv);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .sec-head-inline {
+      max-width: 62ch;
+      margin-bottom: clamp(28px, 4vw, 48px);
+    }
+
+    h2 {
+      font-family: var(--serif);
+      font-size: clamp(30px, 4vw, 46px);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      font-weight: 700;
+    }
+
+    .lead {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 58ch;
+    }
+
+    .band-inv .lead {
+      color: var(--muted-inv);
+    }
+
+    code, .mono {
+      font-family: var(--mono);
+      font-size: 0.9em;
+    }
+
+    /* 01: FLAGSHIP-FIRST MARK SHOWCASE */
+    .mark-spread {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: clamp(32px, 5vw, 64px);
+      align-items: start;
+    }
+
+    .flagship-stage {
+      padding: clamp(36px, 6vw, 72px) 24px;
+      border-top: 2px solid var(--rule);
+      border-bottom: 1px solid var(--rule-soft);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .flagship-stage svg {
+      width: min(260px, 78%);
+      height: auto;
+    }
+
+    .flagship-note {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .hero > *,
+    .mark-spread > *,
+    .geo-grid > *,
+    .type-spread > *,
+    .lockup-pair > *,
+    .rules-split > *,
+    .motion-spread > *,
+    .variant-row > *,
+    .rule-item > *,
+    .scale-strip > * {
+      min-width: 0;
+    }
+
+    .flagship-note code {
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .flagship-note strong {
+      color: var(--ink);
+    }
+
+    .variant-ledger {
+      border-top: 2px solid var(--rule);
+    }
+
+    .variant-row {
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 20px;
+      align-items: center;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--rule-soft);
+    }
+
+    .v-thumb {
+      width: 92px;
+      height: 68px;
+      display: grid;
+      place-items: center;
+    }
+
+    .v-thumb.is-light {
+      background: #F4F1EA;
+      border: 1px solid rgba(20, 20, 19, 0.16);
+    }
+
+    .v-thumb.is-dark {
+      background: #141413;
+      border: 1px solid rgba(244, 241, 234, 0.18);
+    }
+
+    .v-thumb img {
+      width: 58px;
+      height: 58px;
+      display: block;
+    }
+
+    .variant-row h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .variant-row p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .variant-row code {
+      font-size: 12px;
+      color: var(--signal-text);
+    }
+
+    /* 02: GEOMETRY & CLEARSPACE (open figures, no cards) */
+    .geo-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: clamp(32px, 5vw, 72px);
+      align-items: start;
+    }
+
+    .figure-label {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+
+    .measure-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      padding: 16px 0;
+    }
+
+    .scale-strip {
+      margin-top: clamp(40px, 5vw, 64px);
+      padding: 28px 0;
+      border-top: 1px solid var(--rule);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px 48px;
+      align-items: center;
+    }
+
+    .scale-samples {
+      display: flex;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 28px;
+    }
+
+    .scale-sample {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .scale-text {
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 34ch;
+    }
+
+    .scale-text strong {
+      color: var(--ink);
+    }
+
+    /* 03: COLOR (full-bleed proportional strips, click to copy) */
+    .color-strips {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--rule);
+    }
+
+    .swatch-strip {
+      width: 100%;
+      border: none;
+      border-bottom: 1px solid var(--rule);
+      display: grid;
+      grid-template-columns: minmax(160px, 1.3fr) 1fr auto;
+      gap: 16px 24px;
+      align-items: center;
+      padding: 22px clamp(20px, 4vw, 48px);
+      text-align: left;
+      cursor: pointer;
+      min-height: 76px;
+      transition: padding-left 180ms var(--ease);
+    }
+
+    .swatch-strip:hover {
+      padding-left: calc(clamp(20px, 4vw, 48px) + 6px);
+    }
+
+    .swatch-strip .sw-name {
+      font-family: var(--serif);
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .swatch-strip .sw-role {
+      font-size: 14px;
+    }
+
+    .swatch-strip .sw-hex {
+      font-family: var(--mono);
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 600px) {
+      .swatch-strip .sw-hex {
+        white-space: normal;
+        font-size: 12.5px;
+      }
+    }
+
+    .sw-paper { background: #F4F1EA; color: #141413; }
+    .sw-ink { background: #141413; color: #F4F1EA; }
+    .sw-signal { background: #E54222; color: #141413; }
+    .sw-signal-text { background: #B82E14; color: #F4F1EA; }
+    .sw-signal-dark { background: #F05232; color: #141413; }
+
+    .contrast-ledger {
+      margin-top: clamp(32px, 4vw, 48px);
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    .contrast-ledger th,
+    .contrast-ledger td {
+      padding: 12px 12px 12px 0;
+      border-bottom: 1px solid var(--rule-soft);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .contrast-ledger th {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .copy-feedback {
+      min-height: 22px;
+      margin-top: 12px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--signal-text);
+    }
+
+    /* 04: TYPOGRAPHY & LOCKUP */
+    .type-spread {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: clamp(32px, 5vw, 64px);
+      align-items: start;
+    }
+
+    .serif-specimen {
+      font-family: var(--serif);
+      font-size: clamp(48px, 7vw, 92px);
+      line-height: 0.96;
+      letter-spacing: -0.025em;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--rule-soft);
+      margin-bottom: 20px;
+    }
+
+    .sans-specimen {
+      font-family: var(--sans);
+      font-size: clamp(20px, 2.2vw, 26px);
+      line-height: 1.35;
+      color: var(--ink);
+      max-width: 34ch;
+    }
+
+    .type-notes {
+      border-top: 2px solid var(--rule);
+    }
+
+    .type-note {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--rule-soft);
+      font-size: 14px;
+    }
+
+    .type-note strong {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    .type-note span {
+      color: var(--muted);
+    }
+
+    .lockup-pair {
+      margin-top: clamp(40px, 5vw, 64px);
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .lockup-h {
+      background: var(--surface-inv);
+      color: var(--ink-inv);
+      padding: clamp(32px, 4vw, 52px);
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .lockup-h .lk-title {
+      font-family: var(--serif);
+      font-size: clamp(22px, 2.5vw, 30px);
+      font-weight: 700;
+      line-height: 1.08;
+    }
+
+    .lockup-h .lk-sub {
+      font-size: 13px;
+      color: var(--muted-inv);
+      margin-top: 4px;
+    }
+
+    .lockup-v {
+      padding: clamp(32px, 4vw, 48px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 10px;
+    }
+
+    .lockup-v .lk-title {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .lockup-v .lk-sub {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* 05: DO / DON'T TWO-COLUMN EDITORIAL SPLIT (NO BOXED CARDS) */
+    .rules-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: 2px solid var(--rule);
+    }
+
+    .rules-col {
+      padding: 28px 0;
+    }
+
+    .rules-col:first-child {
+      padding-right: clamp(20px, 4vw, 48px);
+      border-right: 1px solid var(--rule);
+    }
+
+    .rules-col:last-child {
+      padding-left: clamp(20px, 4vw, 48px);
+    }
+
+    .rules-col h3 {
+      font-family: var(--serif);
+      font-size: 24px;
+      margin-bottom: 18px;
+    }
+
+    .rules-col.is-avoid h3 {
+      color: var(--signal-text);
+    }
+
+    .rule-item {
+      display: grid;
+      grid-template-columns: 88px 1fr;
+      gap: 18px;
+      align-items: center;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--rule-soft);
+      font-size: 14px;
+    }
+
+    .rule-item:last-child {
+      border-bottom: none;
+    }
+
+    .rule-vis {
+      width: 88px;
+      height: 58px;
+      display: grid;
+      place-items: center;
+    }
+
+    .rule-vis.is-ink {
+      background: #141413;
+      border: 1px solid rgba(244, 241, 234, 0.18);
+    }
+
+    .rule-vis.is-paper {
+      background: #F4F1EA;
+      border: 1px dashed rgba(20, 20, 19, 0.3);
+    }
+
+    .rule-item strong {
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .rule-item span {
+      color: var(--muted);
+    }
+
+    /* 06: APPLICATION SPEC & HOVER MOTION */
+    .motion-spread {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: clamp(32px, 5vw, 64px);
+      align-items: start;
+    }
+
+    .hover-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 36px 0;
+      border-top: 1px solid var(--muted-inv);
+      border-bottom: 1px solid var(--muted-inv);
+    }
+
+    .interactive-mark {
+      background: transparent;
+      border: none;
+      padding: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .interactive-mark svg {
+      width: 180px;
+      height: auto;
+      display: block;
+    }
+
+    .interactive-mark .b-left,
+    .interactive-mark .b-right,
+    .interactive-mark .play-core {
+      transition: transform 220ms var(--ease);
+    }
+
+    .interactive-mark:hover .b-left,
+    .interactive-mark:focus-visible .b-left {
+      transform: translateX(-6px);
+    }
+
+    .interactive-mark:hover .b-right,
+    .interactive-mark:focus-visible .b-right {
+      transform: translateX(6px);
+    }
+
+    .interactive-mark:hover .play-core,
+    .interactive-mark:focus-visible .play-core {
+      transform: translateX(4px);
+    }
+
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    .spec-table td {
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(244, 241, 234, 0.2);
+      vertical-align: top;
+    }
+
+    html[data-theme="dark"] .band-inv .spec-table td {
+      border-bottom-color: rgba(20, 20, 19, 0.2);
+    }
+
+    .spec-table td:first-child {
+      width: 38%;
+      font-weight: 700;
+      padding-right: 16px;
+    }
+
+    .spec-table td:last-child {
+      color: var(--muted-inv);
+    }
+
+    /* COLOPHON / R-31 DECISIONS */
+    .colophon {
+      padding: clamp(44px, 5vw, 72px) 0 56px;
+    }
+
+    .decisions-list {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px 48px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .decisions-list strong {
+      color: var(--ink);
+    }
+
+    .colophon-meta {
+      margin-top: 40px;
+      padding-top: 18px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* REDUCED MOTION */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .hero,
+      .mark-spread,
+      .geo-grid,
+      .type-spread,
+      .lockup-pair,
+      .motion-spread,
+      .rules-split {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-copy {
+        padding: 40px clamp(20px, 4vw, 48px);
+      }
+
+      .hero-mark {
+        min-height: 280px;
+        padding: 36px 24px 48px;
+      }
+
+      .hero-caption {
+        font-size: 11px;
+      }
+
+      .rules-col:first-child {
+        padding-right: 0;
+        border-right: none;
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .rules-col:last-child {
+        padding-left: 0;
+      }
+
+      .scale-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .swatch-strip {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+
+      .decisions-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .topbar-inner {
+        flex-wrap: wrap;
+      }
+
+      .nav-links {
+        order: 3;
+        width: 100%;
+        border-top: 1px solid var(--rule-soft);
+        padding-top: 4px;
+      }
+
+      .nav-links a {
+        padding: 8px 8px 8px 0;
+        font-size: 13px;
+      }
+
+      .flagship-note {
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .variant-row {
+        grid-template-columns: 76px 1fr;
+        gap: 14px;
+      }
+
+      .v-thumb {
+        width: 76px;
+        height: 58px;
+      }
+
+      .rule-item {
+        grid-template-columns: 76px 1fr;
+        gap: 14px;
+      }
+
+      .rule-vis {
+        width: 76px;
+      }
+    }
+
+    @media print {
+      .topbar, .theme-btn, .copy-feedback { display: none !important; }
+      html, body, html[data-theme="dark"] {
+        background: #FFFFFF !important;
+        color: #141413 !important;
+      }
+      .band, .hero, .colophon {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand-link" href="#top">[NAMA BRAND]</a>
+      <nav class="nav-links" aria-label="Navigasi panduan">
+        <a href="#mark">Mark</a>
+        <a href="#geometri">Geometri</a>
+        <a href="#warna">Warna</a>
+        <a href="#tipografi">Tipografi</a>
+        <a href="#aturan">Aturan</a>
+        <a href="#terapan">Terapan</a>
+      </nav>
+      <button class="theme-btn" id="themeToggle" type="button" aria-pressed="false">Mode gelap</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-copy">
+        <div>
+          <p class="draft-note">Draf arah visual (editorial cetak) · ENERGY 2 / RHYTHM 3 / MOTION 1</p>
+          <h1>Panduan Identitas Visual</h1>
+          <p class="hero-lead">Manual penggunaan mark <strong>&lt; ▶ &gt;</strong> (konsep 02: Code &amp; Signal) untuk kebutuhan IT dan multimedia. Ganti seluruh teks bertanda kurung siku dengan nama brand asli kamu saat sudah final.</p>
+        </div>
+        <div class="hero-index">
+          <div>Mark<strong>&lt; ▶ &gt; monoline</strong></div>
+          <div>Basis<strong>240 x 240 SVG</strong></div>
+          <div>Palet<strong>Paper, Ink, Signal</strong></div>
+          <div>Radius<strong>0px (cetak) / rx 52 (ikon)</strong></div>
+        </div>
+      </div>
+      <div class="hero-mark" aria-label="Pratinjau utama mark Code and Signal">
+        <svg viewBox="0 0 240 240" role="img" aria-label="Mark Code and Signal">
+          <polyline class="hero-b" points="72,78 30,120 72,162" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+          <polyline class="hero-b" points="168,78 210,120 168,162" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M99,93 C99,88.6 103.8,85.9 107.6,88.1 L153.6,115.1 C157.4,117.3 157.4,122.7 153.6,124.9 L107.6,151.9 C103.8,154.1 99,151.4 99,147 Z" fill="var(--signal-inv)"/>
+        </svg>
+        <div class="hero-caption">
+          <span>Konsep 02</span>
+          <span>cs-mark-primary / dark</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 MARK & VARIAN -->
+    <section class="band" id="mark">
+      <div class="wrap">
+        <div class="sec-head-inline">
+          <h2>Satu mark utama, empat turunan fungsional.</h2>
+          <p class="lead">Gunakan versi utama di mana ruang dan warna mengizinkan. Varian satu warna dan badge hanya dipakai ketika konteks menuntutnya.</p>
+        </div>
+
+        <div class="mark-spread">
+          <div class="flagship-stage">
+            <svg viewBox="0 0 240 240" role="img" aria-label="Mark utama di atas latar terang">
+              <polyline points="72,78 30,120 72,162" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+              <polyline points="168,78 210,120 168,162" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M99,93 C99,88.6 103.8,85.9 107.6,88.1 L153.6,115.1 C157.4,117.3 157.4,122.7 153.6,124.9 L107.6,151.9 C103.8,154.1 99,151.4 99,147 Z" fill="var(--signal)"/>
+            </svg>
+            <div class="flagship-note">
+              <span><strong>Versi utama.</strong> Dipakai pada web, presentasi, dan header dokumen.</span>
+              <code>cs-mark-primary.svg</code>
+            </div>
+          </div>
+
+          <div class="variant-ledger">
+            <div class="variant-row">
+              <div class="v-thumb is-dark"><img src="cs-mark-dark.svg" alt="Mark versi latar gelap"></div>
+              <div>
+                <h3>Latar gelap</h3>
+                <p>Bracket Paper dan inti Play #F05232 agar kontras tetap aman di atas bidang gelap.</p>
+                <code>cs-mark-dark.svg</code>
+              </div>
+            </div>
+            <div class="variant-row">
+              <div class="v-thumb is-light"><img src="cs-mark-mono-dark.svg" alt="Mark satu warna gelap"></div>
+              <div>
+                <h3>Satu warna (Ink)</h3>
+                <p>Cetak hitam-putih, stempel, laser engraving, dan faktur monokrom.</p>
+                <code>cs-mark-mono-dark.svg</code>
+              </div>
+            </div>
+            <div class="variant-row">
+              <div class="v-thumb is-dark"><img src="cs-mark-mono-light.svg" alt="Mark satu warna terang"></div>
+              <div>
+                <h3>Watermark (Paper)</h3>
+                <p>Tempel di sudut video atau foto dengan opasitas 60% sampai 70%.</p>
+                <code>cs-mark-mono-light.svg</code>
+              </div>
+            </div>
+            <div class="variant-row">
+              <div class="v-thumb is-light"><img src="cs-mark-avatar.svg" alt="Badge avatar persegi tumpul"></div>
+              <div>
+                <h3>Avatar dan favicon</h3>
+                <p>Wadah squircle radius 52u (22%) untuk profil YouTube, GitHub, Discord, dan tab browser.</p>
+                <code>cs-mark-avatar.svg</code>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 GEOMETRI & RUANG AMAN -->
+    <section class="band" id="geometri">
+      <div class="wrap">
+        <div class="sec-head-inline">
+          <h2>Konstruksi dan ruang aman.</h2>
+          <p class="lead">Bracket bersudut 45 derajat mewakili sintaks kode. Inti segitiga digeser optis ke titik berat visual agar terasa seimbang saat berdampingan dengan kurung siku.</p>
+        </div>
+
+        <div class="geo-grid">
+          <div>
+            <svg class="measure-svg" viewBox="0 0 380 190" role="img" aria-label="Diagram proporsi mark 196u kali 100u">
+              <line x1="92" y1="32" x2="288" y2="32" stroke="currentColor" stroke-width="1"/>
+              <line x1="92" y1="26" x2="92" y2="38" stroke="currentColor" stroke-width="1"/>
+              <line x1="288" y1="26" x2="288" y2="38" stroke="currentColor" stroke-width="1"/>
+              <text x="190" y="22" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="currentColor">196u</text>
+
+              <rect x="92" y="48" width="196" height="100" fill="none" stroke="currentColor" stroke-opacity="0.3" stroke-dasharray="3 3"/>
+              <g transform="translate(70 -22)">
+                <polyline points="72,78 30,120 72,162" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+                <polyline points="168,78 210,120 168,162" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M99,93 C99,88.6 103.8,85.9 107.6,88.1 L153.6,115.1 C157.4,117.3 157.4,122.7 153.6,124.9 L107.6,151.9 C103.8,154.1 99,151.4 99,147 Z" fill="var(--signal)"/>
+                <circle cx="118.2" cy="120" r="2.6" fill="#F4F1EA"/>
+              </g>
+
+              <line x1="304" y1="48" x2="304" y2="148" stroke="currentColor" stroke-width="1"/>
+              <line x1="298" y1="48" x2="310" y2="48" stroke="currentColor" stroke-width="1"/>
+              <line x1="298" y1="148" x2="310" y2="148" stroke="currentColor" stroke-width="1"/>
+              <text x="316" y="102" font-family="Consolas, monospace" font-size="11" fill="currentColor">100u</text>
+
+              <text x="16" y="172" text-anchor="start" font-family="Consolas, monospace" font-size="10" fill="var(--muted)">45 deg · stroke 16u · round</text>
+              <text x="364" y="172" text-anchor="end" font-family="Consolas, monospace" font-size="10" fill="var(--signal-text)">centroid 118.2u</text>
+            </svg>
+            <p class="figure-label">Gambar 1. Proporsi mark di dalam kanvas <code>240 x 240</code>. Rasio tampak mendekati 2:1.</p>
+          </div>
+
+          <div>
+            <svg class="measure-svg" viewBox="0 0 380 190" role="img" aria-label="Diagram ruang aman 0.5H di semua sisi">
+              <rect x="42" y="12" width="296" height="170" fill="none" stroke="var(--signal-text)" stroke-width="1" stroke-dasharray="4 3"/>
+              <rect x="92" y="47" width="196" height="100" fill="none" stroke="currentColor" stroke-opacity="0.25"/>
+              <g transform="translate(70 -23)">
+                <polyline points="72,78 30,120 72,162" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+                <polyline points="168,78 210,120 168,162" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M99,93 C99,88.6 103.8,85.9 107.6,88.1 L153.6,115.1 C157.4,117.3 157.4,122.7 153.6,124.9 L107.6,151.9 C103.8,154.1 99,151.4 99,147 Z" fill="var(--signal)"/>
+              </g>
+              <text x="190" y="34" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="var(--signal-text)">0.5H</text>
+              <text x="190" y="170" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="var(--signal-text)">0.5H</text>
+              <text x="67" y="101" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="var(--signal-text)">0.5H</text>
+              <text x="313" y="101" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="var(--signal-text)">0.5H</text>
+            </svg>
+            <p class="figure-label">Gambar 2. Jangan masukkan teks, garis, atau elemen lain ke dalam batas putus-putus <code>0.5H</code>.</p>
+          </div>
+        </div>
+
+        <div class="scale-strip">
+          <div class="scale-samples">
+            <div class="scale-sample">
+              <svg width="64" height="64" viewBox="0 0 240 240" aria-hidden="true">
+                <polyline points="72,78 30,120 72,162" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+                <polyline points="168,78 210,120 168,162" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M99,93 C99,88.6 103.8,85.9 107.6,88.1 L153.6,115.1 C157.4,117.3 157.4,122.7 153.6,124.9 L107.6,151.9 C103.8,154.1 99,151.4 99,147 Z" fill="var(--signal)"/>
+              </svg>
+              <span>64px</span>
+            </div>
+            <div class="scale-sample">
+              <svg width="32" height="32" viewBox="0 0 240 240" aria-hidden="true">
+                <polyline points="72,78 30,120 72,162" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+                <polyline points="168,78 210,120 168,162" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M99,93 C99,88.6 103.8,85.9 107.6,88.1 L153.6,115.1 C157.4,117.3 157.4,122.7 153.6,124.9 L107.6,151.9 C103.8,154.1 99,151.4 99,147 Z" fill="var(--signal)"/>
+              </svg>
+              <span>32px</span>
+            </div>
+            <div class="scale-sample">
+              <svg width="24" height="24" viewBox="0 0 240 240" aria-hidden="true">
+                <polyline points="72,78 30,120 72,162" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+                <polyline points="168,78 210,120 168,162" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M99,93 C99,88.6 103.8,85.9 107.6,88.1 L153.6,115.1 C157.4,117.3 157.4,122.7 153.6,124.9 L107.6,151.9 C103.8,154.1 99,151.4 99,147 Z" fill="var(--signal)"/>
+              </svg>
+              <span>24px</span>
+            </div>
+            <div class="scale-sample">
+              <svg width="16" height="16" viewBox="0 0 240 240" aria-hidden="true">
+                <polyline points="72,78 30,120 72,162" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+                <polyline points="168,78 210,120 168,162" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M99,93 C99,88.6 103.8,85.9 107.6,88.1 L153.6,115.1 C157.4,117.3 157.4,122.7 153.6,124.9 L107.6,151.9 C103.8,154.1 99,151.4 99,147 Z" fill="var(--signal)"/>
+              </svg>
+              <span>16px min</span>
+            </div>
+          </div>
+          <p class="scale-text">Batas minimum: <strong>16px</strong> untuk mark saja (favicon), <strong>120px lebar</strong> untuk lockup dengan nama brand. Di media cetak: <strong>8mm</strong> mark, <strong>28mm</strong> lockup.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 WARNA -->
+    <section class="band" id="warna" style="padding-bottom: clamp(48px, 6vw, 80px);">
+      <div class="wrap">
+        <div class="sec-head-inline">
+          <h2>Palet terbatas: dua netral dan satu aksen.</h2>
+          <p class="lead">Jaga keseimbangan ruang 70% latar netral, 25% tinta utama, dan 5% Signal. Klik baris warna mana pun untuk menyalin kode HEX.</p>
+        </div>
+      </div>
+
+      <div class="color-strips">
+        <button class="swatch-strip sw-paper" type="button" data-copy="#F4F1EA">
+          <span class="sw-name">Paper</span>
+          <span class="sw-role">Latar utama mode terang, bracket versi gelap</span>
+          <span class="sw-hex">#F4F1EA · RGB 244, 241, 234</span>
+        </button>
+        <button class="swatch-strip sw-ink" type="button" data-copy="#141413">
+          <span class="sw-name">Ink</span>
+          <span class="sw-role">Teks utama, bracket logo terang, latar mode gelap</span>
+          <span class="sw-hex">#141413 · RGB 20, 20, 19</span>
+        </button>
+        <button class="swatch-strip sw-signal" type="button" data-copy="#E54222">
+          <span class="sw-name">Signal</span>
+          <span class="sw-role">Inti segitiga Play (ikon &amp; bidang grafis besar)</span>
+          <span class="sw-hex">#E54222 · RGB 229, 66, 34</span>
+        </button>
+        <button class="swatch-strip sw-signal-text" type="button" data-copy="#B82E14">
+          <span class="sw-name">Signal Text</span>
+          <span class="sw-role">Teks aksen kecil, tautan, dan fokus keyboard di latar Paper</span>
+          <span class="sw-hex">#B82E14 · RGB 184, 46, 20</span>
+        </button>
+        <button class="swatch-strip sw-signal-dark" type="button" data-copy="#F05232">
+          <span class="sw-name">Signal Dark</span>
+          <span class="sw-role">Inti Play, tautan, dan aksen di latar Ink gelap</span>
+          <span class="sw-hex">#F05232 · RGB 240, 82, 50</span>
+        </button>
+      </div>
+
+      <div class="wrap">
+        <p class="copy-feedback" id="copyStatus" aria-live="polite"></p>
+        <div class="table-scroll">
+          <table class="contrast-ledger">
+            <thead>
+              <tr>
+                <th>Pasangan warna</th>
+                <th>Rasio WCAG</th>
+                <th>Kelayakan</th>
+                <th>Penggunaan</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Ink (#141413) di atas Paper (#F4F1EA)</td>
+                <td><code>16.34 : 1</code></td>
+                <td>AAA</td>
+                <td>Teks isi, judul, bracket utama</td>
+              </tr>
+              <tr>
+                <td>Muted (#524F49) di atas Paper (#F4F1EA)</td>
+                <td><code>7.23 : 1</code></td>
+                <td>AAA</td>
+                <td>Keterangan gambar, teks sekunder</td>
+              </tr>
+              <tr>
+                <td>Muted gelap (#A8A39A) di atas Ink (#141413)</td>
+                <td><code>7.35 : 1</code></td>
+                <td>AAA</td>
+                <td>Teks sekunder di mode gelap</td>
+              </tr>
+              <tr>
+                <td>Signal Text (#B82E14) di atas Paper (#F4F1EA)</td>
+                <td><code>5.41 : 1</code></td>
+                <td>AA</td>
+                <td>Tautan, catatan draf, outline fokus</td>
+              </tr>
+              <tr>
+                <td>Signal Dark (#F05232) di atas Ink (#141413)</td>
+                <td><code>5.23 : 1</code></td>
+                <td>AA</td>
+                <td>Segitiga Play dan teks aksen di mode gelap</td>
+              </tr>
+              <tr>
+                <td>Ink (#141413) di atas Signal (#E54222)</td>
+                <td><code>4.51 : 1</code></td>
+                <td>AA</td>
+                <td>Teks label di atas bidang Signal</td>
+              </tr>
+              <tr>
+                <td>Signal (#E54222) di atas Paper (#F4F1EA)</td>
+                <td><code>3.63 : 1</code></td>
+                <td>AA grafis</td>
+                <td>Hanya ikon Play dan objek besar (bukan teks kecil)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 TIPOGRAFI & LOCKUP -->
+    <section class="band" id="tipografi">
+      <div class="wrap">
+        <div class="sec-head-inline">
+          <h2>Tipografi Poppins dan lockup nama.</h2>
+          <p class="lead">Poppins dipakai menyeluruh untuk judul, navigasi, dan isi agar tampilan bersih, geometris, dan konsisten dengan website utama. Bobot huruf membedakan hierarki antara judul dan teks isi.</p>
+        </div>
+
+        <div class="type-spread">
+          <div>
+            <div class="serif-specimen">Aa Bb 09</div>
+            <p class="sans-specimen">Keluarga huruf Poppins digunakan untuk seluruh judul dan paragraf agar terbaca jelas di desktop maupun mobile. Hindari efek dekoratif berlebihan pada teks teknis.</p>
+          </div>
+          <div class="type-notes">
+            <div class="type-note">
+              <strong>Display dan judul: Poppins Bold (700)</strong>
+              <span>Fallback: -apple-system, Segoe UI, Arial, sans-serif. Tracking rapat (-0.02em sampai -0.025em).</span>
+            </div>
+            <div class="type-note">
+              <strong>Isi dan navigasi: Poppins Regular / Medium (400–500)</strong>
+              <span>Fallback: Segoe UI, Arial, sans-serif. Ukuran isi 16px, line-height 1.55.</span>
+            </div>
+            <div class="type-note">
+              <strong>Data teknis: Poppins / Consolas</strong>
+              <span>Untuk label HEX, koordinat SVG, ukuran piksel, dan nama file.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lockup-pair">
+          <div class="lockup-h">
+            <svg width="56" height="56" viewBox="0 0 240 240" aria-hidden="true">
+              <polyline points="72,78 30,120 72,162" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+              <polyline points="168,78 210,120 168,162" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M99,93 C99,88.6 103.8,85.9 107.6,88.1 L153.6,115.1 C157.4,117.3 157.4,122.7 153.6,124.9 L107.6,151.9 C103.8,154.1 99,151.4 99,147 Z" fill="var(--signal-inv)"/>
+            </svg>
+            <div>
+              <div class="lk-title">[NAMA BRAND]</div>
+              <div class="lk-sub">Lockup horizontal (jarak mark ke teks: 0.4H)</div>
+            </div>
+          </div>
+          <div class="lockup-v">
+            <svg width="48" height="48" viewBox="0 0 240 240" aria-hidden="true">
+              <polyline points="72,78 30,120 72,162" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+              <polyline points="168,78 210,120 168,162" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M99,93 C99,88.6 103.8,85.9 107.6,88.1 L153.6,115.1 C157.4,117.3 157.4,122.7 153.6,124.9 L107.6,151.9 C103.8,154.1 99,151.4 99,147 Z" fill="var(--signal)"/>
+            </svg>
+            <div class="lk-title">[NAMA BRAND]</div>
+            <div class="lk-sub">Lockup vertikal (jarak: 0.35H)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 ATURAN PENGGUNAAN -->
+    <section class="band" id="aturan">
+      <div class="wrap">
+        <div class="sec-head-inline">
+          <h2>Batas pemakaian mark.</h2>
+          <p class="lead">Tiga hal yang selalu benar dan tiga kesalahan umum yang merusak keterbacaan logo.</p>
+        </div>
+
+        <div class="rules-split">
+          <div class="rules-col">
+            <h3>Benar</h3>
+            <div class="rule-item">
+              <div class="rule-vis is-paper"><img src="cs-mark-primary.svg" width="54" height="54" alt="Benar di latar Paper"></div>
+              <div><strong>Jaga proporsi asli</strong><span>Skalakan secara seragam pada latar Paper bersih atau putih netral.</span></div>
+            </div>
+            <div class="rule-item">
+              <div class="rule-vis is-ink"><img src="cs-mark-dark.svg" width="54" height="54" alt="Benar di latar Ink"></div>
+              <div><strong>Pakai token dark mode</strong><span>Gunakan <code>cs-mark-dark.svg</code> agar inti Play memakai <code>#F05232</code> di bidang gelap.</span></div>
+            </div>
+            <div class="rule-item">
+              <div class="rule-vis is-ink"><img src="cs-mark-mono-light.svg" width="54" height="54" style="opacity:0.65" alt="Benar watermark"></div>
+              <div><strong>Sederhanakan di atas foto</strong><span>Pakai varian satu warna dengan opasitas 60% sampai 70% agar tidak berebut perhatian.</span></div>
+            </div>
+          </div>
+
+          <div class="rules-col is-avoid">
+            <h3>Hindari</h3>
+            <div class="rule-item">
+              <div class="rule-vis is-paper"><img src="cs-mark-primary.svg" style="width:74px;height:36px;" alt="Salah ditarik pipih"></div>
+              <div><strong>Mengubah rasio</strong><span>Jangan meregangkan atau memipihkan mark secara tidak proporsional.</span></div>
+            </div>
+            <div class="rule-item">
+              <div class="rule-vis is-paper">
+                <svg viewBox="0 0 240 240" width="54" height="54" aria-label="Salah tukar warna">
+                  <polyline points="72,78 30,120 72,162" fill="none" stroke="#E54222" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+                  <polyline points="168,78 210,120 168,162" fill="none" stroke="#E54222" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M99,93 C99,88.6 103.8,85.9 107.6,88.1 L153.6,115.1 C157.4,117.3 157.4,122.7 153.6,124.9 L107.6,151.9 C103.8,154.1 99,151.4 99,147 Z" fill="#141413"/>
+                </svg>
+              </div>
+              <div><strong>Menukar peran warna</strong><span>Bracket harus selalu netral (Ink/Paper); Signal hanya milik segitiga Play.</span></div>
+            </div>
+            <div class="rule-item">
+              <div class="rule-vis is-ink">
+                <img src="cs-mark-dark.svg" width="54" height="54" style="filter:drop-shadow(0 0 8px #F05232);" alt="Salah efek glow">
+              </div>
+              <div><strong>Menambah glow atau bayangan</strong><span>Efek pendar mengaburkan ujung membulat 16u pada ukuran kecil.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 TERAPAN & GERAK -->
+    <section class="band band-inv" id="terapan">
+      <div class="wrap">
+        <div class="sec-head-inline">
+          <h2>Interaksi dan spesifikasi produksi.</h2>
+          <p class="lead">Pratinjau gerak mengikuti tingkat MOTION 1: responsif hanya saat pengguna mengarahkan kursor atau fokus keyboard, tanpa animasi berulang.</p>
+        </div>
+
+        <div class="motion-spread">
+          <div class="hover-stage">
+            <button class="interactive-mark" type="button" aria-label="Coba interaksi hover mark Code and Signal">
+              <svg viewBox="0 0 240 240" aria-hidden="true">
+                <polyline class="b-left" points="72,78 30,120 72,162" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+                <polyline class="b-right" points="168,78 210,120 168,162" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+                <path class="play-core" d="M99,93 C99,88.6 103.8,85.9 107.6,88.1 L153.6,115.1 C157.4,117.3 157.4,122.7 153.6,124.9 L107.6,151.9 C103.8,154.1 99,151.4 99,147 Z" fill="var(--signal-inv)"/>
+              </svg>
+            </button>
+            <p style="font-size:14px;color:var(--muted-inv);max-width:34ch;">Arahkan kursor atau fokus dengan <code>Tab</code> ke mark di atas. Bracket membuka 6u, segitiga Play maju 4u selama <code>220ms</code>.</p>
+          </div>
+
+          <table class="spec-table">
+            <tr>
+              <td>Kurva gerak</td>
+              <td><code>cubic-bezier(0.22, 1, 0.36, 1)</code>, durasi <code>220ms</code></td>
+            </tr>
+            <tr>
+              <td>Urutan bumper video</td>
+              <td>0.0s bracket masuk, 0.25s segitiga Play muncul (skala 0.85 ke 1.0), 0.5s diam. Total 0.8 detik.</td>
+            </tr>
+            <tr>
+              <td>Watermark frame</td>
+              <td>Sudut kanan atas atau bawah, margin aman minimal 5% lebar frame, opasitas 60% sampai 70%.</td>
+            </tr>
+            <tr>
+              <td>Favicon browser</td>
+              <td>Ekspor <code>cs-mark-avatar.svg</code> ke ICO/PNG ukuran 16px, 32px, dan 180px (apple-touch-icon).</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- COLOPHON: R-31 REASONS -->
+    <footer class="colophon">
+      <div class="wrap">
+        <h2 style="font-size:24px;">Catatan keputusan visual</h2>
+        <div class="decisions-list">
+          <div><strong>Warna (Paper, Ink, Signal):</strong> Dua netral menjaga fokus pada konten karya; satu aksen vermilion merujuk tombol Play dan lampu broadcast tanpa palet neon generik.</div>
+          <div><strong>Tipografi (Poppins):</strong> Menggunakan satu keluarga huruf geometris Poppins untuk judul dan teks agar seragam dengan portofolio utama serta tetap bersih di berbagai ukuran layar.</div>
+          <div><strong>Layout terbuka tanpa kartu bertumpuk:</strong> Menggunakan garis tipis dan pergantian bidang penuh agar alur baca menyerupai buku panduan cetak dan ritme tiap bagian berbeda.</div>
+          <div><strong>Sistem radius (0px dan rx 52):</strong> Sudut tajam pada halaman menegaskan presisi cetak; sudut bulat 22% hanya dipakai pada badge avatar mengikuti format ikon platform.</div>
+          <div><strong>Gerak terbatas (MOTION 1):</strong> Efek hanya dipicu hover atau fokus agar tidak mengalihkan perhatian pembaca dari spesifikasi teknis.</div>
+          <div><strong>Nama placeholder ([NAMA BRAND]):</strong> Menjaga kejujuran dokumen sampai pemilik brand menentukan nama resmi yang menggantikan label konsep sementara.</div>
+        </div>
+        <div class="colophon-meta">
+          <span>[NAMA BRAND] · Draf Panduan Identitas v2.0 (mark konsep 02: Code &amp; Signal)</span>
+          <span>Siap cetak ke PDF melalui dialog print browser</span>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const toggle = document.getElementById('themeToggle');
+      const status = document.getElementById('copyStatus');
+
+      function applyTheme(theme) {
+        root.setAttribute('data-theme', theme);
+        const isDark = theme === 'dark';
+        toggle.textContent = isDark ? 'Mode terang' : 'Mode gelap';
+        toggle.setAttribute('aria-pressed', String(isDark));
+      }
+
+      try {
+        const saved = localStorage.getItem('cs-theme');
+        if (saved === 'dark' || saved === 'light') applyTheme(saved);
+      } catch (e) {}
+
+      toggle.addEventListener('click', function () {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        try { localStorage.setItem('cs-theme', next); } catch (e) {}
+      });
+
+      document.querySelectorAll('[data-copy]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const val = btn.getAttribute('data-copy');
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(val).then(function () {
+              status.textContent = 'Kode warna ' + val + ' disalin ke clipboard.';
+            }).catch(function () {
+              status.textContent = 'Kode warna: ' + val + ' (salin manual jika diblokir browser).';
+            });
+          } else {
+            status.textContent = 'Kode warna: ' + val + ' (salin manual jika diblokir browser).';
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

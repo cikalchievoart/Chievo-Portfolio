@@ -95,17 +95,39 @@ export default function PortfolioHeader() {
         <a
           href="#home"
           onClick={(e) => scrollToSection(e, 'home')}
-          className="flex items-center gap-3 min-w-0 flex-1 lg:flex-initial min-h-[44px] pr-2 rounded-md hover:opacity-85 transition-opacity group"
+          className="flex items-center gap-3 min-w-0 flex-1 lg:flex-initial min-h-[44px] pr-2 rounded-md transition-colors group"
         >
-          <div className="w-9 h-9 rounded-md overflow-hidden border border-[#78808A] dark:border-[#626A75] flex-shrink-0 bg-[#ECE8DF] dark:bg-[#20242A]">
-            <img
-              src="/images/profil.jpg"
-              alt="Cikal Chievo Arment"
-              width={36}
-              height={36}
-              className="w-full h-full object-cover"
-            />
-          </div>
+          <span className="w-10 h-10 flex items-center justify-center flex-shrink-0">
+            <svg
+              viewBox="0 0 240 240"
+              width={40}
+              height={40}
+              role="img"
+              aria-label="Cikal Chievo Arment logo"
+              className="w-10 h-10 block"
+            >
+              <polyline
+                points="72,78 30,120 72,162"
+                fill="none"
+                strokeWidth="16"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="stroke-[#141413] dark:stroke-[#F4F1EA] transition-transform duration-[220ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-x-[6px] group-focus-visible:-translate-x-[6px] motion-reduce:transition-none motion-reduce:transform-none"
+              />
+              <polyline
+                points="168,78 210,120 168,162"
+                fill="none"
+                strokeWidth="16"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="stroke-[#141413] dark:stroke-[#F4F1EA] transition-transform duration-[220ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-[6px] group-focus-visible:translate-x-[6px] motion-reduce:transition-none motion-reduce:transform-none"
+              />
+              <path
+                d="M99,93 C99,88.6 103.8,85.9 107.6,88.1 L153.6,115.1 C157.4,117.3 157.4,122.7 153.6,124.9 L107.6,151.9 C103.8,154.1 99,151.4 99,147 Z"
+                className="fill-[#E54222] dark:fill-[#F05232] transition-transform duration-[220ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-[4px] group-focus-visible:translate-x-[4px] motion-reduce:transition-none motion-reduce:transform-none"
+              />
+            </svg>
+          </span>
           <div className="flex flex-col min-w-0">
             <span className="font-display font-bold text-sm text-[#141619] dark:text-[#F3F2EE] tracking-tight truncate">
               Cikal Chievo Arment

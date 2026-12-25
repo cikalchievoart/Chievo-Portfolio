@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IT &amp; Multimedia — Logo Sheet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+  <style>
+    :root {
+      --bg: #F5F4F0;
+      --surface: #ECEAE3;
+      --ink: #111315;
+      --muted: #565C64;
+      --line: rgba(17, 19, 21, 0.14);
+      --accent: #E54222;
+      --dark-bg: #111315;
+      --dark-surface: #1A1D21;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Poppins", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      padding: 40px 44px;
+      width: 1280px;
+      line-height: 1.45;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 1.5px solid var(--ink);
+      padding-bottom: 18px;
+      margin-bottom: 32px;
+    }
+
+    .eyebrow {
+      font-family: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+
+    .meta {
+      text-align: right;
+      font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--line);
+      font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+      font-size: 12px;
+    }
+
+    .tag {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .badge {
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .badge.rec {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .stage-light {
+      background: var(--bg);
+      height: 220px;
+      display: grid;
+      place-items: center;
+      border-bottom: 1px solid var(--line);
+      position: relative;
+      background-image:
+        linear-gradient(to right, rgba(17,19,21,0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(17,19,21,0.035) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    .stage-light img {
+      width: 168px;
+      height: 168px;
+    }
+
+    .stage-dark {
+      background: var(--dark-bg);
+      height: 136px;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 0 20px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .stage-dark img.main {
+      width: 96px;
+      height: 96px;
+    }
+
+    .mini-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .avatar-circle {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: #1F2329;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(245, 244, 240, 0.14);
+    }
+
+    .avatar-circle img {
+      width: 34px;
+      height: 34px;
+    }
+
+    .favicon-strip {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 10px;
+      color: #9BA1A9;
+    }
+
+    .fav-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .card-foot {
+      padding: 16px;
+    }
+
+    .card-foot h2 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      letter-spacing: -0.01em;
+    }
+
+    .card-foot p {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .bottom-strip {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+
+    .lockup {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      background: var(--dark-bg);
+      color: var(--bg);
+      padding: 20px 26px;
+    }
+
+    .lockup img {
+      width: 54px;
+      height: 54px;
+    }
+
+    .lockup-text .brand {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .lockup-text .sub {
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 11px;
+      color: #9FA5AE;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .palette {
+      display: flex;
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .swatch {
+      flex: 1;
+      border: 1px solid var(--line);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 11px;
+      min-height: 82px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <div class="eyebrow">Brand Mark Exploration — &lt; Play &gt;</div>
+      <h1>IT &amp; Multimedia Enthusiast</h1>
+    </div>
+    <div class="meta">
+      3 Minimalist Vector Concepts<br>
+      SVG 240×240 · Light &amp; Dark
+    </div>
+  </header>
+
+  <main class="grid">
+    <!-- Concept 01 -->
+    <section class="card">
+      <div class="card-head">
+        <span class="tag">01 / PRECISION CUT</span>
+        <span class="badge">Monochrome</span>
+      </div>
+      <div class="stage-light">
+        <img src="logo-01-precision.svg" alt="Precision Cut logo on light background">
+      </div>
+      <div class="stage-dark">
+        <img class="main" src="logo-01-precision-light.svg" alt="Precision Cut logo on dark background">
+        <div class="mini-row">
+          <div class="avatar-circle"><img src="logo-01-precision-light.svg" alt="Avatar"></div>
+          <div class="favicon-strip">
+            <div class="fav-box"><img src="logo-01-precision-light.svg" width="32" height="32" alt="32px"><span>32</span></div>
+            <div class="fav-box"><img src="logo-01-precision-light.svg" width="16" height="16" alt="16px"><span>16</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="card-foot">
+        <h2>Precision Cut</h2>
+        <p>Bracket 45° potongan datar tajam + segitiga play optis di tengah. Timeless, mudah di-emboss &amp; watermark.</p>
+      </div>
+    </section>
+
+    <!-- Concept 02 -->
+    <section class="card">
+      <div class="card-head">
+        <span class="tag">02 / CODE &amp; SIGNAL</span>
+        <span class="badge rec">Recommended</span>
+      </div>
+      <div class="stage-light">
+        <img src="logo-02-signal.svg" alt="Code and Signal logo on light background">
+      </div>
+      <div class="stage-dark">
+        <img class="main" src="logo-02-signal-light.svg" alt="Code and Signal logo on dark background">
+        <div class="mini-row">
+          <div class="avatar-circle"><img src="logo-02-signal-light.svg" alt="Avatar"></div>
+          <div class="favicon-strip">
+            <div class="fav-box"><img src="logo-02-signal-light.svg" width="32" height="32" alt="32px"><span>32</span></div>
+            <div class="fav-box"><img src="logo-02-signal-light.svg" width="16" height="16" alt="16px"><span>16</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="card-foot">
+        <h2>Code &amp; Signal</h2>
+        <p>Monoline bracket rounded yang bersih + aksen Signal Vermilion pada tombol Play (kesan REC / Broadcast / Live).</p>
+      </div>
+    </section>
+
+    <!-- Concept 03 -->
+    <section class="card">
+      <div class="card-head">
+        <span class="tag">03 / PARALLEL BADGE</span>
+        <span class="badge">App Icon / PFP</span>
+      </div>
+      <div class="stage-light">
+        <img src="logo-03-parallel.svg" alt="Parallel Badge logo on light background">
+      </div>
+      <div class="stage-dark">
+        <img class="main" src="logo-03-parallel-light.svg" alt="Parallel Badge logo on dark background">
+        <div class="mini-row">
+          <div class="avatar-circle" style="background:transparent;border:none;"><img src="logo-03-parallel-light.svg" style="width:48px;height:48px;" alt="Avatar"></div>
+          <div class="favicon-strip">
+            <div class="fav-box"><img src="logo-03-parallel-light.svg" width="32" height="32" alt="32px"><span>32</span></div>
+            <div class="fav-box"><img src="logo-03-parallel-light.svg" width="16" height="16" alt="16px"><span>16</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="card-foot">
+        <h2>Parallel Badge</h2>
+        <p>Sudut bracket paralel dengan segitiga play (rasio 3:4:5) di dalam squircle. Optimal untuk foto profil &amp; favicon.</p>
+      </div>
+    </section>
+  </main>
+
+  <section class="bottom-strip">
+    <div class="lockup">
+      <img src="logo-02-signal-light.svg" alt="Lockup mark">
+      <div class="lockup-text">
+        <div class="brand">NAMA KAMU / BRAND</div>
+        <div class="sub">IT &amp; Multimedia Enthusiast</div>
+      </div>
+    </div>
+    <div class="palette">
+      <div class="swatch" style="background:#111315;color:#F5F4F0;">#111315<br>Carbon</div>
+      <div class="swatch" style="background:#F5F4F0;color:#111315;">#F5F4F0<br>Paper</div>
+      <div class="swatch" style="background:#E54222;color:#FFFFFF;">#E54222<br>Signal</div>
+    </div>
+  </section>
+</body>
+</html>
